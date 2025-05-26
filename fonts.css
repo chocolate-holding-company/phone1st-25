@@ -1,0 +1,19 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Chango&family=Knewave&family=Sigmar&display=swap');
+</style>
+
+.sigmar-regular {
+  font-family: "Sigmar", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.chango-regular {
+  font-family: "Chango", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.knewave-regular {
+  font-family: "Knewave", serif;
+  font-weight: 400;
+  font-style: normal;
+}

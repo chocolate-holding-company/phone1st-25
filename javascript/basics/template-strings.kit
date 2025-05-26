@@ -1,0 +1,125 @@
+<!-- $title Template Strings -->
+ <!-- $SEO-title Template Strings in Modern Javascript -->
+  <!-- $description Template strings, introduced in ES6, an alternative to string concatenation, offer a flexible and readable way to create strings in JavaScript. -->
+   <!-- $keyword template-strings, javascript -->
+   <!-- $url javascript/basics/template-strings.html -->
+    <!-- $post-image images/modern-javascript.png -->
+
+<!-- @include ../includes/_header -->
+<div class="main">
+   <header class="post-header">
+          <h1><!-- $title --></h1>
+         <div class="post-meta">
+         
+        <span class="cat-links">#<a href="/javascript/basics/basics.html">Basics</a></span>
+      </div>
+   
+  </header>
+ <div class="post-content">
+
+<p class="post-intro">Template strings, also known as template literals, are a feature in JavaScript that allows you to create strings in a more flexible and readable way. They were introduced in <strong>ES6 (ECMAScript 2015)</strong> and provide several advantages over traditional string concatenation.</p>
+
+<h2>Key Features of Template Strings</h2>
+<pre><code class="language-js">//Backtick Delimiters
+//Template strings are enclosed by backticks (`` ` ``) instead of single (`&apos;`) or double (`&quot;`) quotes.
+const message = `Hello, World!`;
+
+//Multi-line Strings
+//Template strings can span multiple lines without needing to use escape characters like `\n`.
+const multiLine = `
+ This is a
+ multi-line
+ string.
+`;
+
+//Embedding Expressions
+//You can embed JavaScript expressions directly inside template strings using `${expression}` syntax. This is called string interpolation  
+const name = &quot;Alice&quot;;
+const greeting = `Hello, ${name}!`;
+//Hello, Alice!
+
+//You can include any valid JavaScript expression inside `${}`:
+const a = 5;
+const b = 10;
+const result = `The sum of ${a} and ${b} is ${a + b}.`;
+//The sum of 5 and 10 is 15.
+
+//Tagged Templates
+//Template strings can be used with a tag function, which allows you to process the template string and its expressions. The tag function receives the string parts and expressions as separate arguments.
+function highlight(strings, ...values) {
+ return strings.reduce((result, str, i) =&gt; {
+ return result + str + (values[i] ? `&lt;mark&gt;${values[i]}&lt;/mark&gt;` : &apos;&apos;);
+ }, &apos;&apos;);
+}
+const name = &quot;Alice&quot;;
+const age = 25;
+const message = highlight`Hello, ${name}! You are ${age} years old.`;
+console.log(message);
+//Hello, &lt;mark&gt;Alice&lt;/mark&gt;! You are &lt;mark&gt;25&lt;/mark&gt; years old.</code></pre>
+
+<h2>Benefits of Template Strings</h2>
+
+<ul>
+<li><strong>Readability</strong>: Easier to read and write compared to concatenation.</li>
+<li><strong>Dynamic Content</strong>: Simplifies embedding variables and expressions.</li>
+<li><strong>Multi-line Support</strong>: No need for manual line breaks or concatenation.</li>
+<li><strong>Tagged Templates</strong>: Enables advanced string processing.</li>
+</ul>
+
+<h2>Template Strings vs Concatenation</h2>
+<pre><code class="language-js">//Traditional Concatenation
+const name = &quot;Bob&quot;;
+const age = 30;
+const message = &quot;Hello, &quot; + name + &quot;! You are &quot; + age + &quot; years old.&quot;;
+
+//Template String
+const name = &quot;Bob&quot;;
+const age = 30;
+const message = `Hello, ${name}! You are ${age} years old.`;
+
+//Another Example
+const title = &apos;Practical Fly Fishing&apos;;
+const author = &apos;J R Harpur&apos;;
+const likes = 30;
+
+//concatenation way
+let result = &apos;The blog called &apos; + title + &apos; by &apos; + author + &apos; has &apos; + likes + &apos; likes&apos;;
+console.log(result);
+//The blog called Practical Fly Fishing by J R Harpur has 30 likes
+
+//template string way(``)
+let result = `The blog called ${title} by ${author} has ${likes} likes`;
+console.log(result);
+//The blog called Practical Fly Fishing by J R Harpur has 30 likes
+
+//creating html templates
+let html = `
+ &lt;h2&gt;${title}&lt;/h2&gt;
+ &lt;h3&gt;By ${author}&lt;/h3&gt;
+ &lt;p&gt;This blog has ${likes} likes&lt;/p&gt;
+`;
+console.log(html);  
+//&lt;h2&gt;Practical Fly Fishing&lt;/h2&gt;
+//&lt;h3&gt;By J R Harpur&lt;/h3&gt;
+//&lt;p&gt;This blog has 30 likes&lt;/p&gt;</code></pre>
+
+<p>Template strings make the code cleaner and more intuitive.</p>
+
+  </div>
+   <div class="related-post-wrap">
+  <h2>Similar in Basics</h2>
+  <div class="related-wrap"></div>
+</div>
+  </div>
+
+<!-- @include ../includes/_footer -->
+</div>
+<script>
+   const linkTitle = 'Template Strings'
+  const linkCat = 'basicsCat'
+  const allCatsLink = 'Basics'
+  </script>
+  <!-- @include ../includes/_scripts -->
+
+</body>
+</html>

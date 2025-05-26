@@ -1,0 +1,135 @@
+@use "../root/" as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Chango&family=Knewave&family=Sigmar&display=swap');
+
+.sigmar {
+  font-family: "Sigmar", serif;
+  font-weight: 400;
+  font-style: normal;
+  color: $black;
+}
+.chango {
+  font-family: "Chango", serif;
+  font-weight: 400;
+  font-style: normal;
+  color: $black;
+}
+.knewave {
+  font-family: "Knewave", serif;
+  font-weight: 400;
+  font-style: normal;
+  color: $black;
+}
+
+.index-main {
+  max-width: 1200px;
+  @include center;
+  margin-top: $spacer-large;
+}
+
+.index-header {
+text-align: center;
+background-color: #000000;
+  img {
+    display: block;
+  }
+}
+
+.excerpt-title {
+  text-align: center;
+  margin-bottom: $spacer-medium;
+  letter-spacing: 2px;
+}
+
+.post-excerpts {
+  display: flex;
+  flex-direction: column;
+  row-gap: 45px;
+}
+
+.excerpt {
+  position: relative;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  //margin-bottom: $spacer-medium;
+  text-align: center;
+  padding: $spacer-small $spacer;
+  box-shadow: 8px 8px 10px rgba(39, 44, 49, 0.4);
+  transition: all 0.5s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0,0,0,0.65);
+  }
+
+    h3, p {
+      color: $white;
+      isolation: isolate;
+    }
+
+    p {
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-size:1.6rem;
+    }
+}
+
+@include media(600) {
+  .excerpt {
+    padding: 4.5rem $spacer;
+  }
+}
+
+@include media(700) {
+  .index-header {
+    img {
+      //max-width: 50%;
+    }
+  }
+  .post-excerpts {
+flex-direction: row;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: flex-start;
+column-gap: 20px;
+//align-content: space-evenly;
+}
+.excerpt {
+  flex: 330px;
+    padding: $spacer-small $spacer;
+    min-height: 240px;
+
+     p {
+      margin-bottom: 10px;
+    }
+  }
+}
+
+@include media(900) {
+  .index-header {
+    img {
+      //max-width: 30%;
+    }
+  }
+
+  .excerpt {
+    flex: 420px;
+    padding: $spacer;
+    min-height: 210px;
+
+     p {
+      margin-bottom: 15px;
+    }
+
+    &:hover {
+    box-shadow: 8px 8px 10px rgba(39, 44, 49, 0.6);
+    transition: all 0.7s ease;
+    transform: translate3D(0, -1px, 0) scale(1.04);
+  }
+  }
+}

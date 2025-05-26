@@ -1,0 +1,179 @@
+<!-- $title Strings -->
+ <!-- $SEO-title Strings in Modern Javascript -->
+  <!-- $description In JavaScript, strings are sequences of characters used to represent text. They can also be treated as objects using the String wrapper object. -->
+   <!-- $keyword strings, javascript -->
+   <!-- $url javascript/basics/strings.html -->
+    <!-- $post-image images/modern-javascript.png -->
+
+<!-- @include ../includes/_header -->
+<div class="main">
+   <header class="post-header">
+          <h1><!-- $title --></h1>
+         <div class="post-meta">
+         
+        <span class="cat-links">#<a href="/javascript/basics/basics.html">Basics</a></span>
+      </div>
+   
+  </header>
+ <div class="post-content">
+
+<p class="post-intro">In JavaScript, a <em>string</em> is a sequence of characters used to represent text. Strings are a primitive data type, but they can also be treated as objects using the <em>String</em> wrapper object. Strings are immutable, meaning once created, their contents cannot be changed, though you can create new strings based on modifications of existing ones.</p>
+<pre><code class="language-js">//you can use single or double quotes
+//mix and match the quotes as long as the inside doesn&apos;t match the outside
+let okay = &quot;it&apos;s alright&quot;;
+let him = &quot;they call him &apos;Fred&apos;&quot;;
+let me = &apos;they call me &quot;Fred&quot;&apos;;
+
+console.log(okay, him, me)
+//it&apos;s alright they call him &apos;Fred&apos; they call me &quot;Fred&quot;
+
+//string concatenation (join together)
+let firstName = &apos;Michael&apos;;
+let lastName = &apos;Cain&apos;;
+let fullName = firstName + &apos; &apos; + lastName;
+//fullName = firstName space lastName
+
+console.log(fullName);
+//Michael Cain
+
+console.log(&apos;My name is &apos; + fullName);
+//My name is Michael Cain
+
+//getting individual characters
+//fullName = Michael Cain
+console.log(fullName[2]); //c
+//javascript starts counting from 0 ie. M=0, i=1, c=2
+
+//fullName = Michael Cain
+console.log(fullName[8]); //C
+//spaces are included in the count
+
+//string length
+//fullName = Michael Cain
+console.log(fullName.length); //12
+//counting starts at 1 and includes spaces</code></pre>
+
+<h2>Some Common String Methods</h2>
+
+<p>Strings have built-in properties and methods. Some commonly used ones include:</p>
+<pre><code class="language-js">let fullName = &apos;Michael Cain&apos;;
+console.log(fullName.toUpperCase());
+//MICHAEL CAIN
+
+let result = fullName.toLocaleLowerCase();
+console.log(result);
+//michael cain
+
+let email = &apos;mike@home.co.uk&apos;;
+//indexOf() - starts count at 0
+let index = email.indexOf(&apos;@&apos;);
+console.log(&apos;index of the @ sign is&apos;, index);
+//index of the @ sign is 4
+
+//lastIndexOf() - last occurance of
+let result = email.lastIndexOf(&apos;m&apos;);
+console.log(result); //7
+
+//charAt() - returns the character at the specified index
+let str = &quot;hello&quot;
+console.log(str.charAt(1)); //e
+
+let email = &apos;mike@home.co.uk&apos;;
+//slice()
+//count the first parameter from the beginning
+//count the second parameter from the beginning 
+let result = email.slice(0,5);
+console.log(result); //mike@
+
+//slice includes 012/ 34567 /8
+let result = email.slice(3,8);
+console.log(result); //e@hom
+
+//If you omit the second parameter, the method will slice out the rest of the string
+let result = email.slice(6);
+console.log(result); //ome.co.uk
+
+//negative numbers count from the end
+let result = email.slice(-8);
+console.log(result); //me.co.uk
+
+let result = email.slice(-9,-3);
+console.log(result); //ome.co
+
+let email = &apos;mike@home.co.uk&apos;;
+//substring() are similar to slice() but they cannot except negative indexes
+//slice includes 0123/ 45678 /9
+let result = email.substring(3,9);
+console.log(result); //e@home
+
+//substr() - starts from 3 + 9
+//includes 012/ 312345678/ 9
+let result = email.substr(3,9);
+console.log(result); //e@home.co
+
+let email = &apos;mike@home.co.uk&apos;;
+//replace()
+let result = email.replace(&apos;m&apos;, &apos;w&apos;);
+console.log(result); //wike@home.co.uk
+//replaces the first instance
+
+let result = email.replace(&apos;e&apos;, &apos;w&apos;);
+console.log(result); //mikw@home.co.uk
+//only replaces first instance of multi instances
+
+//split(separator) - splits the string into an array based on a separator.
+let str = &quot;Hello,World&quot;;
+console.log(str.split(&quot;,&quot;));
+//[&quot;Hello&quot;, &quot;World&quot;]
+
+//the trim() method removes whitespace from both sides of a string
+let text = &quot;  This is untidy    &quot;
+let result = text.trim()
+console.log(result)
+//This is untidy
+
+//Escape Characters - Special characters can be included in strings using escape sequences:
+
+// \n - Newline
+// \t - Tab
+// \\ - Backslash
+// \&apos; - Single quote
+// \&quot; - Double quote
+
+let str = &quot;Hello\nWorld&quot;;
+console.log(str);
+// Hello
+// World</code></pre>
+
+<h2>String Immutability</h2>
+
+<p>Strings are immutable, meaning you cannot change a character directly:</p>
+<pre><code class="language-js">let str = &quot;Hello&quot;;
+str[0] = &quot;h&quot;;
+//This will not change the string
+console.log(str);
+//Hello
+
+//Instead, you can create a new string:
+let newStr = &quot;h&quot; + str.slice(1);
+console.log(newStr);
+//hello</code></pre>
+
+  </div>
+   <div class="related-post-wrap">
+  <h2>Similar in Basics</h2>
+  <div class="related-wrap"></div>
+</div>
+  </div>
+
+<!-- @include ../includes/_footer -->
+</div>
+<script>
+   const linkTitle = 'Strings'
+  const linkCat = 'basicsCat'
+  const allCatsLink = 'Basics'
+  </script>
+  <!-- @include ../includes/_scripts -->
+
+</body>
+</html>

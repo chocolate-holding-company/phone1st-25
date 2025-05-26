@@ -1,0 +1,271 @@
+@use "sass:math";
+@use "root/" as *;
+
+.dropdown-area {
+  max-width: 700px;
+  @include margin(math.div($spacer, 3) auto $spacer*1.5 auto);
+}
+
+.dropdown .trigger {
+  border-bottom: 1px solid #ddd;
+  padding: 15px;
+  color: $black;
+  position: relative;
+  cursor: pointer;
+  font-size: 1.6rem;
+}
+.dropdown .trigger::after {
+  content: ">";
+  display: inline-block;
+  position: absolute;
+  right: 15px;
+  transform: rotate(90deg) scale(0.5, 1);
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+.dropdown .trigger.active::after {
+  transform: rotate(-90deg) scale(0.5, 1);
+}
+.dropdown .content {
+  display: none;
+
+  p {
+    font-size: $secondary;
+    padding: math.div($spacer, 2) 10px;
+    margin-bottom: 0;
+  }
+}
+.dropdown .content.active {
+  display: block;
+}
+
+//Tabs
+.tabs-area {
+   max-width: 700px;
+  @include margin($spacer auto $spacer*1.5 auto);
+}
+
+.tabs ul {
+  margin: 0;
+  background: $white;
+}
+
+.tabs .trigger {
+  list-style-type: none;
+  margin: 0;
+  @include border-top-radius(6px);
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: $lead;
+  cursor: pointer;
+}
+.tabs .trigger.active {
+  background: #eee;
+  color: white;
+}
+.tabs .content {
+  background: #fbfbfb;
+  padding:15px 15px 1px 15px;
+  border-radius: 6px;
+  display: none;
+}
+.tabs .content.active {
+  display: block;
+  background: #eee;
+}
+
+.tabs #one.content.active {
+  border-top-left-radius: 0;
+}
+
+@include media(700) {
+  .tabs .trigger {
+    font-size: 1.5rem;
+  }
+}
+
+//tool-tip
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+  color: #ff6565;
+  border-bottom: 1px dotted #ff6565;
+}
+
+.tip {
+  visibility: hidden;
+  width: 150px;
+  text-align: center;
+  background-color: #ff6565;
+  color: #fff !important;
+  border-radius: 10px;
+  padding: 5px 0;
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  margin-left: -75px;
+  opacity: 0;
+  transition: opacity 0.3s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -4px;
+    border-width: 4px;
+    border-style: solid;
+    border-color: transparent;
+    border-top-color: #ff6565;
+  }
+
+  &.active {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+//snackbar
+.snackbar-area {
+  max-width: 700px;
+  @include margin(0 auto $spacer auto);
+  text-align: center;
+  padding: math.div($spacer, 2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  button {
+    width: 200px;
+    height: 50px;
+  }
+
+  p {
+    font-size: $secondary;
+    @include margin(10px null 0 null);
+  }
+}
+
+.snackbar {
+  width: 200px;
+  padding: 20px;
+  position: fixed;
+  left: 50%;
+  margin-left: -100px;
+  top: 0;
+  border-radius: 0 0 5px 5px;
+  box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.2);
+  background: #ff6565;
+  text-align: center;
+  color: #fff !important;
+  margin-top: -100%;
+  transition: all 0.2s;
+  z-index: 2000;
+}
+
+@include media(900) {
+  .snackbar {
+    margin-left: -50px;
+  }
+}
+.snackbar.active {
+  margin-top: 0;
+}
+
+//signup form
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  @include padding(20px);
+  @include margin(math.div($spacer, 2) auto);
+
+  input {
+    margin: math.div($spacer, 2) 0;
+  }
+  h4 {
+    font-weight: 300;
+    font-size: $lead;
+  }
+}
+
+.feedback-form {
+  text-align: center;
+  font-size: $lead;
+  padding: 0 20px;
+  color: $error-color;
+}
+
+.feedback-form.successtext {
+  color: $success-color;
+}
+
+.signup-form .success {
+  outline: 2px solid $success-color;
+  color: $success-color;
+}
+
+.signup-form .error {
+  outline: 2px solid $error-color;
+  color: $error-color;
+}
+
+.refresh {
+  color: $link-color !important;
+  cursor: pointer;
+  margin-top: $spacer-small;
+
+  &:hover {
+    color: $hover-color;
+  }
+}
+
+.popup-content-area {
+  position: relative;
+
+  button {
+    margin: 20px auto;
+  }
+
+  .popup-wrapper {
+    background: rgba(0, 0, 0, 0.5);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 110;
+
+    .popup {
+      width: 100%;
+      max-width: 700px;
+      margin: 5% auto;
+      padding: 20px;
+      background: white;
+      position: relative;
+      color: $black;
+      overflow: scroll;
+      height: 80vh;
+
+      h3 {
+        margin-top: $spacer;
+        text-align: center;
+        font-size: 1.8rem;
+      }
+    }
+
+    .popup-close {
+      position: absolute;
+      top: 5px;
+      right: 15px;
+      cursor: pointer;
+      font-size: 2rem;
+    }
+  }
+}

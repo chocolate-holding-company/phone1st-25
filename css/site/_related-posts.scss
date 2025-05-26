@@ -1,0 +1,63 @@
+//Related Posts
+
+@use "../root/" as *;
+
+.related-post-wrap {
+ //margin-bottom: $spacer*2;
+
+ h2 {
+  font-size: 1.6rem;
+  margin-bottom: $spacer;
+  text-align: center;
+ }
+
+ .line {
+  color: $menu-line;
+ }
+}
+
+.related-post {
+ border: 1px dashed $light-gray;
+ padding: 15px;
+ margin-bottom: $spacer-small;
+ text-align: center;
+
+ h3 {
+  font-size: 1.2rem;
+ }
+}
+
+@include media(600) {
+ .related-post-wrap {
+  margin-bottom: $spacer-small;
+
+  h2 {
+   &:before,
+   &:after {
+    content: "―";
+    color: $menu-line;
+    @include margin(null 5px);
+   }
+  }
+ }
+
+ .related-wrap {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  column: 20px;
+ }
+
+ .related-post {
+  flex: 1 300px;
+  margin-bottom: 0;
+ }
+}
+
+@include media(900) {
+ .related-post-wrap {
+  margin-bottom: 0;
+ }
+}

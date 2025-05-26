@@ -1,0 +1,62 @@
+// =============
+// Images
+// =============
+
+@use "../root/" as *;
+
+figure {
+  text-align: center;
+}
+
+figcaption {
+  font-size: $secondary;
+  font-family: $heading-font;
+  line-height: 1.4;
+  color: $dark-gray;
+}
+
+//framed image
+.img-framed {
+  background-color: $white;
+  padding: 1rem;
+  border-radius: $radius;
+  border: 1px solid $light-gray;
+  box-shadow: 2px 2px 2px $light-gray;
+}
+
+//circled image
+.img-circle {
+  border-radius: 50rem !important;
+}
+
+//images Phone1st
+.alignleft,
+.alignright,
+.aligncenter {
+  @include center;
+  display: block;
+  margin-bottom: $spacer;
+}
+
+// We start to align the images and captions
+@include media(900) {
+  .alignright {
+    float: right;
+  }
+
+  .alignleft {
+    float: left;
+  }
+
+  figure.alignright,
+  img.alignright {
+    margin-left: $spacer;
+    margin-top: 10px;
+  }
+
+  figure.alignleft,
+  img.alignleft {
+    margin-right: $spacer;
+    margin-top: 10px;
+  }
+}

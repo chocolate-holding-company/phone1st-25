@@ -1,0 +1,84 @@
+// =======================
+// Variables
+// =======================
+@use "bourbon" as *;
+
+// TYPOGRAPHY
+$font: "Work Sans", sans-serif;
+$heading-font: $font;
+$code-font: "Source Code Pro", monospace;
+$icon-font: "";
+
+$font-size: 1.2rem;
+
+$lead: calc($font-size * 1.1);
+$secondary: calc($font-size / 1.125);
+$third: calc($font-size / 1.255);
+
+// SIZE
+$radius: 0.1875rem;
+$spacer: 2rem;
+$spacer-large: 4rem;
+$spacer-medium: 3rem;
+$spacer-small: 1rem;
+$spacer-tiny: 0.5rem;
+
+// COLOR
+$black: #1c0301;
+$white: #fff;
+$dark-gray: #575757;
+$medium-gray: #999;
+$light-gray: #ddd;
+
+// Site colors
+$color-dark: rgb(0, 48, 135);
+$color-light: rgb(0, 112, 224);
+$menu-line: $color-light;
+$menu-hover-color: $medium-gray;
+
+// Font Colors
+$font-color: $medium-gray;
+$link-color: $color-light;
+$hover-color: $color-dark;
+
+// Background Colors
+$background: $light-gray;
+$light-background: tint($background, 65%);
+
+// Informaton colors
+$error-color: #ba221d;
+$alert-color: #bd912f;
+$success-color: #3f913a;
+
+// Hamburger colors
+$hamburger: $medium-gray;
+$hamburger-open: $white;
+
+// Button
+$button-color: $white;
+$button-background: $link-color;
+
+// Border
+$border: 1px dashed $light-gray;
+
+// Animations
+$duration: 150ms;
+$timing: ease;
+
+// consistant paragraphs
+.lead {
+ font-size: $lead;
+}
+
+.secondary {
+ font-size: $secondary;
+}
+
+.third {
+ font-size: $third;
+}
+
+//Extra space classes
+// .medium {
+//   margin-bottom:1.5rem;
+// }

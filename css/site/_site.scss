@@ -1,0 +1,131 @@
+// =======================
+// Site
+// =======================
+
+@use "../root/" as *;
+
+html {
+ -webkit-overflow-scrolling: touch;
+ -webkit-tap-highlight-color: $light-gray;
+}
+
+body {
+ color: $font-color;
+ font-family: $font;
+ font-feature-settings: "kern", "liga", "pnum";
+ font-size: $font-size;
+ font-weight: 300;
+ line-height: 1.5;
+ text-rendering: optimizeLegibility;
+}
+
+a {
+ color: $link-color;
+ text-decoration: none;
+ text-decoration-skip-ink: auto;
+ transition: color $duration $timing;
+
+ @media (hover: hover) and (pointer: fine) {
+  &:hover {
+   color: $hover-color;
+  }
+ }
+}
+
+.wrapper {
+ padding: $spacer-small 5%;
+}
+
+.page-header {
+ border-bottom: 6px solid $light-gray;
+ @include padding($spacer-small null 0 null);
+
+ p {
+  letter-spacing: 2px;
+  margin-bottom: 0;
+  color: $dark-gray;
+ }
+}
+.inner {
+ display: flex;
+ flex-direction: row;
+ flex-wrap: nowrap;
+ justify-content: space-between;
+ align-items: center;
+}
+
+.logo {
+ display: flex;
+ align-items: center;
+ img {
+  width: 90px;
+ }
+}
+
+.main {
+ @include padding($spacer null);
+}
+
+.footer {
+ border-top: $border;
+ padding: $spacer-small 0 $spacer 0;
+ p {
+  margin-bottom: $spacer-small;
+  color: $dark-gray;
+ }
+}
+.footer-inner {
+ text-align: center;
+}
+
+.footer-cat-links {
+ text-align: center;
+ margin-bottom: $spacer-small;
+ border-bottom: $border;
+ padding-bottom: $spacer-small;
+ color: $medium-gray;
+ font-size: $third;
+ a {
+  display: inline;
+
+  // margin-left: 2px;
+  // margin-right: 2px;
+
+  &:after {
+   content: " . ";
+   margin-left: 2px;
+   margin-right: 2px;
+  }
+
+  &:last-child:after {
+   content: "";
+  }
+ }
+}
+
+@include media(700) {
+ .footer-inner {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+ }
+}
+
+@include media(900) {
+ .wrapper {
+  padding: $spacer-small 2%;
+ }
+ .inner,
+ .page-header,
+ .main,
+ .footer,
+ .footer-inner {
+  max-width: 900px;
+  @include center;
+ }
+ .main {
+  @include padding($spacer null $spacer-large null);
+ }
+}

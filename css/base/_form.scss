@@ -1,0 +1,155 @@
+// =======================
+// Forms
+// =======================
+
+@use "../root/" as *;
+
+label,
+select,
+textarea {
+ display: block;
+ margin-bottom: $spacer-small;
+}
+
+fieldset {
+ margin-top: calc($spacer / 2);
+}
+legend {
+ margin-bottom: calc($spacer / 2);
+}
+
+#{$all-text-inputs} {
+ appearance: none;
+ outline: none;
+ border: 1px solid $light-gray;
+ transition: border-color $duration $timing;
+ width: 100%;
+ font-size: $secondary;
+ background-color: transparent;
+ border-radius: $radius;
+ box-shadow: inset 0 1px 2px rgba(#000, 0.26);
+ margin-bottom: 5px;
+ padding: calc($spacer / 3);
+
+ &:focus {
+  border: 1.5px solid $color-dark;
+  box-shadow: inset 1px 1px 3px rgba($color-light, 0.4);
+ }
+
+ &:disabled {
+  cursor: not-allowed;
+  box-shadow: none;
+
+  @media (hover: hover) {
+   &:hover {
+    border-color: $error-color;
+   }
+  }
+ }
+ &::placeholder {
+  color: $font-color;
+  opacity: 0.75;
+ }
+}
+
+[type="search"] {
+ appearance: textfield;
+ -webkit-appearance: textfield;
+}
+
+textarea {
+ resize: vertical;
+}
+
+[type="checkbox"],
+[type="radio"] {
+ display: inline;
+ margin: 0;
+}
+
+[type="file"],
+select {
+ width: 100%;
+}
+
+.top-contact {
+ text-align: center;
+ margin-top: $spacer-small;
+ padding-bottom: $spacer-tiny;
+ p {
+  margin-bottom: $spacer-small;
+  &:last-child {
+   margin-bottom: 0;
+  }
+ }
+}
+
+.contact-form {
+ max-width: 500px;
+ @include margin($spacer-small auto 0 auto);
+
+ button {
+  width: 100px;
+  @include margin($spacer-medium auto $spacer-small auto);
+ }
+}
+
+.form-field {
+ margin: 30px 0;
+ p.error {
+  color: #fe3131;
+  font-size: $secondary;
+ }
+}
+
+//modal
+.overlay {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background: rgba(0, 0, 0, 0.5);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ z-index: 1000;
+}
+.modal {
+ background: white;
+ padding: 20px 40px;
+ border-radius: 8px;
+ text-align: center;
+ box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+ max-width: 400px;
+ width: 100%;
+}
+.modal h2 {
+ margin-bottom: 10px;
+ font-size: 1.5em;
+}
+.modal button {
+ margin-top: 20px;
+ padding: 8px 16px;
+ background: #0075ff;
+ color: white;
+ border: none;
+ border-radius: 4px;
+ cursor: pointer;
+}
+
+[x-cloak] {
+ display: none !important;
+}
+
+//transitions
+.modal {
+ transition: all ease-in 300ms;
+ transition-delay: 300ms;
+}
+.modal.on-screen {
+ transform: translateY(0);
+}
+.modal.off-screen {
+ transform: translateY(-100vh);
+}
