@@ -1,0 +1,378 @@
+ <!DOCTYPE html> <html lang="en"> <head> <script async src="https://www.googletagmanager.com/gtag/js?id=G-7WCWMB5E47"></script> <script> window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+    
+          gtag('config', 'G-7WCWMB5E47'); </script> <meta charset="utf-8"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Arrays in Modern Javascript</title> <meta name="HandheldFriendly" content="True"> <meta name="mobile-web-app-capable" content="yes"> <meta name="description" content="In JavaScript, strings are sequences of characters used to represent text. They can also be treated as objects using the String wrapper object."> <meta name="author" content="h@phone1st.org"> <meta name="robots" content="INDEX,FOLLOW"> <meta name="keywords" content="arrays, javascript"> <link rel="canonical" href="https://phone1st.org/javascript/basics/arrays.html"> <link rel="apple-touch-icon" href="apple-touch-icon.png"> <meta property="og:site_name" content="phone1st"> <meta property="og:type" content="website"> <meta property="og:title" content="Arrays in Modern Javascript"> <meta property="og:description" content="In JavaScript, strings are sequences of characters used to represent text. They can also be treated as objects using the String wrapper object."> <meta property="og:url" content="https://phone1st.org/javascript/basics/arrays.html"> <meta property="og:image" content="https://phone1st.org/images/modern-javascript.png"> <meta property="og:image:width" content="1200"> <meta property="og:image:height" content="630"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="Arrays in Modern Javascript"> <meta name="twitter:description" content="In JavaScript, strings are sequences of characters used to represent text. They can also be treated as objects using the String wrapper object."> <meta name="twitter:url" content="https://phone1st.org/javascript/basics/arrays.html"> <meta name="twitter:image:src" content="https://phone1st.org/images/modern-javascript.png"> <link rel="stylesheet" href="../../css/style.css"> <script src="../../js/alpine-start.js"></script> </head> <body class="" onload="spinner()"> <div class="wrapper"> <button id="topBtn" title="Back to top">Top</button> <div id="loader-wrapper"> <div id="loader"></div> <div class="loader-section section-left"></div> <div class="loader-section section-right"></div> </div> <header class="page-header" x-data="{ open: false }"> <div class="inner"> <div class="logo"> <a href="/"><img src="../../images/phone1st-logo.webp" alt="Phone1st logo image"></a> <p><a href="/javascript/javascript.html">Modern Javascript</a></p> </div> <div @click="open = !open"> <div class="hamburger hamburger-box hamburger--squeeze" :class="{ open }"> <div class="hamburger-inner"></div> </div> </div> </div> <div x-show="open" class="main-navigation" x-transition.duration.500ms x-cloak @click="open = false"> <section class="menu-wrap"> <ul role="list" class="top-links"> <li><a id="cheat-sheets" href="/cheat-sheets/cheat-sheets.html">Cheat-Sheets</a></li> <li><a id="projects" href="/projects/projects.html">Projects</a></li> </ul> <ul role="list"> <li><a id="javascript" href="/javascript/javascript.html">Modern Javascript</a> <ul role="list"> <li><a id="basics" class="line" href="/javascript/basics/basics.html">Basics</a> <ul role="list" class="insert-basic-links"></ul> </li> </ul> <ul role="list"> <li><a id="control-flow" class="line" href="/javascript/control-flow/control-flow.html">Control Flow</a> <ul role="list" class="insert-control-links"></ul> </li> </ul> </li> </ul> </section> </div> </header> <div class="main"> <header class="post-header"> <h1>Arrays</h1> <div class="post-meta"> <span class="cat-links">#<a href="/javascript/basics/basics.html">Basics</a></span> </div> </header> <div class="post-content"> <p class="post-intro">JavaScript <em>arrays</em> are ordered collections of values that can hold any data type (<em>numbers, strings, booleans, objects,</em> even other <em>arrays</em>). They are a fundamental part of JavaScript and are used extensively for storing and manipulating lists of data.</p> <p>Here&#8217;s a breakdown of key concepts related to arrays in JavaScript:</p> <h2>Creating Arrays</h2> <pre><code class="language-js">//Array Literal: The most common way to create an array is using square brackets `[]` with comma-separated values inside:
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+let numbers = [1, 2, 3, 4, 5];
+let mixed = [1, &quot;hello&quot;, true, null, {}];
+let emptyArray = [];
+
+//Array constructor: Less common:
+let colors = new Array(&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;);
+//Below creates an array with a length of 5 (empty elements)
+let sizes = new Array(5);
+
+//It&apos;s generally recommended to use the array literal syntax for better readability and consistency.</code></pre> <h2>Accessing Array Elements</h2> <pre><code class="language-js">//Arrays are zero-indexed, meaning the first element is at index 0, the second at index 1, and so on. You access elements using square brackets [] with the index inside:
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+console.log(fruits[0]); //apple
+console.log(fruits[1]); //banana
+console.log(fruits[2]); //orange
+
+//Array Length
+//The length property of an array returns the number of elements in the array:
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+console.log(fruits.length); //3
+
+//You can also use the length property to add new elements at the end of the array:
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+fruits[fruits.length] = &quot;grape&quot;;
+console.log(fruits);
+//[&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;grape&quot;]
+
+//Adding and Removing Elements
+
+//push()
+//Adds one or more elements to the end of the array and returns the new length.
+let fruits = [&quot;apple&quot;, &quot;banana&quot;];
+fruits.push(&quot;orange&quot;);
+console.log(fruits);
+//[&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;]
+
+//pop()
+//Removes the last element from the array and returns that element.
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+let lastFruit = fruits.pop();
+console.log(fruits);
+//[&quot;apple&quot;, &quot;banana&quot;]
+console.log(lastFruit);
+//orange
+
+//unshift()
+//Adds one or more elements to the beginning of the array and returns the new length.
+let fruits = [&quot;banana&quot;, &quot;orange&quot;];
+fruits.unshift(&quot;apple&quot;);
+console.log(fruits);
+//[&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;]
+
+//shift()
+//Removes the *first* element from the array and returns that element.
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+let firstFruit = fruits.shift();
+console.log(fruits);
+//[&quot;banana&quot;, &quot;orange&quot;]
+console.log(firstFruit);
+//apple
+
+//splice(startIndex, deleteCount, ...items)
+//A versatile method that can add or remove elements at any position in the array.
+//startIndex: The index at which to start changing the array.
+//deleteCount: The number of elements to remove from startIndex. If 0, no elements are removed.
+//...items: Optional. The elements to add to the array, starting at startIndex.
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;grape&quot;];
+
+//Remove 1 element starting at index 2 (&quot;orange&quot;)
+fruits.splice(2, 1);
+console.log(fruits);
+//[&quot;apple&quot;, &quot;banana&quot;, &quot;grape&quot;]
+
+//Add &quot;kiwi&quot; and &quot;mango&quot; starting at index 1
+fruits.splice(1, 0, &quot;kiwi&quot;, &quot;mango&quot;);
+console.log(fruits);
+//[&quot;apple&quot;, &quot;kiwi&quot;, &quot;mango&quot;, &quot;banana&quot;, &quot;grape&quot;]
+
+//Remove 2 elements starting at index 2 and add &quot;pear&quot;
+fruits.splice(2, 2, &quot;pear&quot;);
+console.log(fruits);
+//[&quot;apple&quot;, &quot;kiwi&quot;, &quot;pear&quot;, &quot;grape&quot;]
+
+//Array.from()
+//To convert an ordinary object that&apos;s not iterable or array-like to an array.
+//returns an array from any object with a length property.
+console.log(Array.from(&quot;Hello&quot;))
+//[&apos;H&apos;, &apos;e&apos;, &apos;l&apos;, &apos;l&apos;, &apos;o&apos;]
+console.log(Array.from([1, 2, 3], (x) =&gt; x + x));
+//[2, 4, 6]
+//Create an array based on a property of DOM Elements
+const images = document.querySelectorAll(&quot;img&quot;);
+const sources = Array.from(images, (image) =&gt; image.src);
+const insecureSources = sources.filter((link) =&gt; link.startsWith(&quot;http://&quot;));
+//Should create array of images with src starting with &apos;http://&apos;</code></pre> <h2>Iterating Over Arrays</h2> <pre><code class="language-js">//There are several ways to loop through the elements of an array:
+
+//for loop: The traditional loop.
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+for (let i = 0; i &lt; fruits.length; i++) {
+console.log(fruits[i]); //apple banana orange
+}
+
+//for...of loop (ES6+):
+//A more concise way to iterate over the values of an iterable (like arrays).
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+for (let fruit of fruits) {
+console.log(fruit); //apple banana orange
+}
+
+//forEach() method:
+//Executes a provided function once for each array element.
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+fruits.forEach(function(fruit) {
+console.log(fruit); //apple banana orange
+});
+//Using an arrow function (more concise)
+fruits.forEach(fruit =&gt; console.log(fruit)); //apple banana orange</code></pre> <h2>Common Array Methods</h2> <pre><code class="language-js">//JavaScript provides many built-in methods to manipulate and work with arrays. Some of the most common include:
+
+//concat()
+//Returns a new array that is the result of merging two or more arrays.
+let arr1 = [1, 2];
+let arr2 = [3, 4];
+let combined = arr1.concat(arr2);
+//[1, 2, 3, 4]
+
+//slice(start, end)
+//Returns a new array containing a portion of the original array, from start index up to (but not including) end index.
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;grape&quot;];
+let sliced = fruits.slice(1, 3);
+//[&quot;banana&quot;, &quot;orange&quot;]
+let slicedFromEnd = fruits.slice(-2);
+//[&quot;orange&quot;, &quot;grape&quot;]
+
+//join(separator)
+//Returns a string by concatenating all of the elements in an array, separated by the specified separator (default is a comma ,).
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+let joined = fruits.join(&quot; - &quot;);
+//&quot;apple - banana - orange&quot;
+
+//indexOf(searchElement, fromIndex)
+//Returns the first index at which a given element can be found in the array, or -1 if it is not present.
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;banana&quot;];
+console.log(fruits.indexOf(&quot;banana&quot;));    //1
+console.log(fruits.indexOf(&quot;banana&quot;, 2)); //3
+console.log(fruits.indexOf(&quot;kiwi&quot;));      //-1
+
+//lastIndexOf(searchElement, fromIndex)
+//Returns the last index at which a given element can be found in the array, or `-1` if it is not present. Searches backwards from `fromIndex` (default is the end of the array).
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;banana&quot;];
+console.log(fruits.lastIndexOf(&quot;banana&quot;)); //3
+
+//includes(searchElement, fromIndex)
+//Determines whether an array includes a certain element, returning true or false.
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+console.log(fruits.includes(&quot;banana&quot;)); //true
+console.log(fruits.includes(&quot;kiwi&quot;));   //false
+
+//reverse()
+//Reverses the order of the elements in an array in place (modifies the original array).
+let fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+fruits.reverse();
+console.log(fruits);
+//[&quot;orange&quot;, &quot;banana&quot;, &quot;apple&quot;]
+
+//sort(compareFunction)
+//Sorts the elements of an array in place and returns the sorted array. The default sort order is lexicographic (based on UTF-16 code units), dictionary order. You can provide a compareFunction to define a custom sort order.
+let fruits = [&quot;orange&quot;, &quot;banana&quot;, &quot;apple&quot;];
+fruits.sort();
+//[&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;] - returns alphabetically
+
+//Sorting numbers
+const scores = [10, 50, 20, 5, 35, 70, 45];
+scores.sort();
+console.log(scores);
+//sorts the numbers low to high but only reads the first number of the pairs
+//[10, 20, 35, 45, 5, 50, 70] - notice the 5 
+
+//reverse the numbers
+scores.reverse();
+console.log(scores);
+//[70, 50, 5, 45, 35, 20, 10]
+
+let numbers = [10, 5, 20, 1];
+numbers.sort();
+//[1, 10, 20, 5] - lexicographical sort
+
+//Custom numeric sort - ascending
+numbers.sort((a, b) =&gt; a - b);
+//[1, 5, 10, 20]
+
+//Custom numeric sort - descending
+numbers.sort((a, b) =&gt; b - a);
+//[20, 10, 5, 1]
+
+//Sorting objects
+const players = [
+  {name: &apos;hugo&apos;, score: 20},
+  {name: &apos;mary&apos;, score: 10},
+  {name: &apos;sam&apos;, score: 50},
+  {name: &apos;mike&apos;, score: 30},
+  {name: &apos;tom&apos;, score: 70}
+];
+//compares a,b and works out as below
+//this is the long version
+//players.sort((b,a) - reverse
+players.sort((a,b) =&gt; {
+  if(a.score &gt; b.score){
+    return -1;
+  } else if (b.score &gt; a.score){
+    return 1;
+  } else {
+    return 0;
+  }
+});
+//short version
+players.sort((a,b) =&gt; b.score - a.score);
+console.log(players);
+//0: {name: &quot;tom&quot;, score: 70}
+//1: {name: &quot;sam&quot;, score: 50}
+//2: {name: &quot;mike&quot;, score: 30}
+//3: {name: &quot;hugo&quot;, score: 20}
+//4: {name: &quot;mary&quot;, score: 10}}
+
+//map(callbackFn)
+//Creates a new array with the results of calling a provided function on every element in the calling array.
+let numbers = [1, 2, 3];
+let doubled = numbers.map(number =&gt; number * 2);
+//[2, 4, 6]
+
+const prices = [20, 10, 30, 25, 15, 40, 80, 5];
+//new array with half price values
+const salePrices = prices.map(price =&gt; price / 2);
+console.log(salePrices);
+//result: [10, 5, 15, 12.5, 7.5, 20, 40, 2.5]
+
+const products = [
+ {name: &apos;gold star&apos;, price: 20},
+ {name: &apos;mushroom&apos;, price: 40},
+ {name: &apos;green shells&apos;, price: 30},
+ {name: &apos;banana skin&apos;, price: 10},
+ {name: &apos;red shells&apos;, price: 50}
+];
+//if the price is greater than 30 return products with half the price
+const saleProducts = products.map(product =&gt; {
+ if(product.price &gt; 30){
+  return {name: product.name, price: product.price / 2}
+ } else {
+  return product;
+ }
+});
+console.log(saleProducts);
+//0: {name: &quot;gold star&quot;, price: 20}
+//1: {name: &quot;mushroom&quot;, price: 20}
+//2: {name: &quot;green shells&quot;, price: 30}
+//3: {name: &quot;banana skin&quot;, price: 10}
+//4: {name: &quot;red shells&quot;, price: 25}
+
+//filter(callbackFn)
+//Creates a new array with all elements that pass the test implemented by the provided function.
+let numbers = [1, 2, 3, 4, 5];
+let evenNumbers = numbers.filter(number =&gt; number % 2 === 0);
+//[2, 4]
+
+const scores = [10, 30, 15, 25, 50, 40, 5];
+//only show scores greater than 20
+const highScores = scores.filter(score =&gt; score &gt; 20);
+console.log(highScores);
+//[30, 25, 50, 40]
+
+const users = [
+ {name: &apos;peter&apos;, premium: true},
+ {name: &apos;james&apos;, premium: false},
+ {name: &apos;rick&apos;, premium: false},
+ {name: &apos;john&apos;, premium: true}
+];
+const premiumUsers = users.filter(user =&gt; user.premium);
+console.log(premiumUsers);
+//0: {name: &quot;peter&quot;, premium: true}
+//1: {name: &quot;john&quot;, premium: true}
+
+//reduce(callbackFn, initialValue)
+//Executes a reducer function (provided as a callback) on each element of the array, resulting in a single output value.
+let numbers = [1, 2, 3, 4];
+let sum = numbers.reduce((accumulator, currentValue) =&gt; accumulator + currentValue, 0); //10
+
+//Doesn&apos;t necessarily return a new array
+//acc = accumalate - optional name
+//curr = current - optional name
+const scores = [10, 20, 60, 40, 70, 90, 30];
+const result = scores.reduce((acc, curr) =&gt; {
+ if(curr &gt; 50){
+  acc++;
+ }
+  return acc;
+ }, 0);
+console.log(result); //3
+//3 scores over 50
+
+const scores = [
+  {player: &apos;james&apos;, score: 50},
+  {player: &apos;mary&apos;, score: 30},
+  {player: &apos;hugo&apos;, score: 70},
+  {player: &apos;mary&apos;, score: 60},
+  {player: &apos;james&apos;, score: 50},
+  {player: &apos;mary&apos;, score: 40},
+  {player: &apos;hugo&apos;, score: 70},
+  {player: &apos;mary&apos;, score: 10}
+];
+const maryTotal = scores.reduce((acc, curr) =&gt; {
+  if(curr.player === &apos;mary&apos;){
+    acc += curr.score;
+  }
+  return acc;
+}, 0);
+console.log(maryTotal); //140
+//mary score 30 + 60 + 40 + 10
+
+//reduceRight(callbackFn, initialValue)
+//Similar to reduce(), but applies the reducer function from right to left.
+
+//every(callbackFn)
+//Tests whether all elements in the array pass the test implemented by the provided function. Returns true if they do, and false otherwise.
+let numbers = [2, 4, 6, 8];
+let allEven = numbers.every(number =&gt; number % 2 === 0); //true
+
+//some(callbackFn)
+//Tests whether at least one element in the array passes the test implemented by the provided function. Returns true if at least one element passes, and false otherwise.
+let numbers = [1, 3, 5, 2];
+let hasEven = numbers.some(number =&gt; number % 2 === 0); //true
+
+//find(callbackFn)
+//Returns the value of the first element in the array that satisfies the provided testing function. If no element satisfies the function, undefined is returned.
+let numbers = [10, 15, 20, 25];
+let firstGreaterThan18 = numbers.find(number =&gt; number &gt; 18); //20
+
+const scores = [10, 5, 0, 40, 60, 10, 20, 70];
+const firstHighScore = scores.find(score =&gt; score &gt; 50);
+console.log(firstHighScore); //60 - first value
+
+//findIndex(callbackFn)
+//Returns the index of the first element in the array that satisfies the provided testing function. If no element satisfies the function, -1 is returned.
+let numbers = [10, 15, 20, 25];
+let indexGreaterThan18 = numbers.findIndex(number =&gt; number &gt; 18); //2
+
+//Chaining Arrays
+//First Filter, Second Map Filtered results
+const products = [
+ {name: &apos;gold star&apos;, price: 30},
+ {name: &apos;green shell&apos;, price: 10},
+ {name: &apos;red shell&apos;, price: 40},
+ {name: &apos;banana skin&apos;, price: 5},
+ {name: &apos;mushroom&apos;, price: 50}
+];
+//filter products greater than 20
+const filtered = products.filter(product =&gt; product.price &gt; 20);
+const promos = filtered.map(product =&gt; {
+return `the ${product.name} is ${product.price / 2} pounds`;
+});
+console.log(filtered);
+//0 : {name: &quot;gold star&quot;, price: 30}
+//1: {name: &quot;red shell&quot;, price: 40}
+//2: {name: &quot;mushroom&quot;, price: 50}
+console.log(promos);
+//0: &quot;the gold star is 15 pounds&quot;
+//1: &quot;the red shell is 20 pounds&quot;
+//2: &quot;the mushroom is 25 pounds&quot;
+
+//write above with neater code
+const promos = products
+ .filter(product =&gt; product.price &gt; 20)
+ .map(product =&gt; `the ${product.name} is ${product.price / 2} pounds`);</code></pre> <h2>Arrays are Objects</h2> <p>In JavaScript, arrays are a special type of object. This means they have properties (like <em>length</em>) and methods. However, unlike regular objects, arrays maintain an order of their elements using numerical indices.</p> <h2>Key Characteristics</h2> <ul> <li><strong>Resizable:</strong> JavaScript arrays can grow or shrink dynamically. You don&#8217;t need to pre-allocate a fixed size.</li> <li><strong>Can Hold Mixed Data Types:</strong> A single array can contain elements of different data types.</li> <li><strong>Not Associative Arrays:</strong> JavaScript arrays are not associative arrays (like dictionaries or maps in some other languages) where you can use arbitrary strings as keys. Array elements are accessed using numerical indices.</li> <li><strong>Zero-Indexed:</strong> As mentioned before, the first element is at index 0.</li> <li><strong>Shallow Copy:</strong> Array copy operations create shallow copies. This means if the array contains objects, the new array will contain references to the same objects. Modifying an object in the new array will also affect the object in the original array.</li> </ul> <p>Understanding and effectively using JavaScript arrays is crucial for any JavaScript developer. They are used in a wide range of tasks, from storing simple lists to managing complex data structures.</p> </div> <div class="related-post-wrap"> <h2>Similar in Basics</h2> <div class="related-wrap"></div> </div> </div> <footer class="footer"> <nav class="footer-cat-links"></nav> <div class="footer-inner"> <p class="third"> <a href="/cheat-sheets/cheat-sheets.html">Cheat-Sheets</a> . <a href="/projects/projects.html">Projects</a> </p> <p x-data class="third"> &copy;<span x-text="new Date().getFullYear()"></span> <a href="/">Phone1st</a> . <a href="/contact.html">Contact</a> . <a href="/privacy.html">Privacy</a> </p> </div> </footer> </div> <script> const linkTitle = 'Arrays'
+  const linkCat = 'basicsCat'
+  const allCatsLink = 'Basics' </script> <script src="../../js/highlight.js"></script> <script src="../../js/app.js"></script> <script src="../js/links.js"></script> <script src="../js/sidebar-links.js"></script> <script src="../js/category-link.js"></script> <script src="../js/all-category-links.js"></script> <script src="../js/related-link.js"></script> </body> </html>

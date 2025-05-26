@@ -1,0 +1,272 @@
+.lead {
+  font-size: 1.32rem;
+}
+
+.secondary {
+  font-size: 1.0666666667rem;
+}
+
+.third {
+  font-size: 0.9561752988rem;
+}
+
+.dropdown-area {
+  max-width: 700px;
+  margin: 0.6666666667rem auto 3rem;
+}
+
+.dropdown .trigger {
+  border-bottom: 1px solid #ddd;
+  padding: 15px;
+  color: #1c0301;
+  position: relative;
+  cursor: pointer;
+  font-size: 1.6rem;
+}
+
+.dropdown .trigger::after {
+  content: ">";
+  display: inline-block;
+  position: absolute;
+  right: 15px;
+  transform: rotate(90deg) scale(0.5, 1);
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+
+.dropdown .trigger.active::after {
+  transform: rotate(-90deg) scale(0.5, 1);
+}
+
+.dropdown .content {
+  display: none;
+}
+.dropdown .content p {
+  font-size: 1.0666666667rem;
+  padding: 1rem 10px;
+  margin-bottom: 0;
+}
+
+.dropdown .content.active {
+  display: block;
+}
+
+.tabs-area {
+  max-width: 700px;
+  margin: 2rem auto 3rem;
+}
+
+.tabs ul {
+  margin: 0;
+  background: #fff;
+}
+
+.tabs .trigger {
+  list-style-type: none;
+  margin: 0;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 1.32rem;
+  cursor: pointer;
+}
+
+.tabs .trigger.active {
+  background: #eee;
+  color: white;
+}
+
+.tabs .content {
+  background: #fbfbfb;
+  padding: 15px 15px 1px 15px;
+  border-radius: 6px;
+  display: none;
+}
+
+.tabs .content.active {
+  display: block;
+  background: #eee;
+}
+
+.tabs #one.content.active {
+  border-top-left-radius: 0;
+}
+
+@media only screen and (min-width: 700px) {
+  .tabs .trigger {
+    font-size: 1.5rem;
+  }
+}
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+  color: #ff6565;
+  border-bottom: 1px dotted #ff6565;
+}
+
+.tip {
+  visibility: hidden;
+  width: 150px;
+  text-align: center;
+  background-color: #ff6565;
+  color: #fff !important;
+  border-radius: 10px;
+  padding: 5px 0;
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  margin-left: -75px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -4px;
+  border-width: 4px;
+  border-style: solid;
+  border-color: transparent;
+  border-top-color: #ff6565;
+}
+.tip.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.snackbar-area {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  text-align: center;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.snackbar-area button {
+  width: 200px;
+  height: 50px;
+}
+.snackbar-area p {
+  font-size: 1.0666666667rem;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+.snackbar {
+  width: 200px;
+  padding: 20px;
+  position: fixed;
+  left: 50%;
+  margin-left: -100px;
+  top: 0;
+  border-radius: 0 0 5px 5px;
+  box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.2);
+  background: #ff6565;
+  text-align: center;
+  color: #fff !important;
+  margin-top: -100%;
+  transition: all 0.2s;
+  z-index: 2000;
+}
+
+@media only screen and (min-width: 900px) {
+  .snackbar {
+    margin-left: -50px;
+  }
+}
+.snackbar.active {
+  margin-top: 0;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  margin: 1rem auto;
+}
+.signup-form input {
+  margin: 1rem 0;
+}
+.signup-form h4 {
+  font-weight: 300;
+  font-size: 1.32rem;
+}
+
+.feedback-form {
+  text-align: center;
+  font-size: 1.32rem;
+  padding: 0 20px;
+  color: #ba221d;
+}
+
+.feedback-form.successtext {
+  color: #3f913a;
+}
+
+.signup-form .success {
+  outline: 2px solid #3f913a;
+  color: #3f913a;
+}
+
+.signup-form .error {
+  outline: 2px solid #ba221d;
+  color: #ba221d;
+}
+
+.refresh {
+  color: rgb(0, 112, 224) !important;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+.refresh:hover {
+  color: rgb(0, 48, 135);
+}
+
+.popup-content-area {
+  position: relative;
+}
+.popup-content-area button {
+  margin: 20px auto;
+}
+.popup-content-area .popup-wrapper {
+  background: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  z-index: 110;
+}
+.popup-content-area .popup-wrapper .popup {
+  width: 100%;
+  max-width: 700px;
+  margin: 5% auto;
+  padding: 20px;
+  background: white;
+  position: relative;
+  color: #1c0301;
+  overflow: scroll;
+  height: 80vh;
+}
+.popup-content-area .popup-wrapper .popup h3 {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 1.8rem;
+}
+.popup-content-area .popup-wrapper .popup-close {
+  position: absolute;
+  top: 5px;
+  right: 15px;
+  cursor: pointer;
+  font-size: 2rem;
+}

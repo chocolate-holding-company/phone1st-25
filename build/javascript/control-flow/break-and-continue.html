@@ -1,0 +1,277 @@
+ 
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+   
+    
+        
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-7WCWMB5E47"
+        ></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+    
+          gtag('config', 'G-7WCWMB5E47');
+        </script>
+    
+    
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Break and Continue in Modern Javascript</title>
+        <meta name="HandheldFriendly" content="True" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="description" content="In JavaScript, break and continue are control flow statements used within loops (for, while, do…while) to modify their behaviour." />
+        <meta name="author" content="h@phone1st.org" />
+        <meta name="robots" content="INDEX,FOLLOW" />
+        <meta name="keywords" content="break, continue, javascript" />
+        <link rel="canonical" href="https://phone1st.org/javascript/control-flow/break-and-continue.html" />
+        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+        
+        <meta property="og:site_name" content="phone1st" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Break and Continue in Modern Javascript" />
+        <meta property="og:description" content="In JavaScript, break and continue are control flow statements used within loops (for, while, do…while) to modify their behaviour." />
+        <meta property="og:url" content="https://phone1st.org/javascript/control-flow/break-and-continue.html" />
+        <meta property="og:image" content="https://phone1st.org/images/modern-javascript.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Break and Continue in Modern Javascript" />
+        <meta name="twitter:description" content="In JavaScript, break and continue are control flow statements used within loops (for, while, do…while) to modify their behaviour." />
+        <meta name="twitter:url" content="https://phone1st.org/javascript/control-flow/break-and-continue.html" />
+        <meta name="twitter:image:src" content="https://phone1st.org/images/modern-javascript.png" />
+        
+
+    <link rel="stylesheet" href="../../css/style.css" />
+    <!-- <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script> -->
+    <script src="../../js/alpine-start.js"></script>
+  </head>
+
+  <body class="" onload="spinner()">
+    <div class="wrapper">
+      <button id="topBtn" title="Back to top">Top</button>
+<div id="loader-wrapper">
+  <div id="loader"></div>
+  <div class="loader-section section-left"></div>
+  <div class="loader-section section-right"></div>
+</div>
+      <header class="page-header" x-data="{ open: false }">
+        <div class="inner">
+          <div class="logo">
+            <a href="/"><img src="../../images/phone1st-logo.webp" alt="Phone1st logo image"></a>
+                <p><a href="/javascript/javascript.html">Modern Javascript</a></p>
+          </div>
+          <div @click="open = !open">
+            <div class="hamburger hamburger-box hamburger--squeeze" :class="{ open }">
+             <div class="hamburger-inner"></div>
+            </div>
+           </div>
+          
+        </div>
+        <div x-show="open" class="main-navigation" x-transition.duration.500ms x-cloak @click="open = false">
+         
+          <section class="menu-wrap">
+         
+          <ul role='list' class="top-links">
+          <li><a id="cheat-sheets" href="/cheat-sheets/cheat-sheets.html">Cheat-Sheets</a></li>
+          <li><a id="projects" href="/projects/projects.html">Projects</a></li>
+        </ul>
+             <ul role='list'>
+               <li><a id="javascript" href="/javascript/javascript.html">Modern Javascript</a>
+                
+                <ul role='list'>
+                <li><a id="basics" class="line" href="/javascript/basics/basics.html">Basics</a>
+                  
+                  <ul role='list' class="insert-basic-links"></ul>
+                  </li>
+                </ul>
+                
+                <ul role='list'>
+                <li><a id="control-flow" class="line" href="/javascript/control-flow/control-flow.html">Control Flow</a>
+                  
+                  <ul role='list' class="insert-control-links"></ul>
+                </li>
+                </ul>
+                
+                </li>
+                </ul>
+              
+              </section>
+        </div>
+        
+        </header>
+
+<div class="main">
+   <header class="post-header">
+          <h1>Break and Continue</h1>
+         <div class="post-meta">
+         
+        <span class="cat-links">#<a href="/javascript/control-flow/control-flow.html">Control Flow</a></span>
+      </div>
+   
+  </header>
+ <div class="post-content">
+
+<p class="post-intro">In JavaScript, <em>break</em> and <em>continue</em> are control flow statements used within loops (<em>for</em>, <em>while</em>, <em>do&#8230;while</em>) to alter their behavior. Here&#8217;s an explanation of each:</p>
+
+<h2>break Statement</h2>
+
+<ul>
+<li>The <em>break</em> statement is used to <strong>exit a loop immediately</strong>, regardless of the loop&#8217;s condition.</li>
+<li>When <em>break</em> is encountered, the loop stops executing, and the program continues with the code after the loop.</li>
+<li>It is commonly used to terminate a loop early when a certain condition is met.</li>
+</ul>
+<pre><code class="language-js">for (let i = 1; i &lt;= 10; i++) {
+ if (i === 5) {
+  break; //Exit the loop when i equals 5
+ }
+ console.log(i);
+}
+//1 2 3 4
+//In this example, the loop stops when i reaches 5, and the numbers 1 through 4 are printed.</code></pre>
+
+<h2>continue Statement</h2>
+
+<ul>
+<li>The <em>continue</em> statement is used to <strong>skip the current iteration of the loop</strong> and move to the next iteration.</li>
+<li>When <em>continue</em> is encountered, the remaining code in the loop for the current iteration is skipped, and the loop proceeds to the next iteration.</li>
+<li>It is commonly used to skip specific iterations based on a condition.</li>
+</ul>
+<pre><code class="language-js">for (let i = 1; i &lt;= 5; i++) {
+ if (i === 3) {
+  continue; //Skip the iteration when i equals 3
+ }
+ console.log(i);
+}
+//1 2 4 5
+//In this example, the number 3 is skipped, and the loop continues with the next iteration.</code></pre>
+
+<h3>Practical Example</h3>
+<pre><code class="language-js">//In this case we loop through the array but we don&apos;t want to show a score of 0 so it is skipped and continues with the array. Then we&apos;ll break the loop at 100
+const scores = [50, 25, 0, 30, 100, 20, 10];
+
+for (let i = 0; i &lt; scores.length; i++) {
+  if (scores[i] === 0) {
+   continue;
+ }
+console.log(&apos;your score:&apos;, scores[i]);
+//your score: 50
+//your score: 25
+//your score: 30
+//your score: 100
+//your score: 20
+//your score: 10
+//} end the continue statement with 0 removed
+
+//break the loop at 100
+if (scores[i] === 100) {
+console.log(&apos;break the loop&apos;, scores[i]);
+//your score: 50
+//your score: 25
+//your score: 30
+//your score: 100
+//break the loop 100
+  break;
+ }
+}
+
+const colors = [&apos;red&apos;, &apos;blue&apos;, &apos;purple&apos;, &apos;white&apos;, &apos;yellow&apos;];
+for (let x = 0; x &lt; colors.length; x++) {
+ if (colors[x].includes(&apos;u&apos;)) {
+  continue
+ }
+ console.log(colors[x]);
+//red white yellow
+//note: final answer is red after taking the effect of the next break statement
+ if (colors[x].includes(&apos;e&apos;)) {
+ console.log(colors[x]);
+//red - break the first color with an &apos;e&apos; out of the remaining 3 colors
+ break;
+ }
+}</code></pre>
+
+<h2>Nested Loops</h2>
+
+<ul>
+<li>Both break and continue apply only to the innermost loop they are used in.</li>
+<li>If you need to break or continue an outer loop, you can use <strong>labeled statements</strong>.</li>
+</ul>
+
+<h3>Example with Labeled break</h3>
+<pre><code class="language-js">outerLoop: for (let i = 1; i &lt;= 3; i++) {
+ innerLoop: for (let j = 1; j &lt;= 3; j++) {
+  if (i === 2 &amp;&amp; j === 2) {
+   break outerLoop; //Exit the outer loop
+  }
+ console.log(`i: ${i}, j: ${j}`);
+ }
+}
+// Output:
+// i: 1, j: 1
+// i: 1, j: 2
+// i: 1, j: 3
+// i: 2, j: 1</code></pre>
+
+<h3>Example with Labeled continue</h3>
+<pre><code class="language-js">outerLoop: for (let i = 1; i &lt;= 3; i++) {
+ innerLoop: for (let j = 1; j &lt;= 3; j++) {
+  if (i === 2 &amp;&amp; j === 2) {
+   continue outerLoop; //Skip to the next iteration of the outer loop
+  }
+ console.log(`i: ${i}, j: ${j}`);
+ }
+}
+// Output:
+// i: 1, j: 1
+// i: 1, j: 2
+// i: 1, j: 3
+// i: 2, j: 1
+// i: 3, j: 1
+// i: 3, j: 2
+// i: 3, j: 3</code></pre>
+
+  </div>
+   <div class="related-post-wrap">
+  <h2>Similar in Control Flow</h2>
+  <div class="related-wrap"></div>
+</div>
+  </div>
+
+<footer class="footer">
+ <nav class="footer-cat-links"></nav>
+ <div class="footer-inner">
+  <p class="third">
+   <a href="/cheat-sheets/cheat-sheets.html">Cheat-Sheets</a> . 
+   <a href="/projects/projects.html">Projects</a>
+  </p>
+  <p x-data class="third">
+   &copy;<span x-text="new Date().getFullYear()"></span> <a href="/">Phone1st</a> . <a href="/contact.html">Contact</a> . <a href="/privacy.html">Privacy</a>
+   
+  </p>
+ </div>
+</footer>
+
+</div>
+<script>
+   const linkTitle = 'Break and Continue'
+  const linkCat = 'controlCat'
+  const allCatsLink = 'Control Flow'
+  </script>
+  <script src="../../js/highlight.js"></script>
+  <script src="../../js/app.js"></script>
+  <script src="../js/links.js"></script>
+  <script src="../js/sidebar-links.js"></script>
+  <script src="../js/category-link.js"></script>
+  <script src="../js/all-category-links.js"></script>
+  <script src="../js/related-link.js"></script>
+  
+  
+
+</body>
+</html>

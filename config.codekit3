@@ -9,6 +9,14 @@
   ],
   "creatorBuild" : "34704",
   "files" : {
+    "\/.gitignore" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/build\/.gitignore",
+      "oF" : 1
+    },
     "\/404.kit" : {
       "cB" : 0,
       "ft" : 2048,

@@ -1,0 +1,1 @@
+const bottomLinks=document.querySelector(".related-wrap"),relatedLinks=()=>{projectLinks.forEach((e=>{if(e!==linkTitle){let t=`<div class="related-post">\n    <h3><a href="/projects/${e.toLowerCase().split(" ").join("-")}.html">${e}</a></h3>\n    </div>`;bottomLinks.innerHTML+=t}else console.log("no related Posts")}))};relatedLinks();
