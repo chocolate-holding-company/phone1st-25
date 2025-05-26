@@ -16,4 +16,3 @@ ____
 ## Projects
 #### Page
 ____
-The above will probably have categories as the site grows.
