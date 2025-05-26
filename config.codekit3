@@ -32,7 +32,7 @@
       "oAP" : "\/build\/apple-touch-icon.png",
       "oF" : 0,
       "oIPL" : 0,
-      "opt" : 0,
+      "opt" : 1,
       "oT" : 1,
       "ou" : "lpckwebp-none",
       "q" : 90,
@@ -1068,7 +1068,7 @@
     "displayValueWasSetByUser" : 0,
     "iconImageName" : "\/apple-touch-icon.png",
     "iconImageWasSetByUser" : 0,
-    "lastBuiltDate" : 769769770.86023498
+    "lastBuiltDate" : 769982177.655128
   },
   "projectSettings" : {
     "abortBuildOnError" : 1,
