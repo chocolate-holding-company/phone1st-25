@@ -1,0 +1,121 @@
+.lead {
+  font-size: 1.32rem;
+}
+
+.secondary {
+  font-size: 1.0666666667rem;
+}
+
+.third {
+  font-size: 0.9561752988rem;
+}
+
+.flexbox-one {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  height: 300px;
+  margin-top: 4rem;
+  margin-bottom: 2rem;
+  border: 1px solid #ddd;
+}
+.flexbox-one div {
+  width: 50px;
+  background: rgb(0, 112, 224);
+  border: 1px solid rgb(0, 48, 135);
+  text-align: center;
+  padding: 8px 0;
+  vertical-align: middle;
+  color: #fff;
+}
+
+.radio-wrapper h3,
+.children-items h3 {
+  margin-bottom: 2rem;
+}
+
+.single-item p {
+  margin-bottom: 10px;
+  font-size: 0.9561752988rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.but {
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.css-output,
+.single-css-output {
+  border: 1px solid rgb(0, 48, 135);
+  background: rgb(165.75, 204.95, 244.15);
+  border-radius: 0.1875rem;
+}
+.css-output p,
+.css-output span,
+.single-css-output p,
+.single-css-output span {
+  font-family: "Source Code Pro", monospace;
+  margin-bottom: 3px;
+  margin-left: 8px;
+  color: #1c0301;
+  font-size: 1.0666666667rem;
+}
+
+.css-output {
+  margin: 4rem auto;
+  width: 90%;
+  padding: 10px 20px;
+}
+
+.single-css-output {
+  padding: 10px;
+  width: 100%;
+}
+
+.single-output {
+  display: flex;
+  flex-direction: column;
+  margin: 4rem auto;
+  row-gap: 30px;
+  width: 70%;
+}
+
+@media only screen and (min-width: 600px) {
+  .css-output {
+    width: 70%;
+  }
+  .single-css-output {
+    width: 48%;
+  }
+  .single-output {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    row-gap: 40px;
+    -moz-column-gap: 20px;
+         column-gap: 20px;
+    width: 100%;
+  }
+}
+@media only screen and (min-width: 700px) {
+  .css-output {
+    width: 60%;
+  }
+  .single-output {
+    width: 90%;
+  }
+}
+@media only screen and (min-width: 900px) {
+  .css-output {
+    width: 50%;
+  }
+  .single-output {
+    width: 85%;
+  }
+}

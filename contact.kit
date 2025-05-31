@@ -38,8 +38,8 @@
       please use the form below.<br />We aim to answer enquiries within 24hrs.
       <br />If you prefer to contact us by email -
       <a
-       href="mailto:h@bylucas.org?Subject=Enquiry%20from%20the%20bylucas-website"
-       >h@bylucas.org</a
+       href="mailto:h@bphone1st.org?Subject=Enquiry%20from%20the%20phone1st-website"
+       >h@phone1st.org</a
       >
      </p>
      
@@ -47,8 +47,7 @@
     <form class="contact-form" x-data="signupForm" @submit.prevent="submitForm">
      <!-- username -->
      <div class="form-field">
-      <label>Name:</label>
-      <input x-model="name" type="text" />
+      <input x-model="name" type="text" placeholder="Name:" />
 
       <template x-if="errors.name">
        <p class="error" x-text="errors.name"></p>
@@ -56,8 +55,7 @@
      </div>
 
      <div class="form-field">
-      <label>Email:</label>
-      <input x-model="email" type="email" />
+      <input x-model="email" type="email" placeholder="Email:" />
 
       <template x-if="errors.email">
        <p class="error" x-text="errors.email"></p>
@@ -66,11 +64,10 @@
 
      <!-- message -->
      <div class="form-field">
-      <label>Message:</label>
-      <textarea x-model="message"></textarea>
+      <textarea x-model="message" placeholder="Message:"></textarea>
 
       <template x-if="errors.message">
-       <p class="error" x-text="errors.message"></p>
+       <p class="error" x-text="errors.message" ></p>
       </template>
      </div>
 

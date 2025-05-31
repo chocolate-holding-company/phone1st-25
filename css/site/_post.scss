@@ -14,10 +14,10 @@
 
 .post-content {
  padding: 20px 0;
- border-bottom: 1px dashed $light-gray;
+ border-bottom: $border;
  margin-bottom: $spacer;
  img {
-  margin: $spacer 0 $spacer * 1.5 0;
+  margin: $spacer 0 $spacer-medium 0;
  }
 
  figure {
@@ -40,7 +40,7 @@
  ul,
  ol,
  dl {
-  color: $dark-gray;
+  color: $black;
  }
 
  h3 {
@@ -50,6 +50,12 @@
  h4 {
   margin-bottom: 1.2rem;
  }
+
+ hr {
+ border-bottom: 1px dashed tint($color-light, 60);
+ margin: $spacer-medium 0;
+}
+
  ul,
  ol {
   margin-left: 1.5rem;

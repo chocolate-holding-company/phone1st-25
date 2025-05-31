@@ -37,12 +37,12 @@ $menu-line: $color-light;
 $menu-hover-color: $medium-gray;
 
 // Font Colors
-$font-color: $medium-gray;
+$font-color: $dark-gray;
 $link-color: $color-light;
 $hover-color: $color-dark;
 
 // Background Colors
-$background: $light-gray;
+$background: $color-light;
 $light-background: tint($background, 65%);
 
 // Informaton colors
@@ -51,15 +51,15 @@ $alert-color: #bd912f;
 $success-color: #3f913a;
 
 // Hamburger colors
-$hamburger: $medium-gray;
+$hamburger: $color-light;
 $hamburger-open: $white;
 
 // Button
 $button-color: $white;
-$button-background: $link-color;
+$button-background: $color-light;
 
 // Border
-$border: 1px dashed $light-gray;
+$border: 1px dashed tint($color-light, 80);
 
 // Animations
 $duration: 150ms;

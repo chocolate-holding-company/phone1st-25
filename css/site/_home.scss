@@ -35,6 +35,30 @@ background-color: #000000;
   }
 }
 
+.color-wrap {
+  display: flex;
+  width: 80%;
+  margin: $spacer auto;
+  column-gap: 20px;
+}
+
+.dark-color,
+.light-color {
+  @include size( 50%, 200px);
+
+  p {
+    color: white;
+  }
+}
+
+.dark-color {
+  background-color: $color-dark;
+}
+
+.light-color {
+  background-color: $color-light;
+}
+
 .excerpt-title {
   text-align: center;
   margin-bottom: $spacer-medium;

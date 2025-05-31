@@ -60,6 +60,22 @@
       "oAP" : "\/build\/cheat-sheets\/command-line-basics.html",
       "oF" : 0
     },
+    "\/cheat-sheets\/flexbox-items.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/cheat-sheets\/flexbox-items.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/flexbox.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/cheat-sheets\/flexbox.html",
+      "oF" : 0
+    },
     "\/cheat-sheets\/git-and-github-basics.kit" : {
       "cB" : 0,
       "ft" : 2048,
@@ -107,6 +123,28 @@
       "mi" : 1,
       "oA" : 0,
       "oAP" : "\/build\/cheat-sheets\/js\/cheat-sheets.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/cheat-sheets\/js\/flexbox-children.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/cheat-sheets\/js\/flexbox-children.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/cheat-sheets\/js\/flexbox.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/cheat-sheets\/js\/flexbox.js",
       "oF" : 0,
       "sC" : 3,
       "tS" : 0
@@ -264,6 +302,19 @@
       "oS" : 0,
       "pg" : 0
     },
+    "\/css\/flexbox.scss" : {
+      "aP" : 1,
+      "bl" : 0,
+      "co" : 0,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/css\/flexbox.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
     "\/css\/root\/_index.scss" : {
       "aP" : 1,
       "bl" : 0,
@@ -325,6 +376,19 @@
       "ma" : 0,
       "oA" : 1,
       "oAP" : "\/build\/css\/site\/_categories.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
+    "\/css\/site\/_contact.scss" : {
+      "aP" : 1,
+      "bl" : 0,
+      "co" : 0,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/build\/css\/site\/_contact.css",
       "oF" : 0,
       "oS" : 0,
       "pg" : 0
@@ -1068,7 +1132,7 @@
     "displayValueWasSetByUser" : 0,
     "iconImageName" : "\/apple-touch-icon.png",
     "iconImageWasSetByUser" : 0,
-    "lastBuiltDate" : 769982177.655128
+    "lastBuiltDate" : 770044516.64121604
   },
   "projectSettings" : {
     "abortBuildOnError" : 1,

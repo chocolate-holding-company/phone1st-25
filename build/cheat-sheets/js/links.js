@@ -1,1 +1,1 @@
-const cheatLinks=["Command Line Basics","Git and Github Basics","Markdown and Multi-Markdown Guide"];
+const cheatLinks=["Command Line Basics","Git and Github Basics","Markdown and Multi-Markdown Guide","Flexbox","Flexbox Items"];

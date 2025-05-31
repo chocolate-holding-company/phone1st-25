@@ -4,36 +4,21 @@
 
 @use "../root/" as *;
 
-label,
-select,
-textarea {
- display: block;
- margin-bottom: $spacer-small;
-}
-
-fieldset {
- margin-top: calc($spacer / 2);
-}
-legend {
- margin-bottom: calc($spacer / 2);
-}
+$size: 25px;
+$shadow: calc($size * .07) calc($size * .1);
+//$main-color: #07d410;
+$main-color: tint($color-light, 20);
 
 #{$all-text-inputs} {
  appearance: none;
  outline: none;
- border: 1px solid $light-gray;
+ border: 1px solid tint($main-color, 30);
  transition: border-color $duration $timing;
- width: 100%;
- font-size: $secondary;
  background-color: transparent;
- border-radius: $radius;
- box-shadow: inset 0 1px 2px rgba(#000, 0.26);
- margin-bottom: 5px;
- padding: calc($spacer / 3);
 
  &:focus {
-  border: 1.5px solid $color-dark;
-  box-shadow: inset 1px 1px 3px rgba($color-light, 0.4);
+  border-width: 2px;
+  box-shadow: 0 $shadow tint($main-color, 60);
  }
 
  &:disabled {
@@ -47,7 +32,7 @@ legend {
   }
  }
  &::placeholder {
-  color: $font-color;
+  color: $main-color;
   opacity: 0.75;
  }
 }
@@ -60,96 +45,215 @@ legend {
 textarea {
  resize: vertical;
 }
-
-[type="checkbox"],
-[type="radio"] {
- display: inline;
- margin: 0;
-}
-
-[type="file"],
-select {
- width: 100%;
-}
-
-.top-contact {
- text-align: center;
- margin-top: $spacer-small;
- padding-bottom: $spacer-tiny;
- p {
-  margin-bottom: $spacer-small;
-  &:last-child {
-   margin-bottom: 0;
+ 
+//radio buttons and checkboxes
+  .radio-wrapper *,
+  .checkbox-wrapper * {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
   }
- }
+
+  .radio-wrapper input[type="radio"],
+  .checkbox-wrapper input[type="checkbox"] {
+    display: none;
+  }
+
+  .label-wrap {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    
+     span {
+    margin-left: 5px;
+    font-size: $third;
+    font-weight: 400;
+  }
 }
 
-.contact-form {
- max-width: 500px;
- @include margin($spacer-small auto 0 auto);
+  .radio-wrapper label,
+  .checkbox-wrapper label {
+    position: relative;
+    display: block;
+    width: $size;
+    height: $size;
+    background-color: $main-color;
+    //box-shadow: 0 $shadow #ffbeb8;
+    box-shadow: 0 $shadow rgb(210.18, 204.2, 204.2);
+    cursor: pointer;
+    transition: 0.2s ease transform, 0.2s ease background-color,
+      0.2s ease box-shadow;
+    overflow: hidden;
+    z-index: 1;
 
- button {
-  width: 100px;
-  @include margin($spacer-medium auto $spacer-small auto);
- }
+  &:before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    width: calc($size * .7);
+    height: calc($size * .7);
+    margin: 0 auto;
+    background-color: #fff;
+    transform: translateY(-50%);
+    //box-shadow: inset 0 $shadow #ffbeb8;
+    box-shadow: inset 0 $shadow rgb(165.35, 187.14, 249.02);
+    transition: 0.2s ease width, 0.2s ease height;
 }
-
-.form-field {
- margin: 30px 0;
- p.error {
-  color: #fe3131;
-  font-size: $secondary;
- }
+  &:hover:before {
+    width: calc($size * .55);
+    height: calc($size * .55);
+    //box-shadow: inset 0 $shadow #ff9d96;
+    box-shadow: inset 0 $shadow rgb(150, 177.34, 255);
 }
-
-//modal
-.overlay {
- position: fixed;
- top: 0;
- left: 0;
- width: 100%;
- height: 100%;
- background: rgba(0, 0, 0, 0.5);
- display: flex;
- justify-content: center;
- align-items: center;
- z-index: 1000;
-}
-.modal {
- background: white;
- padding: 20px 40px;
- border-radius: 8px;
- text-align: center;
- box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
- max-width: 400px;
- width: 100%;
-}
-.modal h2 {
- margin-bottom: 10px;
- font-size: 1.5em;
-}
-.modal button {
- margin-top: 20px;
- padding: 8px 16px;
- background: #0075ff;
- color: white;
- border: none;
- border-radius: 4px;
- cursor: pointer;
+  &:active {
+    transform: scale(0.9);
+  }
 }
 
-[x-cloak] {
- display: none !important;
+  .radio-wrapper .tick_mark,
+  .checkbox-wrapper .tick_mark {
+    position: absolute;
+    top: 1px;
+    right: 0;
+    left: calc($size * -.05);
+    width: calc($size * .6);
+    height: calc($size * .6);
+    margin: 0 auto;
+    margin-left: calc($size * .14);
+    transform: rotateZ(-40deg);
+
+   &:before,
+   &:after {
+    content: "";
+    position: absolute;
+    background-color: #fff;
+    border-radius: 2px;
+    opacity: 0;
+    transition: 0.2s ease transform, 0.2s ease opacity;
+}
+  &:before {
+    left: 0;
+    bottom: 0;
+    width: calc($size * .1);
+    height: calc($size * .3);
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.23);
+    transform: translateY(calc($size * -.68));
+}
+  &:after {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc($size * .1);
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.23);
+    transform: translateX(calc($size * .78));
+  }
 }
 
-//transitions
-.modal {
- transition: all ease-in 300ms;
- transition-delay: 300ms;
+  .radio-wrapper input[type="radio"]:checked + label,
+  .checkbox-wrapper input[type="checkbox"]:checked + label {
+    background-color: $main-color;
+    box-shadow: 0 $shadow $main-color;
+
+  &:before {
+    width: 0;
+    height: 0;
+  }
+
+  .tick_mark:before,
+  .tick_mark:after {
+    transform: translate(0);
+    opacity: 1;
+  }
 }
-.modal.on-screen {
- transform: translateY(0);
+
+//shape the labels
+.checkbox-wrapper label {
+  border-radius: 10%;
+
+  &:before {
+    border-radius: 10%;
+  }
 }
-.modal.off-screen {
- transform: translateY(-100vh);
+
+.radio-wrapper label {
+  border-radius: 50%;
+
+  &:before {
+    border-radius: 50%;
+  }
+}
+
+//checkboxes with inputs type=text
+
+.box-wrap {
+  display: flex;
+  align-items: center;
+  margin-bottom:10px;
+  
+  .flex-input,
+  select {
+    margin-left: 8px;
+    width: 60px;
+    padding: 3px;
+    border: 1px solid $main-color;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 500;
+    color: $main-color;
+  }
+
+  .big-box {
+    width: 80px;//flexbox
+  }
+
+  .bigger-box {
+    width: 90px;//flexbox items
+  }
+
+  .small-box {
+    width: 40px;
+  }
+
+  .label-wrap {
+    margin-bottom: 0;
+  }
+}
+
+.radio-wrapper {
+  //margin-bottom: $spacer;
+}
+
+//make two columns
+.single-item {
+  width: 100%;
+  @include margin(null auto);
+  display: flex;
+  margin-bottom: $spacer;
+  justify-content: space-between;
+}
+
+//align-items box flexbox page
+.odd {
+  margin-right: 0;
+}
+
+@media (min-width: 600px) {
+  .single-item {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+}
+
+@media (min-width: 700px) {
+  .single-item {
+    width: 85%;
+}
+}
+
+@media (min-width: 900px) {
+  .single-item {
+    width: 75%;
+}
 }

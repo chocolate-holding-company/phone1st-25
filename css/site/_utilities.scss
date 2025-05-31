@@ -26,7 +26,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   #topBtn:hover {
-   background-color: tint($color-dark, 20%);
+   background-color: $color-light;
   }
  }
 

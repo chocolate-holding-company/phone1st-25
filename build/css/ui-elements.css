@@ -21,7 +21,7 @@
   color: #1c0301;
   position: relative;
   cursor: pointer;
-  font-size: 1.6rem;
+  font-size: 1.32rem;
 }
 
 .dropdown .trigger::after {
@@ -68,7 +68,6 @@
   border-top-right-radius: 6px;
   display: inline-block;
   padding: 10px 20px;
-  font-size: 1.32rem;
   cursor: pointer;
 }
 
@@ -102,15 +101,15 @@
   position: relative;
   display: inline-block;
   cursor: help;
-  color: #ff6565;
-  border-bottom: 1px dotted #ff6565;
+  color: rgb(0, 112, 224);
+  border-bottom: 1px dotted rgb(0, 112, 224);
 }
 
 .tip {
   visibility: hidden;
   width: 150px;
   text-align: center;
-  background-color: #ff6565;
+  background-color: rgb(0, 48, 135);
   color: #fff !important;
   border-radius: 10px;
   padding: 5px 0;
@@ -130,7 +129,7 @@
   border-width: 4px;
   border-style: solid;
   border-color: transparent;
-  border-top-color: #ff6565;
+  border-top-color: rgb(0, 48, 135);
 }
 .tip.active {
   visibility: visible;
@@ -165,7 +164,7 @@
   top: 0;
   border-radius: 0 0 5px 5px;
   box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.2);
-  background: #ff6565;
+  background: rgb(0, 48, 135);
   text-align: center;
   color: #fff !important;
   margin-top: -100%;
@@ -195,6 +194,8 @@
 }
 .signup-form input {
   margin: 1rem 0;
+  padding: 5px 10px;
+  border-radius: 5px;
 }
 .signup-form h4 {
   font-weight: 300;
@@ -212,13 +213,13 @@
   color: #3f913a;
 }
 
-.signup-form .success {
-  outline: 2px solid #3f913a;
+.signup-form input.success {
+  border: 2px solid #3f913a;
   color: #3f913a;
 }
 
-.signup-form .error {
-  outline: 2px solid #ba221d;
+.signup-form input.error {
+  border: 2px solid #ba221d;
   color: #ba221d;
 }
 

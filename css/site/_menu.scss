@@ -7,15 +7,16 @@
  @include position(fixed, 0 0 0 0);
  z-index: 110;
  height: 100%;
- background: rgba(85, 83, 83, 0.8);
+ background: rgba(85, 83, 83, 0.9);
  padding: $spacer;
 }
 
 .menu-wrap {
- background: $white;
+ background: tint($light-background, 50);
  border-radius: 15px;
  @include center;
- margin-top: $spacer-medium;
+ max-width: 400px;
+ margin-top: $spacer-large;
  padding: $spacer-medium;
  display: flex;
  flex-direction: column;
@@ -104,12 +105,5 @@
 @media (hover: hover) {
  .menu-wrap a:hover {
   color: $menu-hover-color;
- }
-}
-
-@include media(900) {
- .menu-wrap {
-  max-width: 400px;
-  @include center;
  }
 }

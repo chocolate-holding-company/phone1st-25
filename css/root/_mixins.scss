@@ -54,7 +54,7 @@
 
   @media (hover: hover) {
     &:hover {
-      background-color: tint($bg, 20%);
+      background-color: shade($bg, 20%);
       color: shade($col, 10%);
     }
   }
