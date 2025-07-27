@@ -37,8 +37,9 @@ a {
 }
 
 .page-header {
- border-bottom: 6px solid tint($color-light, 40);
- @include padding($spacer-small null 0 null);
+ border-bottom: 6px solid $light-gray;
+ padding-top: $spacer-small;
+ padding-bottom: 0; 
 
  p {
   letter-spacing: 2px;
@@ -63,15 +64,27 @@ a {
 }
 
 .main {
- @include padding($spacer null);
+ padding-top: $spacer;
+ padding-bottom: $spacer;
 }
 
 .footer {
  border-top: $border;
- padding: $spacer-small 0 $spacer 0;
+ padding: $spacer-small 0;
  p {
   margin-bottom: $spacer-small;
   color: $dark-gray;
+ }
+
+ h3 {
+  margin-bottom: $spacer-small;
+  &:before,
+  &:after {
+   content: "―";
+   color: $menu-line;
+   margin-left: 5px;
+   margin-right: 5px;
+  }
  }
 }
 .footer-inner {
@@ -80,11 +93,12 @@ a {
 
 .footer-cat-links {
  text-align: center;
- margin-bottom: $spacer-small;
+ margin-bottom: $spacer-large;
  border-bottom: $border;
  padding-bottom: $spacer-small;
  color: $medium-gray;
  font-size: $third;
+
  a {
   display: inline;
 
@@ -126,6 +140,7 @@ a {
   @include center;
  }
  .main {
-  @include padding($spacer null $spacer-large null);
+  padding-top: $spacer;
+  padding-bottom: $spacer-large;
  }
 }

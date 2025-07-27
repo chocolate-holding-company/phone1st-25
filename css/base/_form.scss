@@ -5,20 +5,35 @@
 @use "../root/" as *;
 
 $size: 25px;
-$shadow: calc($size * .07) calc($size * .1);
-//$main-color: #07d410;
-$main-color: tint($color-light, 20);
+$shadow: calc($size * 0.07) calc($size * 0.1);
+$main-color: color-mix(in srgb, $color-light, white 25%);
+//$main-color: $medium-gray;
 
-#{$all-text-inputs} {
+[type="color"],
+[type="date"],
+[type="datetime"],
+[type="datetime-local"],
+[type="email"],
+[type="month"],
+[type="number"],
+[type="password"],
+[type="search"],
+[type="tel"],
+[type="text"],
+[type="time"],
+[type="url"],
+[type="week"],
+input:not([type]),
+textarea {
  appearance: none;
  outline: none;
- border: 1px solid tint($main-color, 30);
+ border: 1px solid color-mix(in srgb, $medium-gray, white 30%);;
  transition: border-color $duration $timing;
  background-color: transparent;
 
  &:focus {
   border-width: 2px;
-  box-shadow: 0 $shadow tint($main-color, 60);
+  box-shadow: 0 $shadow color-mix(in srgb, $medium-gray, white 60%);;
  }
 
  &:disabled {
@@ -32,7 +47,7 @@ $main-color: tint($color-light, 20);
   }
  }
  &::placeholder {
-  color: $main-color;
+  color: $medium-gray;
   opacity: 0.75;
  }
 }
@@ -45,215 +60,226 @@ $main-color: tint($color-light, 20);
 textarea {
  resize: vertical;
 }
- 
+
 //radio buttons and checkboxes
-  .radio-wrapper *,
-  .checkbox-wrapper * {
-    -webkit-tap-highlight-color: transparent;
-    outline: none;
-  }
-
-  .radio-wrapper input[type="radio"],
-  .checkbox-wrapper input[type="checkbox"] {
-    display: none;
-  }
-
-  .label-wrap {
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    
-     span {
-    margin-left: 5px;
-    font-size: $third;
-    font-weight: 400;
-  }
+.radio-wrapper *,
+.checkbox-wrapper * {
+ -webkit-tap-highlight-color: transparent;
+ outline: none;
 }
 
-  .radio-wrapper label,
-  .checkbox-wrapper label {
-    position: relative;
-    display: block;
-    width: $size;
-    height: $size;
-    background-color: $main-color;
-    //box-shadow: 0 $shadow #ffbeb8;
-    box-shadow: 0 $shadow rgb(210.18, 204.2, 204.2);
-    cursor: pointer;
-    transition: 0.2s ease transform, 0.2s ease background-color,
-      0.2s ease box-shadow;
-    overflow: hidden;
-    z-index: 1;
-
-  &:before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: 0;
-    left: 0;
-    width: calc($size * .7);
-    height: calc($size * .7);
-    margin: 0 auto;
-    background-color: #fff;
-    transform: translateY(-50%);
-    //box-shadow: inset 0 $shadow #ffbeb8;
-    box-shadow: inset 0 $shadow rgb(165.35, 187.14, 249.02);
-    transition: 0.2s ease width, 0.2s ease height;
-}
-  &:hover:before {
-    width: calc($size * .55);
-    height: calc($size * .55);
-    //box-shadow: inset 0 $shadow #ff9d96;
-    box-shadow: inset 0 $shadow rgb(150, 177.34, 255);
-}
-  &:active {
-    transform: scale(0.9);
-  }
+.radio-wrapper input[type="radio"],
+.checkbox-wrapper input[type="checkbox"] {
+ display: none;
 }
 
-  .radio-wrapper .tick_mark,
-  .checkbox-wrapper .tick_mark {
-    position: absolute;
-    top: 1px;
-    right: 0;
-    left: calc($size * -.05);
-    width: calc($size * .6);
-    height: calc($size * .6);
-    margin: 0 auto;
-    margin-left: calc($size * .14);
-    transform: rotateZ(-40deg);
+.label-wrap {
+ margin-bottom: 10px;
+ display: flex;
+ align-items: center;
 
-   &:before,
-   &:after {
-    content: "";
-    position: absolute;
-    background-color: #fff;
-    border-radius: 2px;
-    opacity: 0;
-    transition: 0.2s ease transform, 0.2s ease opacity;
-}
-  &:before {
-    left: 0;
-    bottom: 0;
-    width: calc($size * .1);
-    height: calc($size * .3);
-    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.23);
-    transform: translateY(calc($size * -.68));
-}
-  &:after {
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: calc($size * .1);
-    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.23);
-    transform: translateX(calc($size * .78));
-  }
+ span {
+  margin-left: 5px;
+  font-size: $third;
+  font-weight: 400;
+ }
 }
 
-  .radio-wrapper input[type="radio"]:checked + label,
-  .checkbox-wrapper input[type="checkbox"]:checked + label {
-    background-color: $main-color;
-    box-shadow: 0 $shadow $main-color;
+.radio-wrapper label,
+.checkbox-wrapper label {
+ position: relative;
+ display: block;
+ width: $size;
+ height: $size;
+ background-color: $main-color;
+ //box-shadow: 0 $shadow #ffbeb8;
+ box-shadow: 0 $shadow rgb(210.18, 204.2, 204.2);
+ cursor: pointer;
+ transition: 0.2s ease transform, 0.2s ease background-color,
+  0.2s ease box-shadow;
+ overflow: hidden;
+ z-index: 1;
 
-  &:before {
-    width: 0;
-    height: 0;
-  }
+ &:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  width: calc($size * 0.7);
+  height: calc($size * 0.7);
+  margin: 0 auto;
+  background-color: #fff;
+  transform: translateY(-50%);
+  //box-shadow: inset 0 $shadow #ffbeb8;
+  box-shadow: inset 0 $shadow rgb(165.35, 187.14, 249.02);
+  transition: 0.2s ease width, 0.2s ease height;
+ }
+ &:hover:before {
+  width: calc($size * 0.55);
+  height: calc($size * 0.55);
+  //box-shadow: inset 0 $shadow #ff9d96;
+  box-shadow: inset 0 $shadow rgb(150, 177.34, 255);
+ }
+ &:active {
+  transform: scale(0.9);
+ }
+}
 
-  .tick_mark:before,
-  .tick_mark:after {
-    transform: translate(0);
-    opacity: 1;
-  }
+.radio-wrapper .tick_mark,
+.checkbox-wrapper .tick_mark {
+ position: absolute;
+ top: 1px;
+ right: 0;
+ left: calc($size * -0.05);
+ width: calc($size * 0.6);
+ height: calc($size * 0.6);
+ margin: 0 auto;
+ margin-left: calc($size * 0.14);
+ transform: rotateZ(-40deg);
+
+ &:before,
+ &:after {
+  content: "";
+  position: absolute;
+  background-color: #fff;
+  border-radius: 2px;
+  opacity: 0;
+  transition: 0.2s ease transform, 0.2s ease opacity;
+ }
+ &:before {
+  left: 0;
+  bottom: 0;
+  width: calc($size * 0.1);
+  height: calc($size * 0.3);
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.23);
+  transform: translateY(calc($size * -0.68));
+ }
+ &:after {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc($size * 0.1);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.23);
+  transform: translateX(calc($size * 0.78));
+ }
+}
+
+.radio-wrapper input[type="radio"]:checked + label,
+.checkbox-wrapper input[type="checkbox"]:checked + label {
+ background-color: $main-color;
+ box-shadow: 0 $shadow $main-color;
+
+ &:before {
+  width: 0;
+  height: 0;
+ }
+
+ .tick_mark:before,
+ .tick_mark:after {
+  transform: translate(0);
+  opacity: 1;
+ }
 }
 
 //shape the labels
 .checkbox-wrapper label {
-  border-radius: 10%;
+ border-radius: 10%;
 
-  &:before {
-    border-radius: 10%;
-  }
+ &:before {
+  border-radius: 10%;
+ }
 }
 
 .radio-wrapper label {
-  border-radius: 50%;
+ border-radius: 50%;
 
-  &:before {
-    border-radius: 50%;
-  }
+ &:before {
+  border-radius: 50%;
+ }
 }
 
 //checkboxes with inputs type=text
 
 .box-wrap {
-  display: flex;
-  align-items: center;
-  margin-bottom:10px;
-  
-  .flex-input,
-  select {
-    margin-left: 8px;
-    width: 60px;
-    padding: 3px;
-    border: 1px solid $main-color;
-    border-radius: 3px;
-    font-size: 13px;
-    font-weight: 500;
-    color: $main-color;
-  }
+ display: flex;
+ align-items: center;
+ margin-bottom: 10px;
 
-  .big-box {
-    width: 80px;//flexbox
-  }
+ .flex-input,
+ select {
+  margin-left: 8px;
+  width: 60px;
+  padding: 3px;
+  border: 1px solid $main-color;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 500;
+  color: $main-color;
+ }
 
-  .bigger-box {
-    width: 90px;//flexbox items
-  }
+ .big-box {
+  width: 80px; //flexbox
+ }
 
-  .small-box {
-    width: 40px;
-  }
+ .bigger-box {
+  width: 90px; //flexbox items
+ }
 
-  .label-wrap {
-    margin-bottom: 0;
-  }
+ .small-box {
+  width: 40px;
+ }
+
+ .label-wrap {
+  margin-bottom: 0;
+ }
 }
 
+// .all-items .but,
+// .children-items .but,
+// .parents .but {
+//  background-color: $color-dark;
+//  @media(hover: hover) {
+//   &:hover {
+//     background-color: color-mix(in srgb, $color-dark, white 10%);
+//   }
+//  }
+// }
+
 .radio-wrapper {
-  //margin-bottom: $spacer;
+ //margin-bottom: $spacer;
 }
 
 //make two columns
 .single-item {
-  width: 100%;
-  @include margin(null auto);
-  display: flex;
-  margin-bottom: $spacer;
-  justify-content: space-between;
+ width: 100%;
+ @include center();
+ display: flex;
+ margin-bottom: $spacer;
+ justify-content: space-between;
 }
 
 //align-items box flexbox page
 .odd {
-  margin-right: 0;
+ margin-right: 0;
 }
 
 @media (min-width: 600px) {
-  .single-item {
-    width: 90%;
-    margin-left: auto;
-    margin-right: auto;
-}
+ .single-item {
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+ }
 }
 
 @media (min-width: 700px) {
-  .single-item {
-    width: 85%;
-}
+ .single-item {
+  width: 85%;
+ }
 }
 
 @media (min-width: 900px) {
-  .single-item {
-    width: 75%;
-}
+ .single-item {
+  width: 75%;
+ }
 }

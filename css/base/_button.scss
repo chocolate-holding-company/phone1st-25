@@ -5,7 +5,10 @@
 @use "../root/" as *;
 
 //Use a btn class for tags such as <a>
-#{$all-buttons},
+button,
+[type="button"],
+[type="reset"],
+[type="submit"],
 .btn {
  appearance: none;
  cursor: pointer;
@@ -14,26 +17,28 @@
  line-height: 1;
  text-align: center;
  text-decoration: none;
- transition: background-color $duration $timing;
+ transition: all 0.3s ease-in-out;
  user-select: none;
- //vertical-align: middle;
  white-space: nowrap;
  font-family: $heading-font;
  letter-spacing: 0.03rem;
- border: 0;
- border-radius: $radius;
+ border: 3px solid $button-background-hover;
+ border-radius: 10px;
  font-size: $secondary;
  font-weight: 500;
  padding: 15px 20px;
+ background-color: $button-background;
+ color: $button-color;
+
+ @media (hover: hover) {
+    &:hover {
+      background-color: $button-background-hover;
+      color: $button-color-hover;
+    }
+  }
 
  &:disabled {
   cursor: not-allowed;
   opacity: 0.5;
  }
-}
-
-//set the color and hover-color - see mixins
-#{$all-buttons},
-.btn {
- @include button;
 }

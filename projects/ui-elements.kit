@@ -70,8 +70,8 @@
 
 init() {
  this.trigger.addEventListener("click", () => {
- this.trigger.classList.toggle("active");
- this.content.classList.toggle("active");
+ this.trigger.classList.toggle("dropdown-active");
+ this.content.classList.toggle("dropdown-active");
   });
  }
 }
@@ -113,8 +113,13 @@ dropdowns.forEach((dropdown) => {
  transition: transform 0.3s;
 }
 
-.dropdown .trigger.active::after {
+.dropdown .trigger.dropdown-active {
+ color: #ff6565;
+}
+
+.dropdown .trigger.dropdown-active::after {
  transform: rotate(-90deg) scale(0.5, 1);
+ color: #ff6565;
 }
 
 .dropdown .content {
@@ -128,7 +133,7 @@ dropdowns.forEach((dropdown) => {
  }
 }
 
-.dropdown .content.active {
+.dropdown .content.dropdown-active {
  display: block;
 }</code></pre>
     </div>
@@ -139,21 +144,21 @@ dropdowns.forEach((dropdown) => {
  <div class="tabs-area">
   <div class="tabs">
    <ul>
-    <li class="trigger active" data-target="#one">HTML</li>
+    <li class="trigger tab-active" data-target="#one">HTML</li>
     <li class="trigger" data-target="#two">Javascript</li>
     <li class="trigger" data-target="#three">CSS</li>
    </ul>
 
-  <div id="one" class="content active">
+  <div id="one" class="content tab-active">
     <pre><code class="language-html">&lt;div class="tabs-area"&gt;
 &lt;div class="tabs"&gt;
  &lt;ul&gt;
-  &lt;li class="trigger active" data-target="#one"&gt;Tab one&lt;/li&gt;
+  &lt;li class="trigger tab-active" data-target="#one"&gt;Tab one&lt;/li&gt;
   &lt;li class="trigger" data-target="#two"&gt;Tab two&lt;/li&gt;
   &lt;li class="trigger" data-target="#three"&gt;Tab three&lt;/li&gt;
  &lt;/ul&gt;
 
- &lt;div id="one" class="content active"&gt;
+ &lt;div id="one" class="content tab-active"&gt;
   &lt;!-- tab content --&gt;
  &lt;/div&gt;
 
@@ -188,20 +193,20 @@ init() {
 
 toggleTabs(e) {
 // remove current active classes
- this.tabs.forEach((tab) => tab.classList.remove("active"));
+ this.tabs.forEach((tab) => tab.classList.remove("tab-active"));
 // add new active class
- e.target.classList.add("active");
+ e.target.classList.add("tab-active");
  }
 
 toggleContent(e) {
 // remove current active classes
  this.container.querySelectorAll(".content").forEach((item) => {
-  item.classList.remove("active");
+  item.classList.remove("tab-active");
  });
 // add new active class
  const selector = e.target.getAttribute("data-target");
  const content = this.container.querySelector(selector);
- content.classList.add("active");
+ content.classList.add("tab-active");
  }
 }
 
@@ -232,9 +237,9 @@ tabs.init();</code></pre>
  cursor: pointer;
 }
 
-.tabs .trigger.active {
+.tabs .trigger.tab-active {
  background: #eee;
- color: white;
+ color: #ff6565;
 }
 
 .tabs .content {
@@ -244,12 +249,12 @@ tabs.init();</code></pre>
  display: none;
 }
 
-.tabs .content.active {
+.tabs .content.tab-active {
  display: block;
  background: #eee;
 }
 
-.tabs #one.content.active {
+.tabs #one.content.tab-active {
  border-top-left-radius: 0;
 }
 

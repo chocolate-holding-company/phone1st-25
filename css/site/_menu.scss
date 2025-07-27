@@ -4,15 +4,23 @@
 @use "../root/" as *;
 
 .main-navigation {
- @include position(fixed, 0 0 0 0);
- z-index: 110;
+ position: fixed;
+ top: 0;
+ right: 0;
+ bottom: 0;
+ left: 0;
+z-index: 110;
  height: 100%;
  background: rgba(85, 83, 83, 0.9);
  padding: $spacer;
 }
 
+// .main-navigation.menuOpen {
+//   display: block;
+// }
+
 .menu-wrap {
- background: tint($light-background, 50);
+ background: color-mix(in srgb, $light-background, white 50%);;
  border-radius: 15px;
  @include center;
  max-width: 400px;
@@ -47,7 +55,8 @@
   &:after {
    content: "―";
    color: $menu-line;
-   @include margin(null 3px);
+   margin-left: 3px;
+   margin-right: 3px;
   }
  } //end line
 
@@ -96,10 +105,6 @@
     margin-bottom: 0;
   }
 }
-}
-
-[x-cloak] {
- display: none !important;
 }
 
 @media (hover: hover) {

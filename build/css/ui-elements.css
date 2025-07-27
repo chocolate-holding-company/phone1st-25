@@ -12,7 +12,7 @@
 
 .dropdown-area {
   max-width: 700px;
-  margin: 0.6666666667rem auto 3rem;
+  margin: 0.6666666667rem auto 3rem auto;
 }
 
 .dropdown .trigger {
@@ -34,8 +34,13 @@
   transition: transform 0.3s;
 }
 
-.dropdown .trigger.active::after {
+.dropdown .trigger.dropdown-active {
+  color: #999;
+}
+
+.dropdown .trigger.dropdown-active::after {
   transform: rotate(-90deg) scale(0.5, 1);
+  color: #999;
 }
 
 .dropdown .content {
@@ -47,13 +52,13 @@
   margin-bottom: 0;
 }
 
-.dropdown .content.active {
+.dropdown .content.dropdown-active {
   display: block;
 }
 
 .tabs-area {
   max-width: 700px;
-  margin: 2rem auto 3rem;
+  margin: 2rem auto 3rem auto;
 }
 
 .tabs ul {
@@ -71,9 +76,9 @@
   cursor: pointer;
 }
 
-.tabs .trigger.active {
+.tabs .trigger.tab-active {
   background: #eee;
-  color: white;
+  color: #999;
 }
 
 .tabs .content {
@@ -83,12 +88,12 @@
   display: none;
 }
 
-.tabs .content.active {
+.tabs .content.tab-active {
   display: block;
   background: #eee;
 }
 
-.tabs #one.content.active {
+.tabs #one.content.tab-active {
   border-top-left-radius: 0;
 }
 
@@ -101,15 +106,15 @@
   position: relative;
   display: inline-block;
   cursor: help;
-  color: rgb(0, 112, 224);
-  border-bottom: 1px dotted rgb(0, 112, 224);
+  color: #999;
+  border-bottom: 1px dotted #999;
 }
 
 .tip {
   visibility: hidden;
   width: 150px;
   text-align: center;
-  background-color: rgb(0, 48, 135);
+  background-color: #E71F3F;
   color: #fff !important;
   border-radius: 10px;
   padding: 5px 0;
@@ -129,7 +134,7 @@
   border-width: 4px;
   border-style: solid;
   border-color: transparent;
-  border-top-color: rgb(0, 48, 135);
+  border-top-color: #E71F3F;
 }
 .tip.active {
   visibility: visible;
@@ -138,7 +143,7 @@
 
 .snackbar-area {
   max-width: 700px;
-  margin: 0 auto 2rem;
+  margin: 0 auto 2rem auto;
   text-align: center;
   padding: 1rem;
   display: flex;
@@ -164,7 +169,7 @@
   top: 0;
   border-radius: 0 0 5px 5px;
   box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.2);
-  background: rgb(0, 48, 135);
+  background: #E71F3F;
   text-align: center;
   color: #fff !important;
   margin-top: -100%;
@@ -224,12 +229,12 @@
 }
 
 .refresh {
-  color: rgb(0, 112, 224) !important;
+  color: #999 !important;
   cursor: pointer;
   margin-top: 1rem;
 }
 .refresh:hover {
-  color: rgb(0, 48, 135);
+  color: #E71F3F;
 }
 
 .popup-content-area {

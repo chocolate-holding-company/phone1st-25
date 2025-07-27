@@ -17,6 +17,14 @@
       "oAP" : "\/build\/.gitignore",
       "oF" : 1
     },
+    "\/.prettierignore" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/.prettierignore",
+      "oF" : 0
+    },
     "\/404.kit" : {
       "cB" : 0,
       "ft" : 2048,
@@ -557,18 +565,6 @@
       "oAP" : "\/build\/favicon.ico",
       "oF" : 0
     },
-    "\/fonts.css" : {
-      "aP" : 1,
-      "bl" : 0,
-      "ci" : 0,
-      "co" : 0,
-      "ft" : 16,
-      "ma" : 0,
-      "oA" : 1,
-      "oAP" : "\/build\/fonts-min.css",
-      "oF" : 1,
-      "pg" : 0
-    },
     "\/images\/404.png" : {
       "ft" : 32768,
       "iS" : 110671,
@@ -908,11 +904,11 @@
       "bF" : 4,
       "ft" : 64,
       "ma" : 0,
-      "mi" : 0,
+      "mi" : 1,
       "oA" : 0,
       "oAP" : "\/build\/js\/alpine-start.js",
       "oF" : 0,
-      "sC" : 0,
+      "sC" : 3,
       "tS" : 0
     },
     "\/js\/app.js" : {
@@ -1084,6 +1080,22 @@
       "sC" : 3,
       "tS" : 0
     },
+    "\/projects\/project-three.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/projects\/project-three.html",
+      "oF" : 0
+    },
+    "\/projects\/project-two.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/projects\/project-two.html",
+      "oF" : 0
+    },
     "\/projects\/projects.kit" : {
       "cB" : 0,
       "ft" : 2048,
@@ -1132,7 +1144,7 @@
     "displayValueWasSetByUser" : 0,
     "iconImageName" : "\/apple-touch-icon.png",
     "iconImageWasSetByUser" : 0,
-    "lastBuiltDate" : 770044516.64121604
+    "lastBuiltDate" : 775318566.11407101
   },
   "projectSettings" : {
     "abortBuildOnError" : 1,

@@ -8,8 +8,8 @@ class Dropdown {
 
   init() {
     this.trigger.addEventListener("click", () => {
-      this.trigger.classList.toggle("active");
-      this.content.classList.toggle("active");
+      this.trigger.classList.toggle("dropdown-active");
+      this.content.classList.toggle("dropdown-active");
     });
   }
 }
@@ -40,19 +40,19 @@ class Tabs {
   }
   toggleTabs(e) {
     // remove current active classes
-    this.tabs.forEach((tab) => tab.classList.remove("active"));
+    this.tabs.forEach((tab) => tab.classList.remove("tab-active"));
     // add new active class
-    e.target.classList.add("active");
+    e.target.classList.add("tab-active");
   }
   toggleContent(e) {
     // remove current active classes
     this.container.querySelectorAll(".content").forEach((item) => {
-      item.classList.remove("active");
+      item.classList.remove("tab-active");
     });
     // add new active class
     const selector = e.target.getAttribute("data-target");
     const content = this.container.querySelector(selector);
-    content.classList.add("active");
+    content.classList.add("tab-active");
   }
 }
 

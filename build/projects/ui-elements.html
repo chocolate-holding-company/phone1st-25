@@ -2,7 +2,7 @@
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
     
-          gtag('config', 'G-7WCWMB5E47'); </script> <meta charset="utf-8"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Some Common UI Elements</title> <meta name="HandheldFriendly" content="True"> <meta name="mobile-web-app-capable" content="yes"> <meta name="description" content="User Interface elements"> <meta name="author" content="h@phone1st.org"> <meta name="robots" content="INDEX,FOLLOW"> <meta name="keywords" content="ui"> <link rel="canonical" href="https://phone1st.org/projects/ui-elements.html"> <link rel="apple-touch-icon" href="apple-touch-icon.png"> <meta property="og:site_name" content="phone1st"> <meta property="og:type" content="website"> <meta property="og:title" content="Some Common UI Elements"> <meta property="og:description" content="User Interface elements"> <meta property="og:url" content="https://phone1st.org/projects/ui-elements.html"> <meta property="og:image" content="https://phone1st.org/images/ui-elements-header.png"> <meta property="og:image:width" content="1200"> <meta property="og:image:height" content="630"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="Some Common UI Elements"> <meta name="twitter:description" content="User Interface elements"> <meta name="twitter:url" content="https://phone1st.org/projects/ui-elements.html"> <meta name="twitter:image:src" content="https://phone1st.org/images/ui-elements-header.png"> <link rel="stylesheet" href="../../css/style.css"> <link rel="stylesheet" href="../../css/ui-elements.css"> <script src="../js/alpine-start.js"></script> </head> <body class="" onload="spinner()"> <div class="wrapper"> <button id="topBtn" title="Back to top">Top</button> <div id="loader-wrapper"> <div id="loader"></div> <div class="loader-section section-left"></div> <div class="loader-section section-right"></div> </div> <header class="page-header" x-data="{ open: false }"> <div class="inner"> <div class="logo"> <a href="/"><img src="../../images/phone1st-logo.webp" alt="Phone1st logo image"></a> <p><a href="/projects/projects.html">Projects</a></p> </div> <div @click="open = !open"> <div class="hamburger hamburger-box hamburger--squeeze" :class="{ open }"> <div class="hamburger-inner"></div> </div> </div> </div> <div x-show="open" class="main-navigation" x-transition.duration.500ms x-cloak @click="open = false"> <section class="menu-wrap"> <ul role="list" class="top-links"> <li><a href="/javascript/javascript.html">Javascript</a></li> <li><a href="/cheat-sheets/cheat-sheets.html">Cheat-Sheets</a></li> </ul> <ul role="list" class="short-links"> <li><a id="projects" class="line" href="/projects/projects.html">Projects</a> <ul role="list" class="insert-project-links"></ul> </li> </ul> </section> </div> </header> <div class="main"> <header class="post-header"> <h1>UI Elements</h1> </header> <div class="post-content"> <img src="../../images/command-line-header.webp" alt="Command-line header image"> <p>Some common User Interface elements and more. Styles from Phone1st stylesheet will influence the elements below</p> <hr> <h2 id="summary" class="centered">- Summary -</h2> <div class="summary-links"> <div><a href="#dropdowns">Dropdowns</a> <a href="#tabs">Tabs</a> <a href="#tooltip">Tooltip</a></div> <div><a href="#snackbar">Snackbar</a> <a href="#form">Forms</a> <a href="#modal">Modal</a></div> </div> <hr> <h2 id="dropdowns" class="centered">- Dropdowns -</h2> <div class="dropdown-area"> <div class="dropdown"> <div class="trigger">Introduction</div> <div class="content"> <p> Dropdown lists and Tabs are widely used in various applications, including web design, software interfaces, and document editing, to provide users with a structured way to choose from a set of predefined options or to show information. </p> </div> </div> <div class="dropdown"> <div class="trigger">HTML</div> <div class="content"> <pre><code class="language-html">&lt;div class="dropdown-area"&gt;
+          gtag('config', 'G-7WCWMB5E47'); </script> <meta charset="utf-8"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Some Common UI Elements</title> <meta name="HandheldFriendly" content="True"> <meta name="mobile-web-app-capable" content="yes"> <meta name="description" content="User Interface elements"> <meta name="author" content="h@phone1st.org"> <meta name="robots" content="INDEX,FOLLOW"> <meta name="keywords" content="ui"> <link rel="canonical" href="https://phone1st.org/projects/ui-elements.html"> <link rel="apple-touch-icon" href="apple-touch-icon.png"> <meta property="og:site_name" content="phone1st"> <meta property="og:type" content="website"> <meta property="og:title" content="Some Common UI Elements"> <meta property="og:description" content="User Interface elements"> <meta property="og:url" content="https://phone1st.org/projects/ui-elements.html"> <meta property="og:image" content="https://phone1st.org/images/ui-elements-header.png"> <meta property="og:image:width" content="1200"> <meta property="og:image:height" content="630"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="Some Common UI Elements"> <meta name="twitter:description" content="User Interface elements"> <meta name="twitter:url" content="https://phone1st.org/projects/ui-elements.html"> <meta name="twitter:image:src" content="https://phone1st.org/images/ui-elements-header.png"> <link rel="stylesheet" href="../../css/style.css"> <link rel="stylesheet" href="../../css/ui-elements.css"> </head> <body class="" onload="spinner()"> <div class="wrapper"> <button id="topBtn" title="Back to top">Top</button> <div id="loader-wrapper"> <div id="loader"></div> <div class="loader-section section-left"></div> <div class="loader-section section-right"></div> </div> <header class="page-header" x-data="{ open: false }"> <div class="inner"> <div class="logo"> <a href="/"><img src="../../images/phone1st-logo.webp" alt="Phone1st logo image"></a> <p><a href="/projects/projects.html">Projects</a></p> </div> <div @click="open = !open"> <div class="hamburger hamburger-box hamburger--squeeze" :class="{ open }"> <div class="hamburger-inner"></div> </div> </div> </div> <div x-show="open" class="main-navigation" x-transition.duration.500ms x-cloak @click="open = false"> <section class="menu-wrap"> <ul role="list" class="top-links"> <li><a href="/javascript/javascript.html">Javascript</a></li> <li><a href="/cheat-sheets/cheat-sheets.html">Cheat-Sheets</a></li> </ul> <ul role="list" class="short-links"> <li><a id="projects" class="line" href="/projects/projects.html">Projects</a> <ul role="list" class="insert-project-links"></ul> </li> </ul> </section> </div> </header> <div class="main"> <header class="post-header"> <h1>UI Elements</h1> </header> <div class="post-content"> <img src="../../images/command-line-header.webp" alt="Command-line header image"> <p>Some common User Interface elements and more. Styles from Phone1st stylesheet will influence the elements below</p> <hr> <h2 id="summary" class="centered">- Summary -</h2> <div class="summary-links"> <div><a href="#dropdowns">Dropdowns</a> <a href="#tabs">Tabs</a> <a href="#tooltip">Tooltip</a></div> <div><a href="#snackbar">Snackbar</a> <a href="#form">Forms</a> <a href="#modal">Modal</a></div> </div> <hr> <h2 id="dropdowns" class="centered">- Dropdowns -</h2> <div class="dropdown-area"> <div class="dropdown"> <div class="trigger">Introduction</div> <div class="content"> <p> Dropdown lists and Tabs are widely used in various applications, including web design, software interfaces, and document editing, to provide users with a structured way to choose from a set of predefined options or to show information. </p> </div> </div> <div class="dropdown"> <div class="trigger">HTML</div> <div class="content"> <pre><code class="language-html">&lt;div class="dropdown-area"&gt;
 &lt;div class="dropdown"&gt;
  &lt;div class="trigger"&gt;Dropdown Title&lt;/div&gt;
   &lt;div class="content"&gt;
@@ -23,8 +23,8 @@
 
 init() {
  this.trigger.addEventListener("click", () => {
- this.trigger.classList.toggle("active");
- this.content.classList.toggle("active");
+ this.trigger.classList.toggle("dropdown-active");
+ this.content.classList.toggle("dropdown-active");
   });
  }
 }
@@ -59,8 +59,13 @@ dropdowns.forEach((dropdown) => {
  transition: transform 0.3s;
 }
 
-.dropdown .trigger.active::after {
+.dropdown .trigger.dropdown-active {
+ color: #ff6565;
+}
+
+.dropdown .trigger.dropdown-active::after {
  transform: rotate(-90deg) scale(0.5, 1);
+ color: #ff6565;
 }
 
 .dropdown .content {
@@ -74,17 +79,17 @@ dropdowns.forEach((dropdown) => {
  }
 }
 
-.dropdown .content.active {
+.dropdown .content.dropdown-active {
  display: block;
-}</code></pre> </div> </div> </div> <hr> <h2 id="tabs" class="centered">- Tabs -</h2> <div class="tabs-area"> <div class="tabs"> <ul> <li class="trigger active" data-target="#one">HTML</li> <li class="trigger" data-target="#two">Javascript</li> <li class="trigger" data-target="#three">CSS</li> </ul> <div id="one" class="content active"> <pre><code class="language-html">&lt;div class="tabs-area"&gt;
+}</code></pre> </div> </div> </div> <hr> <h2 id="tabs" class="centered">- Tabs -</h2> <div class="tabs-area"> <div class="tabs"> <ul> <li class="trigger tab-active" data-target="#one">HTML</li> <li class="trigger" data-target="#two">Javascript</li> <li class="trigger" data-target="#three">CSS</li> </ul> <div id="one" class="content tab-active"> <pre><code class="language-html">&lt;div class="tabs-area"&gt;
 &lt;div class="tabs"&gt;
  &lt;ul&gt;
-  &lt;li class="trigger active" data-target="#one"&gt;Tab one&lt;/li&gt;
+  &lt;li class="trigger tab-active" data-target="#one"&gt;Tab one&lt;/li&gt;
   &lt;li class="trigger" data-target="#two"&gt;Tab two&lt;/li&gt;
   &lt;li class="trigger" data-target="#three"&gt;Tab three&lt;/li&gt;
  &lt;/ul&gt;
 
- &lt;div id="one" class="content active"&gt;
+ &lt;div id="one" class="content tab-active"&gt;
   &lt;!-- tab content --&gt;
  &lt;/div&gt;
 
@@ -115,20 +120,20 @@ init() {
 
 toggleTabs(e) {
 // remove current active classes
- this.tabs.forEach((tab) => tab.classList.remove("active"));
+ this.tabs.forEach((tab) => tab.classList.remove("tab-active"));
 // add new active class
- e.target.classList.add("active");
+ e.target.classList.add("tab-active");
  }
 
 toggleContent(e) {
 // remove current active classes
  this.container.querySelectorAll(".content").forEach((item) => {
-  item.classList.remove("active");
+  item.classList.remove("tab-active");
  });
 // add new active class
  const selector = e.target.getAttribute("data-target");
  const content = this.container.querySelector(selector);
- content.classList.add("active");
+ content.classList.add("tab-active");
  }
 }
 
@@ -155,9 +160,9 @@ tabs.init();</code></pre> </div> <div id="three" class="content"> <pre><code cla
  cursor: pointer;
 }
 
-.tabs .trigger.active {
+.tabs .trigger.tab-active {
  background: #eee;
- color: white;
+ color: #ff6565;
 }
 
 .tabs .content {
@@ -167,12 +172,12 @@ tabs.init();</code></pre> </div> <div id="three" class="content"> <pre><code cla
  display: none;
 }
 
-.tabs .content.active {
+.tabs .content.tab-active {
  display: block;
  background: #eee;
 }
 
-.tabs #one.content.active {
+.tabs #one.content.tab-active {
  border-top-left-radius: 0;
 }
 
@@ -492,4 +497,4 @@ popup.addEventListener("click", (e) => {
  right: 15px;
  cursor: pointer;
  font-size: 2rem;
-}</code></pre> </div> </div> </div> </div> </div> <div class="related-post-wrap"> <h2>Similar in Projects</h2> <div class="related-wrap"></div> </div> </div> <footer class="footer"> <div class="footer-inner"> <p class="third"> <a href="/javascript/javascript.html">Javascript</a> . <a href="/Cheat-Sheets/Cheat-Sheets.html">Cheat-Sheets</a> </p> <p x-data class="third"> &copy;<span x-text="new Date().getFullYear()"></span> <a href="/">Phone1st</a> . <a href="/contact.html">Contact</a> . <a href="/privacy.html">Privacy</a> </p> </div> </footer> </div> <script> const linkTitle = 'UI Elements' </script> <script src="../../js/highlight.js"></script> <script src="../../js/app.js"></script> <script src="js/links.js"></script> <script src="js/sidebar-links.js"></script> <script src="js/related-link.js"></script> <script src="js/ui-elements.js"></script> </body> </html>
+}</code></pre> </div> </div> </div> </div> </div> <div class="related-post-wrap"> <h2>Similar in Projects</h2> <div class="related-wrap"></div> </div> </div> <footer class="footer"> <div class="footer-inner"> <p class="third"> <a href="/javascript/javascript.html">Javascript</a> . <a href="/Cheat-Sheets/Cheat-Sheets.html">Cheat-Sheets</a> </p> <p x-data class="third">&copy;<span x-text="new Date().getFullYear()"></span> <a href="/">Phone1st</a> . <a href="/contact.html">Contact</a> . <a href="/privacy.html">Privacy</a> </p> </div> </footer> </div> <script> const linkTitle = 'UI Elements' </script> <script src="../../js/highlight.js"></script> <script src="../../js/app.js"></script> <script src="../../js/alpine-start.js"></script> <script src="js/links.js"></script> <script src="js/sidebar-links.js"></script> <script src="js/related-link.js"></script> <script src="js/ui-elements.js"></script> </body> </html>

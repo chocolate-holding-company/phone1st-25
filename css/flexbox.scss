@@ -1,118 +1,119 @@
 @use "sass:math";
 @use "root/" as *;
 
-.flexbox-one {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  align-items: center;
-  height: 300px;
-  margin-top: $spacer * 2;
-  margin-bottom: $spacer;
-  border: 1px solid $light-gray;
+//$main-color: #07d410;
+$main-color: $color-dark;
 
-  div {
-    width: 50px;
-    background: $color-light;
-    border: 1px solid $color-dark;
-    text-align: center;
-    padding: 8px 0;
-    vertical-align: middle;
-    color: $white;
-  }
+.flexbox-one {
+ display: flex;
+ flex-direction: row;
+ flex-wrap: nowrap;
+ justify-content: space-between;
+ align-items: center;
+ height: 300px;
+ margin-top: $spacer * 2;
+ margin-bottom: $spacer;
+ border: 1px solid $light-gray;
+
+ div {
+  width: 50px;
+  background: $main-color;
+  border: 1px solid $main-color;
+  text-align: center;
+  padding: 8px 0;
+  vertical-align: middle;
+  color: $white;
+ }
 }
 
 .radio-wrapper h3,
 .children-items h3 {
-  margin-bottom: $spacer;
+ margin-bottom: $spacer;
 }
 
 //box titles eg Item 1
 .single-item {
-  p {
-    margin-bottom: 10px;
-    font-size: $third;
-    font-weight: 700;
-    letter-spacing: 2px;
-  }
+ p {
+  margin-bottom: 10px;
+  font-size: $third;
+  font-weight: 700;
+  letter-spacing: 2px;
+ }
 }
 
 .but {
-    display: block;
-    @include margin(null auto);
-  }
+ display: block;
+ @include center;
+}
 
-  .css-output,
-  .single-css-output {
-    border: 1px solid $color-dark;
-  background: $light-background;
-  border-radius: $radius;
+.css-output,
+.single-css-output {
+ border: $border;
+ //background: $light-background;
+ border-radius: $radius;
 
-  p,
-  span {
-    font-family: $code-font;
-    margin-bottom: 3px;
-    margin-left: 8px;
-    color: $black;
-    font-size: $secondary;
-  }
-  }
+ p,
+ span {
+  font-family: $code-font;
+  margin-bottom: 3px;
+  margin-left: 8px;
+  color: $black;
+  font-size: $secondary;
+ }
+}
 
 .css-output {
-  @include margin($spacer-large auto);
-  width: 90%;
-  padding: 10px 20px;
+ margin: $spacer-large auto;
+ width: 90%;
+ padding: 10px 20px;
 }
 
 .single-css-output {
-  padding: 10px;
-  width: 100%;
+ padding: 10px;
+ width: 100%;
 }
 
 .single-output {
-display: flex;
-flex-direction: column;
-@include margin($spacer-large auto);
-row-gap: 30px;
-width: 70%;
+ display: flex;
+ flex-direction: column;
+ margin: $spacer-large auto;
+ row-gap: 30px;
+ width: 70%;
 }
 
 @include media(600) {
-  .css-output {
-    width: 70%;
-  }
+ .css-output {
+  width: 70%;
+ }
 
-  .single-css-output {
-    width: 48%;
-  }
-  .single-output {
-    flex-direction: row;
+ .single-css-output {
+  width: 48%;
+ }
+ .single-output {
+  flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   row-gap: 40px;
   column-gap: 20px;
   width: 100%;
-}
+ }
 }
 
 @include media(700) {
-  .css-output {
-    width: 60%;
-  }
-  .single-output {
+ .css-output {
+  width: 60%;
+ }
+ .single-output {
   width: 90%;
-}
+ }
 }
 
 @include media(900) {
-  .css-output {
-    width: 50%;
-  }
-  .single-output {
+ .css-output {
+  width: 50%;
+ }
+ .single-output {
   width: 85%;
+ }
 }
-}
-
-

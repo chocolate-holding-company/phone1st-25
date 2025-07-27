@@ -51,20 +51,20 @@ formSingleItem.addEventListener("submit", (e) => {
   const Answer3d = document.getElementById("order").value;
   const Answer3e = document.getElementById("self").value;
 
-  const Answer4a = formSingleItem.item2Text.value;
-  const Answer4b = document.getElementById("grow2").value;
+  const Answer4a = document.getElementById("grow2").value;
+  const Answer4b = formSingleItem.item2Text.value;
   const Answer4c = document.getElementById("shrink2").value;
   const Answer4d = document.getElementById("order2").value;
   const Answer4e = document.getElementById("self2").value;
 
-  const Answer5a = formSingleItem.item3Text.value;
-  const Answer5b = document.getElementById("grow3").value;
+  const Answer5a = document.getElementById("grow3").value;
+  const Answer5b = formSingleItem.item3Text.value;
   const Answer5c = document.getElementById("shrink3").value;
   const Answer5d = document.getElementById("order3").value;
   const Answer5e = document.getElementById("self3").value;
 
-  const Answer6a = formSingleItem.item4Text.value;
-  const Answer6b = document.getElementById("grow4").value;
+  const Answer6a = document.getElementById("grow4").value;
+  const Answer6b = formSingleItem.item4Text.value;
   const Answer6c = document.getElementById("shrink4").value;
   const Answer6d = document.getElementById("order4").value;
   const Answer6e = document.getElementById("self4").value;

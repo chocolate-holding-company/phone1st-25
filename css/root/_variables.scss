@@ -1,7 +1,6 @@
 // =======================
 // Variables
 // =======================
-@use "bourbon" as *;
 
 // TYPOGRAPHY
 $font: "Work Sans", sans-serif;
@@ -31,19 +30,19 @@ $medium-gray: #999;
 $light-gray: #ddd;
 
 // Site colors
-$color-dark: rgb(0, 48, 135);
-$color-light: rgb(0, 112, 224);
+$color-dark: #E71F3F;
+$color-light: $medium-gray;
 $menu-line: $color-light;
-$menu-hover-color: $medium-gray;
 
 // Font Colors
 $font-color: $dark-gray;
 $link-color: $color-light;
 $hover-color: $color-dark;
+$menu-hover-color: $hover-color;
 
 // Background Colors
 $background: $color-light;
-$light-background: tint($background, 65%);
+$light-background: color-mix(in srgb, $background, white 65%);
 
 // Informaton colors
 $error-color: #ba221d;
@@ -51,15 +50,17 @@ $alert-color: #bd912f;
 $success-color: #3f913a;
 
 // Hamburger colors
-$hamburger: $color-light;
+$hamburger: $medium-gray;
 $hamburger-open: $white;
 
 // Button
-$button-color: $white;
-$button-background: $color-light;
+$button-color: $black;
+$button-color-hover: $white;
+$button-background: $white;
+$button-background-hover: color-mix(in srgb, $color-dark, white 20%);
 
 // Border
-$border: 1px dashed tint($color-light, 80);
+$border: 1px dashed color-mix(in srgb, $color-light, white 60%);
 
 // Animations
 $duration: 150ms;
@@ -77,8 +78,3 @@ $timing: ease;
 .third {
  font-size: $third;
 }
-
-//Extra space classes
-// .medium {
-//   margin-bottom:1.5rem;
-// }

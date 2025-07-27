@@ -23,8 +23,8 @@
 }
 .flexbox-one div {
   width: 50px;
-  background: rgb(0, 112, 224);
-  border: 1px solid rgb(0, 48, 135);
+  background: #E71F3F;
+  border: 1px solid #E71F3F;
   text-align: center;
   padding: 8px 0;
   vertical-align: middle;
@@ -45,14 +45,13 @@
 
 .but {
   display: block;
-  margin-right: auto;
   margin-left: auto;
+  margin-right: auto;
 }
 
 .css-output,
 .single-css-output {
-  border: 1px solid rgb(0, 48, 135);
-  background: rgb(165.75, 204.95, 244.15);
+  border: 1px dashed color-mix(in srgb, #999, white 60%);
   border-radius: 0.1875rem;
 }
 .css-output p,

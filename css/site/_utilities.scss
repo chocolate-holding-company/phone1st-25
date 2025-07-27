@@ -4,54 +4,62 @@
 // =======================
 #topBtn {
  text-align: center;
- @include border-right-radius(0);
+ border-radius: 0;
+ border: 0;
+ border-top-left-radius: 25px;
+ border-left: 2px solid $button-background-hover;
+ border-top: 2px solid $button-background-hover;
  position: fixed;
- bottom: 50px;
- right: 0;
- background: $color-dark;
+ bottom: -2px;
+ right: -2px;
+ //background: $color-light;
  display: none;
- padding: 0.5rem;
+ padding: 0.7rem;
  font-size: $third;
- font-weight: 300;
+ font-weight: 400;
  letter-spacing: 1px;
- color: $white;
+ //color: $white;
  z-index: 101;
 }
 
 @include media(700) {
  #topBtn {
-  bottom: 70px;
+  //bottom: 70px;
  }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  #topBtn:hover {
-   background-color: $color-light;
-  }
+ #topBtn:hover {
+  //background-color: $color-dark;
  }
+}
 
 // =======================
 ///Loader
 // =======================
 
 #loader-wrapper {
- @include position(fixed, 0 null null 0);
+ position: fixed;
+ top: 0;
+ left: 0;
  @include size(100%);
  z-index: 1000;
 }
 
 #loader {
  @include size(100px);
- @include margin(-50px 0 0 -50px);
+ margin: -50px 0 0 -50px;
  border: 3px solid transparent;
 }
 
 #loader {
  display: block;
- @include position(relative, 50% null null 50%);
+ position: relative;
+ top: 50%;
+ left: 50%;
  border-radius: 50%;
  border-top-color: $color-light;
- animation: spin 2s linear infinite;
+ animation: spin 1.6s linear infinite;
  z-index: 1001;
 }
 
@@ -61,10 +69,14 @@
 
 #loader:before {
  content: "";
- @include position(absolute, 5px 5px 5px 5px);
+ position: absolute;
+ top: 5px;
+ right: 5px;
+ bottom: 5px;
+ left: 5px;
  border-radius: 50%;
  border-top-color: $color-dark;
- animation: spin 3s linear infinite;
+ animation: spin 1s linear infinite;
 }
 #loader:after {
  border: 3px solid transparent;
@@ -72,7 +84,11 @@
 
 #loader:after {
  content: "";
- @include position(absolute, 15px 15px 15px 15px);
+ position: absolute;
+ top: 15px;
+ right: 15px;
+ bottom: 15px;
+ left: 15px;
  border-radius: 50%;
  border-top-color: $light-gray;
  animation: spin 1.5s linear infinite;
@@ -96,7 +112,8 @@
 }
 
 #loader-wrapper .loader-section {
- @include position(fixed, 0 null null null);
+ position: fixed;
+ top: 0;
  @include size(51%, 100%);
  background: #222222;
  z-index: 1000;

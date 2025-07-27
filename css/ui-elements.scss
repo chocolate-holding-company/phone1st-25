@@ -3,7 +3,7 @@
 
 .dropdown-area {
   max-width: 700px;
-  @include margin(math.div($spacer, 3) auto $spacer*1.5 auto);
+  margin: math.div($spacer, 3) auto $spacer*1.5 auto;
 }
 
 .dropdown .trigger {
@@ -23,8 +23,14 @@
   font-weight: bold;
   transition: transform 0.3s;
 }
-.dropdown .trigger.active::after {
+
+.dropdown .trigger.dropdown-active {
+  color: $color-light;
+}
+
+.dropdown .trigger.dropdown-active::after {
   transform: rotate(-90deg) scale(0.5, 1);
+  color: $color-light;
 }
 .dropdown .content {
   display: none;
@@ -35,14 +41,14 @@
     margin-bottom: 0;
   }
 }
-.dropdown .content.active {
+.dropdown .content.dropdown-active {
   display: block;
 }
 
 //Tabs
 .tabs-area {
    max-width: 700px;
-  @include margin($spacer auto $spacer*1.5 auto);
+  margin: $spacer auto $spacer*1.5 auto;
 }
 
 .tabs ul {
@@ -56,12 +62,11 @@
   @include border-top-radius(6px);
   display: inline-block;
   padding: 10px 20px;
-  //font-size: $lead;
   cursor: pointer;
 }
-.tabs .trigger.active {
+.tabs .trigger.tab-active {
   background: #eee;
-  color: white;
+  color: $color-light;
 }
 .tabs .content {
   background: #fbfbfb;
@@ -69,12 +74,12 @@
   border-radius: 6px;
   display: none;
 }
-.tabs .content.active {
+.tabs .content.tab-active {
   display: block;
   background: #eee;
 }
 
-.tabs #one.content.active {
+.tabs #one.content.tab-active {
   border-top-left-radius: 0;
 }
 
@@ -129,7 +134,7 @@
 //snackbar
 .snackbar-area {
   max-width: 700px;
-  @include margin(0 auto $spacer auto);
+  margin: 0 auto $spacer auto;
   text-align: center;
   padding: math.div($spacer, 2);
   display: flex;
@@ -143,7 +148,8 @@
 
   p {
     font-size: $secondary;
-    @include margin(10px null 0 null);
+    margin-top: 10px;
+    margin-bottom: 0;
   }
 }
 
@@ -182,8 +188,8 @@
   align-items: center;
   width: 100%;
   max-width: 400px;
-  @include padding(20px);
-  @include margin(math.div($spacer, 2) auto);
+  padding: 20px;
+  margin: math.div($spacer, 2) auto;
 
   input {
     margin: math.div($spacer, 2) 0;

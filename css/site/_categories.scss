@@ -1,7 +1,7 @@
 @use "../root/" as *;
 
 .post-header h1 span {
-  color: $medium-gray;
+ color: $medium-gray;
 }
 .card-wrap,
 .index-wrap {
@@ -9,7 +9,7 @@
 }
 
 .index-content {
-  text-align: center;
+ text-align: center;
  margin-bottom: $spacer;
  border: $border;
  border-radius: $radius;
@@ -19,7 +19,6 @@
   font-size: 1.1rem;
   margin: 0;
  }
- margin-bottom: 1rem;
 }
 
 .meta {
@@ -32,8 +31,8 @@
  .index-wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  column: 20px;
+  gap: 30px;
+  //column: 20px;
  }
 
  .index-content {
@@ -54,7 +53,7 @@
    transform: translate3D(0, -1px, 0) scale(1.02);
   }
   h2 {
-    font-size: 1.3rem;
+   font-size: 1.3rem;
   }
  }
 }
