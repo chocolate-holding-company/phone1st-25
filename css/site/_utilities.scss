@@ -3,34 +3,42 @@
 // Back to Top
 // =======================
 #topBtn {
- text-align: center;
- border-radius: 0;
- border: 0;
- border-top-left-radius: 25px;
- border-left: 2px solid $button-background-hover;
- border-top: 2px solid $button-background-hover;
- position: fixed;
- bottom: -2px;
- right: -2px;
- //background: $color-light;
  display: none;
- padding: 0.7rem;
- font-size: $third;
- font-weight: 400;
- letter-spacing: 1px;
- //color: $white;
+}
+.top {
+ text-align: center;
+ //border-radius: 100px;
+ //border: 2px solid $color-dark;
+ position: fixed;
+ bottom: 30px;
+ right: 10px;
+ //position: relative;
+ //padding: 5px 4px;
+ width: 50px;
+ height: 50px;
  z-index: 101;
+
+ .arrow-up {
+  height: 40px;
+  position: absolute;
+  left: 3px;
+  top: 3px;
+ }
 }
 
 @include media(700) {
- #topBtn {
-  //bottom: 70px;
+ .top {
+  bottom: 80px;
  }
 }
 
 @media (hover: hover) and (pointer: fine) {
- #topBtn:hover {
-  //background-color: $color-dark;
+ .arrow-up {
+  transition: fill 0.3s ease;
+ }
+
+ .arrow-up:hover {
+  fill: #e71f3f;
  }
 }
 
@@ -43,7 +51,7 @@
  top: 0;
  left: 0;
  @include size(100%);
- z-index: 1000;
+ z-index: 2000;
 }
 
 #loader {
@@ -60,7 +68,7 @@
  border-radius: 50%;
  border-top-color: $color-light;
  animation: spin 1.6s linear infinite;
- z-index: 1001;
+ z-index: 2001;
 }
 
 #loader:before {

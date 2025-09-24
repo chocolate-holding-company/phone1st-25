@@ -113,3 +113,36 @@ form.addEventListener("submit", (e) => {
   }
   });
 
+const formSingleItem = document.querySelector(".children-items");
+
+//children
+  const children = document.querySelectorAll(".flexbox-one div");
+  const childrenForm = document.querySelector(".all-items")
+
+  childrenForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const Answer2 = childrenForm.five.value;
+  const Answer2a = childrenForm.fiveText.value;
+  const singleInput = document.querySelector(".single-input");
+
+  children.forEach((div) => {
+    singleInput.innerHTML = "";
+    switch (Answer2) {
+      case "ZZ":
+        div.style.flexGrow = "";
+        div.style.flexBasis = Answer2a;
+        singleInput.innerHTML = "flex-basis: " + Answer2a + ";";
+
+        break;
+      case "YY":
+        div.style.flexBasis = "";
+        div.style.flexGrow = "1";
+        singleInput.innerHTML = "flex-grow: 1;";
+        break;
+      default:
+        alert("Something went wrong");
+    }
+  });
+  });
+

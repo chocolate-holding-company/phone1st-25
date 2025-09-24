@@ -19,8 +19,11 @@
 .related-post {
  border: $border;
  padding: 15px;
- margin-bottom: $spacer-small;
+ margin-bottom: $spacer;
  text-align: center;
+ box-shadow: rgba(39, 44, 49, 0.06) 8px 8px 10px,
+   rgba(39, 44, 49, 0.03) 1px 3px 8px;
+  transition: all 0.5s ease;
 
  h3 {
   font-size: 1.1rem;
@@ -48,14 +51,24 @@
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 20px;
-  column: 20px;
+  row-gap: 30px;
+  column-gap: 30px;
  }
 
  .related-post {
   flex: 1 300px;
   margin-bottom: 0;
  }
+}
+
+@include media(700) {
+  .related-post:hover {
+   text-decoration: none;
+   box-shadow: rgba(39, 44, 49, 0.07) 8px 14px 18px,
+    rgba(39, 44, 49, 0.04) 1px 6px 12px;
+   transition: all 0.7s ease;
+   transform: translate3D(0, -1px, 0) scale(1.02);
+  }
 }
 
 @include media(900) {

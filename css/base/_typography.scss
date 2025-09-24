@@ -97,8 +97,8 @@ dl {
 }
 
 blockquote {
-  border-left: 5px solid $color-light;
-  padding-left: $spacer-small;
+ border-left: 5px solid $color-dark;
+ padding-left: $spacer-small;
 }
 
 ul ul,
@@ -152,7 +152,7 @@ sup {
 }
 
 sup {
- top: -0.5em;
+ top: -0.29em;
 }
 
 sub {
@@ -212,9 +212,9 @@ h6 {
  }
 
  blockquote {
-  border-left: 6px solid $color-light;
+  border-left: 6px solid $color-dark;
   padding-left: $spacer;
-}
+ }
 }
 
 @include media(900) {

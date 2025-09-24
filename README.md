@@ -1,18 +1,11 @@
 # phone1st-25
 
-## Javascript
-### Category
-#### Page
-____
-
 ## Cheat-Sheets
-#### Page
-____
 
-## Projects
 #### Page
-____
 
-## Projects
-#### Page
-____
+---
+
+## Development Folder
+
+#### icloud-phone1st25

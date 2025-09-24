@@ -1,6 +1,6 @@
 <!-- $title Flexbox -->
-<!-- $SEO-title Flexbox in Cheat-Sheets -->
-<!-- $description to come. -->
+<!-- $SEO-title Flexbox Cheat-Sheet: The Ultimate Guide to CSS Layout -->
+<!-- $description Effortlessly build dynamic, responsive layouts with CSS Flexbox. Our cheat sheet covers core concepts, properties, and practical examples to help you master modern web design. -->
 <!-- $keyword flexbox, cheat-sheets -->
 <!-- $url cheat-sheets/flexbox.html -->
 <!-- $post-image images/command-line-header.png -->
@@ -14,17 +14,17 @@
   </h1>
  </header>
  <div class="post-content">
-  
+
   <div class="flexbox-one">
    <div><span>1</span></div>
    <div><span>2</span></div>
    <div><span>3</span></div>
    <div><span>4</span></div>
   </div>
- 
+
    <form class="parents">
     <!-- radio button x 4 -->
-<div class="single-item">
+<div class="flex-item">
   <div class="radio-wrapper">
    <p class="spacer-small">flex-direction</p>
  <div class="label-wrap">
@@ -83,7 +83,7 @@
 </div><!-- radio-wrapper -->
 </div><!-- single-item -->
 
-<div class="single-item">
+<div class="flex-item">
 <div class="radio-wrapper">
    <p class="spacer-small">justify-content &#8594;</p>
  <div class="label-wrap">
@@ -172,7 +172,7 @@
  <input type="submit" class="but" value="Css Output">
    </form>
 
-  
+
   <div class="css-output">
 <p><em>//Output Parent Element</em></p>
 <span>.element {</span><br>
@@ -184,11 +184,93 @@
 <span>}</span>
 </div>
 <hr>
-  <p>See Flexbox Child Items below...</p>
-  <p>Gaps and some shorthand code to come</p>
+<form class="all-items">
+  <div class="radio-wrapper">
+   <h3 class="centered">All Child Items</h3>
+   <p class="centered">flex-grow and flex-basis work with <em>flex-direction:</em> <em>row</em> &#8594; and <em>column</em> &#8595;</p>
+   <div class="flex-item">
+ <div class="label-wrap">
+  <input type="radio" id="YY" value="YY" name="five" checked />
+  <label for="YY">
+   <div class="tick_mark"></div>
+  </label>
+  <span>flex-grow</span>
+ </div>
+
+  <div class="box-wrap">
+  <div class="label-wrap">
+  <input type="radio" id="ZZ" value="ZZ" name="five" />
+  <label for="ZZ">
+   <div class="tick_mark"></div>
+  </label>
+  <span>flex-basis</span>
+</div>
+
+  <input type="text" class="flex-input" name="fiveText" placeholder="value" />
+ </div>
+ </div>
+</div><!-- radio-wrapper -->
+      <input type="submit" class="but" value="Css Output">
+        </form>
+      <div class="css-output">
+          <p><em>//Output All Child Items</em></p>
+          <span>.element item {</span><br />
+          <span class="single-input"></span><br />
+          <span>}</span>
+        </div>
+<hr>
+<h2>Flex Gap</h2>
+<p class="secondary">row-gap &#8595;  -  column-gap &#8594;</p>
+<pre><code class="language-css">/* styles for flex-gap */
+.container {
+ gap: 20px;/* row and column gap */
+ gap: 20px 30px/* row-gap column-gap */
+ row-gap: 20px;
+ column-gap: 30px;
+}</code></pre>
+<hr>
+<h2>flex-flow Shorthand</h2>
+  <p class="secondary">Shorthand exists for <em>flex-direction</em> and <em>flex-wrap</em> called <em>flex-flow</em> for example:</p>
+
+<pre><code class="language-css">/*replace*/
+flex-direction: row;
+flex-wrap: wrap;
+
+/*with*/
+flex-flow: row wrap;</code></pre>
+<hr>
+<h2>flex-grow Shorthand</h2>
+<p class="secondary">Shorthand exists for <em>flex-grow</em>, <em>flex-shrink</em> and <em>flex-basis</em> for example:</p>
+
+<pre><code class="language-css">/*replace*/
+flex-grow: 1;
+flex-shrink: 2;
+flex-basis: 0;
+
+/*with*/
+flex: 1 2;</code></pre>
+
+<pre><code class="language-css">/*replace*/
+flex-grow: 1;
+flex-shrink: 1;
+flex-basis: 20px;
+
+/*with*/
+flex: 1 20px;</code></pre>
+
+<pre><code class="language-css">/*replace*/
+flex-grow: 1;
+flex-shrink: 2;
+flex-basis: 300px;
+
+/*with*/
+flex: 1 2 300px;</code></pre>
+
+<p>See <a href="/cheat-sheets/flexbox-items.html">Flexbox Items</a></p>
+
  </div>
  <div class="related-post-wrap">
-  <h2>Similar in Cheat-Sheets</h2>
+  <h2>Similar Cheat Sheets</h2>
   <div class="related-wrap"></div>
  </div>
 </div>
@@ -196,6 +278,7 @@
 </div>
 <script>
 const linkTitle = 'Flexbox'
+const cat = 'code'
 </script>
 <!-- @include includes/_scripts -->
  <script src="js/flexbox.js"></script>

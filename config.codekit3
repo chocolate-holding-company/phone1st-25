@@ -7,7 +7,7 @@
       "uuidString" : "4AB53740-B088-486B-8FED-E5D010B6CAE3"
     }
   ],
-  "creatorBuild" : "34704",
+  "creatorBuild" : "34892",
   "files" : {
     "\/.gitignore" : {
       "cB" : 0,
@@ -108,14 +108,6 @@
       "oAP" : "\/build\/cheat-sheets\/includes\/_header.html",
       "oF" : 0
     },
-    "\/cheat-sheets\/includes\/_navigation.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 1,
-      "oAP" : "\/build\/cheat-sheets\/includes\/_navigation.html",
-      "oF" : 0
-    },
     "\/cheat-sheets\/includes\/_scripts.kit" : {
       "cB" : 0,
       "ft" : 2048,
@@ -175,17 +167,6 @@
       "mi" : 1,
       "oA" : 0,
       "oAP" : "\/build\/cheat-sheets\/js\/related-link.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/cheat-sheets\/js\/sidebar-links.js" : {
-      "bF" : 0,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/cheat-sheets\/js\/sidebar-links.js",
       "oF" : 0,
       "sC" : 3,
       "tS" : 0
@@ -310,10 +291,23 @@
       "oS" : 0,
       "pg" : 0
     },
+    "\/css\/cheatsheets.scss" : {
+      "aP" : 1,
+      "bl" : 0,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/css\/cheatsheets.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
     "\/css\/flexbox.scss" : {
       "aP" : 1,
       "bl" : 0,
-      "co" : 0,
+      "co" : 1,
       "ec" : 1,
       "ft" : 4,
       "ma" : 0,
@@ -322,6 +316,19 @@
       "oF" : 0,
       "oS" : 0,
       "pg" : 0
+    },
+    "\/css\/index-page.scss" : {
+      "aP" : 1,
+      "bl" : 0,
+      "co" : 0,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/css\/index-page.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 1
     },
     "\/css\/root\/_index.scss" : {
       "aP" : 1,
@@ -362,19 +369,6 @@
       "oS" : 0,
       "pg" : 0
     },
-    "\/css\/site\/_active-links.scss" : {
-      "aP" : 1,
-      "bl" : 0,
-      "co" : 0,
-      "ec" : 1,
-      "ft" : 4,
-      "ma" : 0,
-      "oA" : 1,
-      "oAP" : "\/build\/css\/site\/_active-links.css",
-      "oF" : 0,
-      "oS" : 0,
-      "pg" : 0
-    },
     "\/css\/site\/_categories.scss" : {
       "aP" : 1,
       "bl" : 0,
@@ -401,19 +395,6 @@
       "oS" : 0,
       "pg" : 0
     },
-    "\/css\/site\/_hamburger.scss" : {
-      "aP" : 1,
-      "bl" : 0,
-      "co" : 0,
-      "ec" : 1,
-      "ft" : 4,
-      "ma" : 0,
-      "oA" : 1,
-      "oAP" : "\/build\/css\/site\/_hamburger.css",
-      "oF" : 0,
-      "oS" : 0,
-      "pg" : 0
-    },
     "\/css\/site\/_highlight.scss" : {
       "aP" : 1,
       "bl" : 0,
@@ -423,19 +404,6 @@
       "ma" : 0,
       "oA" : 1,
       "oAP" : "\/build\/css\/site\/_highlight.css",
-      "oF" : 0,
-      "oS" : 0,
-      "pg" : 0
-    },
-    "\/css\/site\/_home.scss" : {
-      "aP" : 1,
-      "bl" : 0,
-      "co" : 0,
-      "ec" : 1,
-      "ft" : 4,
-      "ma" : 0,
-      "oA" : 1,
-      "oAP" : "\/build\/css\/site\/_home.css",
       "oF" : 0,
       "oS" : 0,
       "pg" : 0
@@ -453,7 +421,7 @@
       "oS" : 0,
       "pg" : 0
     },
-    "\/css\/site\/_navigation.scss" : {
+    "\/css\/site\/_parallax-header.scss" : {
       "aP" : 1,
       "bl" : 0,
       "co" : 0,
@@ -461,7 +429,7 @@
       "ft" : 4,
       "ma" : 0,
       "oA" : 1,
-      "oAP" : "\/build\/css\/site\/_navigation.css",
+      "oAP" : "\/build\/css\/site\/_parallax-header.css",
       "oF" : 0,
       "oS" : 0,
       "pg" : 0
@@ -505,19 +473,6 @@
       "oS" : 0,
       "pg" : 0
     },
-    "\/css\/site\/_social.scss" : {
-      "aP" : 1,
-      "bl" : 0,
-      "co" : 0,
-      "ec" : 1,
-      "ft" : 4,
-      "ma" : 0,
-      "oA" : 1,
-      "oAP" : "\/build\/css\/site\/_social.css",
-      "oF" : 0,
-      "oS" : 0,
-      "pg" : 0
-    },
     "\/css\/site\/_utilities.scss" : {
       "aP" : 1,
       "bl" : 0,
@@ -534,25 +489,12 @@
     "\/css\/style.scss" : {
       "aP" : 1,
       "bl" : 0,
-      "co" : 0,
+      "co" : 1,
       "ec" : 1,
       "ft" : 4,
       "ma" : 0,
       "oA" : 0,
       "oAP" : "\/build\/css\/style.css",
-      "oF" : 0,
-      "oS" : 0,
-      "pg" : 0
-    },
-    "\/css\/ui-elements.scss" : {
-      "aP" : 1,
-      "bl" : 0,
-      "co" : 0,
-      "ec" : 1,
-      "ft" : 4,
-      "ma" : 0,
-      "oA" : 0,
-      "oAP" : "\/build\/css\/ui-elements.css",
       "oF" : 0,
       "oS" : 0,
       "pg" : 0
@@ -578,16 +520,68 @@
       "q" : 90,
       "rq" : 75
     },
-    "\/images\/command-line-header.png" : {
+    "\/images\/cheatsheets.png" : {
       "ft" : 32768,
-      "iS" : 109264,
+      "iS" : 15040,
       "oA" : 0,
-      "oAP" : "\/build\/images\/command-line-header.png",
+      "oAP" : "\/build\/images\/cheatsheets.png",
       "oF" : 0,
       "oIPL" : 0,
       "opt" : 1,
       "oT" : 1,
-      "ou" : "lpckwebp-default",
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/clock-header-image.png" : {
+      "ft" : 32768,
+      "iS" : 31038,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/clock-header-image.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/command-header-image.png" : {
+      "ft" : 32768,
+      "iS" : 35734,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/command-header-image.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/css.png" : {
+      "ft" : 32768,
+      "iS" : 4291,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/css.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/download.png" : {
+      "ft" : 32768,
+      "iS" : 50855,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/download.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
       "q" : 90,
       "rq" : 75
     },
@@ -604,42 +598,81 @@
       "q" : 100,
       "rq" : 75
     },
-    "\/images\/git-header.png" : {
+    "\/images\/flexbox-header-image.png" : {
       "ft" : 32768,
-      "iS" : 35799,
+      "iS" : 13111,
       "oA" : 0,
-      "oAP" : "\/build\/images\/git-header.png",
+      "oAP" : "\/build\/images\/flexbox-header-image.png",
       "oF" : 0,
       "oIPL" : 0,
       "opt" : 1,
       "oT" : 1,
-      "ou" : "lpckwebp-default",
+      "ou" : "lpckwebp-none",
       "q" : 90,
       "rq" : 75
     },
-    "\/images\/markdown-header.png" : {
+    "\/images\/flexbox-item-header-image.png" : {
       "ft" : 32768,
-      "iS" : 724239,
+      "iS" : 13470,
       "oA" : 0,
-      "oAP" : "\/build\/images\/markdown-header.png",
+      "oAP" : "\/build\/images\/flexbox-item-header-image.png",
       "oF" : 0,
       "oIPL" : 0,
       "opt" : 1,
       "oT" : 1,
-      "ou" : "lpckwebp-default",
+      "ou" : "lpckwebp-none",
       "q" : 90,
       "rq" : 75
     },
-    "\/images\/modern-javascript.png" : {
+    "\/images\/git-header-image.png" : {
       "ft" : 32768,
-      "iS" : 136610,
+      "iS" : 24489,
       "oA" : 0,
-      "oAP" : "\/build\/images\/modern-javascript.png",
+      "oAP" : "\/build\/images\/git-header-image.png",
       "oF" : 0,
       "oIPL" : 0,
       "opt" : 1,
       "oT" : 1,
-      "ou" : "lpckwebp-default",
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/markdown-header-image.png" : {
+      "ft" : 32768,
+      "iS" : 52128,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/markdown-header-image.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/phone1st-home-background.png" : {
+      "ft" : 32768,
+      "iS" : 956672,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/phone1st-home-background.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/phone1st-home-header.png" : {
+      "ft" : 32768,
+      "iS" : 64849,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/phone1st-home-header.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
       "q" : 90,
       "rq" : 75
     },
@@ -656,17 +689,105 @@
       "q" : 90,
       "rq" : 75
     },
-    "\/images\/phone1st-picture.jpg" : {
-      "ft" : 16384,
-      "iS" : 351908,
-      "jF" : 0,
+    "\/images\/phone1st-picture.png" : {
+      "ft" : 32768,
+      "iS" : 954285,
       "oA" : 0,
-      "oAP" : "\/build\/images\/phone1st-picture.jpg",
+      "oAP" : "\/build\/images\/phone1st-picture.png",
       "oF" : 0,
       "oIPL" : 0,
       "opt" : 1,
-      "ou" : "lpckwebp-picture",
-      "q" : 100,
+      "oT" : 1,
+      "ou" : "lpckwebp-default",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/project-icon.png" : {
+      "ft" : 32768,
+      "iS" : 53327,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/project-icon.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/rapid-start.png" : {
+      "ft" : 32768,
+      "iS" : 17271,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/rapid-start.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/scss.png" : {
+      "ft" : 32768,
+      "iS" : 98746,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/scss.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/seo.png" : {
+      "ft" : 32768,
+      "iS" : 12061,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/seo.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/simple.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/build\/images\/simple.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/streamline-basics.png" : {
+      "ft" : 32768,
+      "iS" : 19957,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/streamline-basics.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/trash-icon.png" : {
+      "ft" : 32768,
+      "iS" : 69076,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/trash-icon.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
       "rq" : 75
     },
     "\/images\/two-men.jpg" : {
@@ -681,6 +802,50 @@
       "ou" : "lpckwebp-default",
       "q" : 100,
       "rq" : 75
+    },
+    "\/images\/up.png" : {
+      "ft" : 32768,
+      "iS" : 1050,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/up.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/up.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 1,
+      "oAP" : "\/build\/images\/up.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/images\/view.png" : {
+      "ft" : 32768,
+      "iS" : 45567,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/view.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/includes\/_front.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/includes\/_front.html",
+      "oF" : 0
     },
     "\/includes\/_google.kit" : {
       "cB" : 0,
@@ -698,12 +863,12 @@
       "oAP" : "\/build\/includes\/_meta.html",
       "oF" : 0
     },
-    "\/includes\/_scripts.kit" : {
+    "\/includes\/_related-posts.kit" : {
       "cB" : 0,
       "ft" : 2048,
       "hM" : 1,
       "oA" : 1,
-      "oAP" : "\/build\/includes\/_scripts.html",
+      "oAP" : "\/build\/includes\/_related-posts.html",
       "oF" : 0
     },
     "\/index.kit" : {
@@ -713,203 +878,6 @@
       "oA" : 0,
       "oAP" : "\/build\/index.html",
       "oF" : 0
-    },
-    "\/javascript\/basics\/arrays.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/basics\/arrays.html",
-      "oF" : 0
-    },
-    "\/javascript\/basics\/basics.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/basics\/basics.html",
-      "oF" : 0
-    },
-    "\/javascript\/basics\/numbers.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/basics\/numbers.html",
-      "oF" : 0
-    },
-    "\/javascript\/basics\/strings.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/basics\/strings.html",
-      "oF" : 0
-    },
-    "\/javascript\/basics\/template-strings.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/basics\/template-strings.html",
-      "oF" : 0
-    },
-    "\/javascript\/basics\/variables.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/basics\/variables.html",
-      "oF" : 0
-    },
-    "\/javascript\/control-flow\/break-and-continue.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 0,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/control-flow\/break-and-continue.html",
-      "oF" : 0
-    },
-    "\/javascript\/control-flow\/control-flow.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/control-flow\/control-flow.html",
-      "oF" : 0
-    },
-    "\/javascript\/control-flow\/else-if-statements.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/control-flow\/else-if-statements.html",
-      "oF" : 0
-    },
-    "\/javascript\/control-flow\/for-loop.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 0,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/control-flow\/for-loop.html",
-      "oF" : 0
-    },
-    "\/javascript\/includes\/_footer.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 1,
-      "oAP" : "\/build\/javascript\/includes\/_footer.html",
-      "oF" : 0
-    },
-    "\/javascript\/includes\/_header.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 1,
-      "oAP" : "\/build\/javascript\/includes\/_header.html",
-      "oF" : 0
-    },
-    "\/javascript\/includes\/_navigation.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 1,
-      "oAP" : "\/build\/javascript\/includes\/_navigation.html",
-      "oF" : 0
-    },
-    "\/javascript\/includes\/_scripts.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 1,
-      "oAP" : "\/build\/javascript\/includes\/_scripts.html",
-      "oF" : 0
-    },
-    "\/javascript\/javascript.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/javascript.html",
-      "oF" : 0
-    },
-    "\/javascript\/js\/all-category-links.js" : {
-      "bF" : 0,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/js\/all-category-links.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/javascript\/js\/category-link.js" : {
-      "bF" : 0,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/js\/category-link.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/javascript\/js\/javascript.js" : {
-      "bF" : 0,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/js\/javascript.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/javascript\/js\/links.js" : {
-      "bF" : 0,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/js\/links.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/javascript\/js\/related-link.js" : {
-      "bF" : 0,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/js\/related-link.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/javascript\/js\/sidebar-links.js" : {
-      "bF" : 0,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/javascript\/js\/sidebar-links.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/js\/alpine-start.js" : {
-      "bF" : 4,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/js\/alpine-start.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
     },
     "\/js\/app.js" : {
       "bF" : 0,
@@ -955,6 +923,28 @@
       "sC" : 3,
       "tS" : 0
     },
+    "\/js\/home.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/js\/home.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/js\/related-posts.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/js\/related-posts.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
     "\/LICENSE" : {
       "cB" : 0,
       "ft" : 8192,
@@ -993,125 +983,6 @@
       "oAP" : "\/build\/privacy.html",
       "oF" : 0
     },
-    "\/projects\/includes\/_footer.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 1,
-      "oAP" : "\/build\/projects\/includes\/_footer.html",
-      "oF" : 0
-    },
-    "\/projects\/includes\/_header.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 1,
-      "oAP" : "\/build\/projects\/includes\/_header.html",
-      "oF" : 0
-    },
-    "\/projects\/includes\/_navigation.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 1,
-      "oAP" : "\/build\/projects\/includes\/_navigation.html",
-      "oF" : 0
-    },
-    "\/projects\/includes\/_scripts.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 1,
-      "oAP" : "\/build\/projects\/includes\/_scripts.html",
-      "oF" : 0
-    },
-    "\/projects\/js\/links.js" : {
-      "bF" : 0,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/projects\/js\/links.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/projects\/js\/projects.js" : {
-      "bF" : 0,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/projects\/js\/projects.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/projects\/js\/related-link.js" : {
-      "bF" : 0,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/projects\/js\/related-link.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/projects\/js\/sidebar-links.js" : {
-      "bF" : 0,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/projects\/js\/sidebar-links.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/projects\/js\/ui-elements.js" : {
-      "bF" : 0,
-      "ft" : 64,
-      "ma" : 0,
-      "mi" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/projects\/js\/ui-elements.js",
-      "oF" : 0,
-      "sC" : 3,
-      "tS" : 0
-    },
-    "\/projects\/project-three.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/projects\/project-three.html",
-      "oF" : 0
-    },
-    "\/projects\/project-two.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/projects\/project-two.html",
-      "oF" : 0
-    },
-    "\/projects\/projects.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/projects\/projects.html",
-      "oF" : 0
-    },
-    "\/projects\/ui-elements.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/projects\/ui-elements.html",
-      "oF" : 0
-    },
     "\/README.md" : {
       "cB" : 0,
       "cS" : 0,
@@ -1144,7 +1015,7 @@
     "displayValueWasSetByUser" : 0,
     "iconImageName" : "\/apple-touch-icon.png",
     "iconImageWasSetByUser" : 0,
-    "lastBuiltDate" : 775318566.11407101
+    "lastBuiltDate" : 780412235.83835495
   },
   "projectSettings" : {
     "abortBuildOnError" : 1,
@@ -2078,6 +1949,9 @@
         "active" : 0,
         "optionString" : "{'skipBlankLines': false, 'ignoreComments': false}"
       },
+      "no-unassigned-vars" : {
+        "active" : 0
+      },
       "no-undef" : {
         "active" : 1,
         "optionString" : "{'typeof': false}"
@@ -2158,7 +2032,8 @@
         "active" : 0
       },
       "no-useless-escape" : {
-        "active" : 1
+        "active" : 1,
+        "optionString" : "{'allowRegexCharacters': []}"
       },
       "no-useless-rename" : {
         "active" : 0,

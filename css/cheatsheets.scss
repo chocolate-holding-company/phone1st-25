@@ -1,0 +1,46 @@
+@use "root/" as *;
+.container {
+ max-width: 800px;
+ margin: 0 auto;
+ padding: 20px;
+}
+
+.filter-buttons {
+ display: flex;
+ margin-bottom: 5px;
+ text-align: center;
+}
+
+.filter-btn {
+ padding: 6px 12px;
+ font-size: $third;
+ font-weight: 400;
+ margin: 0 5px;
+ border: none;
+ border-radius: 4px;
+ cursor: pointer;
+ background-color: #f0f0f0;
+}
+
+.filter-btn.active {
+ background-color: $color-dark;
+ color: white;
+}
+
+.filter-btn[data-filter="utilities"].active {
+ background-color: #7c3aed;
+}
+
+.filter-btn[data-filter="code"].active {
+ background-color: #059669;
+}
+
+.utilities {
+ color: #7c3aed;
+ font-weight: 400;
+}
+
+.code {
+ font-weight: 400;
+ color: #059669;
+}

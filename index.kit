@@ -1,81 +1,66 @@
-<!-- $title Home -->
- <!-- $SEO-title A longer home title -->
-  <!-- $description A page description -->
-   <!-- $keyword home -->
-   <!-- $url / -->
-    <!-- $post-image images/phone1st-picture.webp -->
+<!-- $title Phone1st Starter Theme -->
+<!-- $SEO-title Phone1st - A light and basic html starter theme to get you off to a quick start with your web developments includes Cheat Sheets -->
+<!-- $description The CSS is put together using SCSS, a popular way of creating quick, organised stylesheets. Using Phone1st will save you time, building quicker, smarter projects. Also includes informative Cheat Sheets for quick reference. -->
+<!-- $keyword home, Phone1st, Cheat Sheets -->
+<!-- $url / -->
+<!-- $post-image images/phone1st-picture.webp -->
 
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-   <!-- @import includes/_google -->
-    <!-- @import includes/_meta -->
-<link rel="stylesheet" href="css/style.css" />
-  </head>
-<body>
-    <div class="index-wrapper">
-      <header class="index-header">
-        <img src=" <!-- $post-image -->" alt="phone1st header image">
-        </header>
-<div class="index-main">
- 
- <div class="phone1st-box centered">
-  <h2>Phone1st</h2>
-  <p>Phone1st the extremely light starter theme for html</p>
-  <p><a href="https://phone1st-theme.org">Take a look at the Phone1st Starter Theme</a></p>
- </div>
-
- <div class="java-box centered">
-  <h2>Modern Javascript Notes</h2>
-  <p>Really useful notes for Modern Javascript</p>
- </div>
-
-<div class="cheat-box centered">
-  <h2>Cheat-Sheets</h2>
-  <p>Quick reference Cheat-Sheets</p>
- </div>
-
-<div class="project-box centered">
-  <h2>Projects</h2>
-  <p>Projects with source code</p>
- </div>
-
- <div class="post-excerpts">
-   <a href="/javascript/javascript.html" class="excerpt" style="background-image: url(images/modern-javascript.webp);">
-    <p>A complete reference guide to Modern Javascript including projects</p>
-    <h3>Modern Javascript</h3>
-  </a>
-
-  <a href="/cheat-sheets/markdown-and-multi-markdown-guide.html" class="excerpt" style="background-image: url(images/markdown-header.webp);">
-    <div class="excerpt-box">
-    <p>Learn the basics of Markdown and MultiMarkdown for writing quicker html</p>
-    <h3>Markdown and Multi-Markdown Guide</h3>
+ <head>
+  <!-- @import includes/_google -->
+  <!-- @import includes/_meta -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/index-page.css" />
+ </head>
+ <body onload="spinner()">
+  <div class="wrapper">
+   <div id="loader-wrapper">
+    <div id="loader"></div>
+    <div class="loader-section section-left"></div>
+    <div class="loader-section section-right"></div>
+   </div>
+   <header class="header">
+    <div class="header__container">
+     <p>A Light, Clean Starter Theme that starts</p>
+     <h1>
+      Phone<span>1<sup>st</sup></span>
+     </h1>
     </div>
-  </a>
- 
-  <a href="/cheat-sheets/git-and-github-basics.html" class="excerpt" style="background-image: url(images/git-header.webp);">
-    <p>A Git and Github cheat-sheet for quick reference to some basic commands</p>
-    <h3>Git and Github Basics</h3>
-  </a>
+    <div class="header__parallax">
+     <img src="images/phone1st-home-background.png" alt="Header Image" />
+    </div>
+   </header>
+   <div class="home-wrap">
+    <div class="container">
+     <!-- @import includes/_front -->
+    </div>
+   </div>
+   <!-- @import includes/_related-posts -->
 
-  <a href="/cheat-sheets/command-line-basics.html" class="excerpt" style="background-image: url(images/command-line-header.webp);">
-    <p>A Command Line cheat-sheet for quick reference to some basic commands</p>
-    <h3>Command Line Basics</h3>
-  </a>
- </div>
-</div>
-<footer class="footer">
- <div class="footer-inner">
-  <p class="third">
-   <a href="/javascript/javascript.html">Javascript</a> .
-   <a href="/cheat-sheets/cheat-sheets.html">Cheat-Sheets</a> . 
-   <a href="/projects/projects.html">Projects</a>
-  </p>
-  <p x-data class="third">&copy;<span x-text="new Date().getFullYear()"></span> <a href="/">Phone1st</a> . <a href="/contact.html">Contact</a> . <a href="/privacy.html">Privacy</a>
-  </p>
- </div>
-</footer>
-</div>
-<script src="js/alpine-start.js"></script>
-</body>
+   <footer class="index-footer">
+    <div class="footer-inner-post">
+     <p class="third">
+      <a href="/cheat-sheets/cheat-sheets.html">Cheat Sheets</a>
+     </p>
+     <p class="third">
+      &copy;2025 Phone1<sup>st</sup> . <a href="/contact.html">Contact</a> .
+      <a href="/privacy.html">Privacy</a>
+     </p>
+    </div>
+   </footer>
+  </div>
+
+  <script>
+   //Loader
+   function spinner() {
+    const spin = document.getElementById("loader-wrapper");
+    setTimeout(function () {
+     spin.classList.add("loaded");
+    }, 100);
+   }
+  </script>
+  <script src="js/home.js"></script>
+  <script src="js/related-posts.js"></script>
+ </body>
 </html>

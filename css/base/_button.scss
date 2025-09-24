@@ -22,15 +22,17 @@ button,
  white-space: nowrap;
  font-family: $heading-font;
  letter-spacing: 0.03rem;
- border: 3px solid $button-background-hover;
+ border: 2px solid $button-background-hover;
  border-radius: 10px;
  font-size: $secondary;
  font-weight: 500;
  padding: 15px 20px;
- background-color: $button-background;
- color: $button-color;
+ background-color: $button-background-hover;
+ color: $button-color-hover;
 
  @media (hover: hover) {
+  background-color: $button-background;
+ color: $button-color;
     &:hover {
       background-color: $button-background-hover;
       color: $button-color-hover;

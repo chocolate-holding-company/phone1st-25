@@ -1,7 +1,6 @@
 @use "sass:math";
 @use "root/" as *;
-
-//$main-color: #07d410;
+//see the form.scss for flexbox pages effects
 $main-color: $color-dark;
 
 .flexbox-one {
@@ -11,7 +10,7 @@ $main-color: $color-dark;
  justify-content: space-between;
  align-items: center;
  height: 300px;
- margin-top: $spacer * 2;
+ margin-top: $spacer;
  margin-bottom: $spacer;
  border: 1px solid $light-gray;
 
@@ -32,7 +31,8 @@ $main-color: $color-dark;
 }
 
 //box titles eg Item 1
-.single-item {
+.single-item,
+.flex-item {
  p {
   margin-bottom: 10px;
   font-size: $third;
@@ -49,7 +49,7 @@ $main-color: $color-dark;
 .css-output,
 .single-css-output {
  border: $border;
- //background: $light-background;
+ background: #eee;
  border-radius: $radius;
 
  p,
@@ -60,6 +60,13 @@ $main-color: $color-dark;
   color: $black;
   font-size: $secondary;
  }
+}
+
+.item-1-input,
+.item-2-input,
+.item-3-input,
+.item-4-input {
+ display: table;
 }
 
 .css-output {

@@ -1,1 +1,7 @@
-const cheatLinks = ["Command Line Basics", "Git and Github Basics", "Markdown and Multi-Markdown Guide", "Flexbox", "Flexbox Items"];
+const cheatLinks = [
+ { title: "Command Line Basics", cat: "utilities" },
+ { title: "Git and Github Basics", cat: "utilities" },
+ { title: "Markdown and Multi-Markdown Guide", cat: "utilities" },
+ { title: "Flexbox", cat: "code" },
+ { title: "Flexbox Items", cat: "code" },
+];

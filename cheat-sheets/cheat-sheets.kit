@@ -1,72 +1,66 @@
-<!-- $title Cheat-Sheets -->
-<!-- $SEO-title Cheat-Sheets Home Page -->
-<!-- $description Index of all pages included in Cheat-Sheets -->
+<!-- $title Cheat Sheets -->
+<!-- $SEO-title Cheat-Sheets Index Page -->
+<!-- $description Index of all Cheat-Sheets available on Phone1st -->
 <!-- $keyword cheat-Sheets -->
 <!-- $url cheat-sheets/cheat-sheets.html -->
 <!-- $post-image images/modern-javascript.png -->
 
 <!DOCTYPE html>
 <html lang="en">
+ <head>
+  <!-- @import ../includes/_google -->
+  <!-- @import ../includes/_meta -->
 
-<head>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/cheatsheets.css" />
+ </head>
 
- <!-- @import ../includes/_google -->
- <!-- @import ../includes/_meta -->
-
- <link rel="stylesheet" href="../css/style.css" />
- <!-- <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script> -->
- <script src="../js/alpine-start.js"></script>
-</head>
-
-<body class="cheat-sheets" onload="spinner()">
- <div class="wrapper">
-  <button id="topBtn" title="Back to top">Top</button>
-  <div id="loader-wrapper">
-   <div id="loader"></div>
-   <div class="loader-section section-left"></div>
-   <div class="loader-section section-right"></div>
-  </div>
-  <header class="page-header" x-data="{ open: false }">
-   <div class="inner">
-    <div class="logo">
-     <a href="/"><img src="../images/phone1st-logo.webp" alt="Phone1st logo image"></a>
-     <p>Cheat-Sheets</p>
-    </div>
-    <div @click="open = !open">
-     <div class="hamburger hamburger-box hamburger--squeeze" :class="{ open }">
-      <div class="hamburger-inner"></div>
+ <body class="cheat-sheets" onload="spinner()">
+  <div id="top" class="wrapper">
+   <div id="loader-wrapper">
+    <div id="loader"></div>
+    <div class="loader-section section-left"></div>
+    <div class="loader-section section-right"></div>
+   </div>
+   <header class="page-header">
+    <div class="inner">
+     <div class="logo">
+      <p>
+       <a href="/" class="logo-title">Phone1<sup>st</sup></a> - Cheat Sheets
+      </p>
+     </div>
+     <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="utilities">Utilities</button>
+      <button class="filter-btn" data-filter="code">Code</button>
      </div>
     </div>
-
-   </div>
-   <!-- @import includes/_navigation -->
-  </header>
-
-  <div class="main">
-   <header class="post-header">
-    <h1><!-- $title --></h1>
    </header>
-   <div class="index-wrap"></div>
-  </div>
-  <footer class="footer">
-   <div class="footer-inner">
-    <p class="third">
-     <a href="/javascript/javascript.html">Javascript</a> . 
-     <a href="/projects/projects.html">Projects</a>
-    </p>
-    <p x-data class="third">
-     &copy;<span x-text="new Date().getFullYear()"></span> <a href="/">Phone1st</a> . <a href="/contact.html">Contact</a> . <a href="/privacy.html">Privacy</a>
-    </p>
-   </div>
-  </footer>
- </div>
- <script>
-  const linkTitle = 'Cheat-Sheets';
- </script>
- <!-- @include ../includes/_scripts -->
- <script src="js/links.js"></script>
- <script src="js/sidebar-links.js"></script>
- <script src="js/cheat-sheets.js"></script>
-</body>
 
+   <div class="main">
+    <header class="post-header">
+     <h1><!-- $title --></h1>
+    </header>
+
+    <div class="container">
+     <div class="index-wrap"></div>
+    </div>
+   </div>
+
+   <footer class="footer">
+    <div class="footer-inner">
+     <p class="third">
+      &copy;2025
+      <a href="/">Phone1<sup>st</sup></a> .
+      <a href="/contact.html">Contact</a> .
+      <a href="/privacy.html">Privacy</a>
+     </p>
+    </div>
+   </footer>
+   <a id="topBtn" href="#top" class="top"> <!-- @import ../images/up.svg --></a>
+  </div>
+  <script src="../js/app.js"></script>
+  <script src="js/links.js"></script>
+  <script src="js/cheat-sheets.js"></script>
+ </body>
 </html>

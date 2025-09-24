@@ -1,1 +1,0 @@
-const allCatLinks=["Basics","Control Flow"],basicLinks=["Variables","Strings","Template Strings","Numbers","Arrays"],controlLinks=["For Loop","Else If Statements","Break and Continue"];

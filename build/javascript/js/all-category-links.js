@@ -1,1 +1,0 @@
-const insertAllCatLinks=document.querySelector(".footer-cat-links"),allCategoryLinks=()=>{allCatLinks.forEach((t=>{if(t!==allCatsLink){let a=t.toLowerCase().split(" ").join("-"),l=`#<a href="/javascript/${a}/${a}.html">${t}</a>`;insertAllCatLinks.innerHTML+=l}}))};allCategoryLinks();

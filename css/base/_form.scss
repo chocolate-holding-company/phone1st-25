@@ -200,7 +200,7 @@ textarea {
 }
 
 //checkboxes with inputs type=text
-
+//Flexbox and flexbox-items pages
 .box-wrap {
  display: flex;
  align-items: center;
@@ -234,29 +234,27 @@ textarea {
   margin-bottom: 0;
  }
 }
-
-// .all-items .but,
-// .children-items .but,
-// .parents .but {
-//  background-color: $color-dark;
-//  @media(hover: hover) {
-//   &:hover {
-//     background-color: color-mix(in srgb, $color-dark, white 10%);
-//   }
-//  }
-// }
-
-.radio-wrapper {
- //margin-bottom: $spacer;
+//flexbox.kit items - two rows
+.flex-item {
+  width: 100%;
+ @include center();
+ display: flex;
+ align-items: flex-start;
+ justify-content: space-between;
+ margin-bottom: $spacer-small;
 }
 
-//make two columns
+//flexbox-item.kit items - make two rows
 .single-item {
  width: 100%;
  @include center();
  display: flex;
- margin-bottom: $spacer;
- justify-content: space-between;
+ flex-direction: column;
+ align-items: center;
+
+ .checkbox-wrapper {
+  margin-bottom: $spacer;
+ }
 }
 
 //align-items box flexbox page
@@ -265,7 +263,8 @@ textarea {
 }
 
 @media (min-width: 600px) {
- .single-item {
+ .single-item,
+ .flex-item {
   width: 90%;
   margin-left: auto;
   margin-right: auto;
@@ -273,13 +272,28 @@ textarea {
 }
 
 @media (min-width: 700px) {
+  .flex-item {
+    width: 85%;
+  }
  .single-item {
   width: 85%;
+  flex-direction: row;
+ margin-bottom: $spacer-small;
+ justify-content: space-between;
+ }
+
+ .checkbox-wrapper {
+  margin-bottom: 0;
  }
 }
 
 @media (min-width: 900px) {
- .single-item {
+ .single-item,
+ .flex-item {
   width: 75%;
+ }
+
+ .flex-item {
+  margin-bottom: $spacer-medium;
  }
 }

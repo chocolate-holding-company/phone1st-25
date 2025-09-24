@@ -21,19 +21,12 @@
 //start to build the stylesheet
 @use "site/utilities";
 @use "site/site";
-@use "site/hamburger";
 @use "site/menu";
 @use "site/post";
 @use "site/categories";
 @use "site/related-posts";
 @use "site/highlight";
-@use "site/active-links";
 @use "site/contact";
-
-@use "site/navigation";
-@use "site/social";
-
-@use "site/home";
 
 // =============
 // Print styles

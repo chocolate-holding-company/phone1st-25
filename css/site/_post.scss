@@ -17,7 +17,8 @@
  border-bottom: $border;
  margin-bottom: $spacer;
  img {
-  margin: $spacer 0 $spacer-medium 0;
+  display: block;
+  margin: $spacer auto $spacer-medium auto;
  }
 
  figure {
@@ -34,7 +35,7 @@
 
  h2 {
   margin-top: $spacer-medium;
-  margin-bottom: $spacer;
+  margin-bottom: $spacer-small;
  }
 
  p,

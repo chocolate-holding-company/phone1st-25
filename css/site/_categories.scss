@@ -3,6 +3,16 @@
 .post-header h1 span {
  color: $medium-gray;
 }
+
+.header-cat {
+ padding: 5px;
+ border-radius: 4px;
+ font-size: 0.8rem;
+ letter-spacing: 1px;
+ font-weight: 400;
+ color: $white;
+}
+
 .card-wrap,
 .index-wrap {
  margin-top: $spacer;
@@ -14,16 +24,14 @@
  border: $border;
  border-radius: $radius;
  padding: 15px;
+ box-shadow: rgba(39, 44, 49, 0.06) 8px 8px 10px,
+  rgba(39, 44, 49, 0.03) 1px 3px 8px;
+ transition: all 0.5s ease;
 
  h2 {
-  font-size: 1.1rem;
-  margin: 0;
+  font-size: 1.3rem;
+  margin-bottom: 8px;
  }
-}
-
-.meta {
- font-size: $third;
- padding-top: 10px;
 }
 
 @include media(700) {
@@ -31,8 +39,7 @@
  .index-wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 30px;
-  //column: 20px;
+  gap: 40px;
  }
 
  .index-content {
@@ -41,9 +48,6 @@
   flex-direction: column;
   margin-bottom: 0;
   border: $border;
-  box-shadow: rgba(39, 44, 49, 0.06) 8px 8px 10px,
-   rgba(39, 44, 49, 0.03) 1px 3px 8px;
-  transition: all 0.5s ease;
 
   &:hover {
    text-decoration: none;
@@ -53,7 +57,13 @@
    transform: translate3D(0, -1px, 0) scale(1.02);
   }
   h2 {
-   font-size: 1.3rem;
+   font-size: 1.5rem;
   }
  }
+}
+
+.index-content span {
+ font-size: 0.8em;
+ padding: 3px 8px;
+ border-radius: 3px;
 }
