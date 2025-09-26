@@ -120,7 +120,11 @@
 .container {
   max-width: 1200px;
   margin: 2rem auto;
-  padding: 0 2rem;
+}
+@media only screen and (min-width: 900px) {
+  .container {
+    padding: 0 2rem;
+  }
 }
 
 .shadow-box {
@@ -269,8 +273,8 @@
 }
 .cta .button-wrap {
   display: flex;
+  flex-direction: column;
   justify-content: space-evenly;
-  align-items: flex-end;
   margin-bottom: 2rem;
 }
 .cta .button-wrap div {
@@ -278,10 +282,20 @@
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
+  margin-bottom: 2rem;
   row-gap: 20px;
 }
 .cta .button-wrap div img {
   width: 60px;
+}
+@media only screen and (min-width: 600px) {
+  .cta .button-wrap {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  .cta .button-wrap div {
+    margin-bottom: 0;
+  }
 }
 
 @media (min-width: 768px) {

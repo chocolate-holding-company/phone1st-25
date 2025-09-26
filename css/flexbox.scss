@@ -11,7 +11,7 @@ $main-color: $color-dark;
  align-items: center;
  height: 300px;
  margin-top: $spacer;
- margin-bottom: $spacer;
+ margin-bottom: $spacer-large;
  border: 1px solid $light-gray;
 
  div {
@@ -38,6 +38,15 @@ $main-color: $color-dark;
   font-size: $third;
   font-weight: 700;
   letter-spacing: 2px;
+ }
+}
+
+.flex-item {
+ display: flex;
+ flex-direction: column;
+ .radio-wrapper {
+  width: 180px;
+  margin: 0 auto $spacer auto;
  }
 }
 
@@ -89,6 +98,14 @@ $main-color: $color-dark;
 }
 
 @include media(600) {
+ .flex-item {
+  display: flex;
+  flex-direction: row;
+  .radio-wrapper {
+   margin: 0;
+  }
+ }
+
  .css-output {
   width: 70%;
  }

@@ -8,7 +8,9 @@
 .container {
  max-width: 1200px;
  margin: $spacer auto;
- padding: 0 2rem;
+ @include media(900) {
+  padding: 0 $spacer;
+ }
 }
 
 .shadow-box {
@@ -161,8 +163,8 @@
 
  .button-wrap {
   display: flex;
+  flex-direction: column;
   justify-content: space-evenly;
-  align-items: flex-end;
   margin-bottom: $spacer;
 
   div {
@@ -170,9 +172,19 @@
    flex-direction: column;
    justify-content: flex-start;
    align-items: center;
+   margin-bottom: $spacer;
    row-gap: 20px;
    img {
     width: 60px;
+   }
+  }
+ }
+ @include media(600) {
+  .button-wrap {
+   flex-direction: row;
+   align-items: flex-end;
+   div {
+    margin-bottom: 0;
    }
   }
  }

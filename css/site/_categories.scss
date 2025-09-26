@@ -1,18 +1,15 @@
 @use "../root/" as *;
 
-.post-header h1 span {
- color: $medium-gray;
-}
-
 .header-cat {
- padding: 5px;
- border-radius: 4px;
- font-size: 0.8rem;
- letter-spacing: 1px;
+ padding: 6px 10px;
+ font-size: calc($third / 1.1);
  font-weight: 400;
- color: $white;
+ border: none;
+ border-radius: 4px;
+ background-color: $medium-gray;
+ color: white;
+ margin-bottom: 5px;
 }
-
 .card-wrap,
 .index-wrap {
  margin-top: $spacer;
@@ -63,7 +60,10 @@
 }
 
 .index-content span {
- font-size: 0.8em;
- padding: 3px 8px;
+ width: max-content;
+ margin: 5px auto;
+ font-size: 0.7em;
+ padding: 2px 6px;
  border-radius: 3px;
+ color: $white;
 }
