@@ -44,11 +44,12 @@
 }
 .header__container p {
   color: white;
-  font-size: 2.04rem;
+  font-size: 1.68rem;
   line-height: 1.3;
   font-weight: 300;
   margin-bottom: 0.5rem;
   text-shadow: 2px 2px 4px rgba(28, 3, 1, 0.5);
+  padding: 0 1rem;
 }
 .header__parallax {
   position: absolute;
@@ -98,7 +99,7 @@
   }
   .header__container p {
     padding: 0;
-    font-size: 2.4rem;
+    font-size: 2.16rem;
   }
   .header__parallax img {
     height: 60vh;
@@ -109,12 +110,17 @@
     font-size: 5.4rem;
   }
   .header__container p {
-    font-size: 3rem;
+    font-size: 2.52rem;
   }
 }
 
 .home-wrap {
-  margin-top: 400px;
+  margin-top: 300px;
+}
+@media only screen and (min-width: 400px) {
+  .home-wrap {
+    margin-top: 400px;
+  }
 }
 
 .container {
@@ -142,6 +148,7 @@
 }
 .top-hero p {
   font-size: 1.3rem;
+  padding: 0 1rem;
 }
 @media only screen and (min-width: 700px) {
   .top-hero p {
@@ -149,6 +156,7 @@
     max-width: 700px;
     margin-left: auto;
     margin-right: auto;
+    padding: 0 2rem;
   }
 }
 
@@ -169,6 +177,7 @@
 .second-hero p {
   font-size: 1.3rem;
   margin-bottom: 3rem;
+  padding: 0 1rem;
 }
 @media only screen and (min-width: 700px) {
   .second-hero p {
@@ -176,6 +185,7 @@
     max-width: 700px;
     margin-left: auto;
     margin-right: auto;
+    padding: 0 2rem;
   }
 }
 
@@ -262,6 +272,7 @@
 }
 .cta p {
   font-size: 1.4rem;
+  padding: 0 1rem;
 }
 @media only screen and (min-width: 700px) {
   .cta p {
@@ -269,6 +280,7 @@
     max-width: 700px;
     margin-left: auto;
     margin-right: auto;
+    padding: 0 2rem;
   }
 }
 .cta .button-wrap {
@@ -305,7 +317,7 @@
 }
 @media only screen and (min-width: 900px) {
   .home-wrap {
-    margin-top: 580px;
+    margin-top: 520px;
   }
 }
 .cheat-section {
@@ -446,13 +458,11 @@
   padding: 6px 12px;
   border-radius: 16px;
   color: #fff;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
 }
 .gallery-card__title {
   font-size: 1.7rem;
   font-weight: 200;
   line-height: 1.2;
-  color: #0f172a;
   margin-bottom: 12px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -465,6 +475,14 @@
   color: #475569;
   flex-grow: 1;
   margin-bottom: 20px;
+}
+
+.gallery-card__title.utilities {
+  color: #7c3aed;
+}
+
+.gallery-card__title.code {
+  color: #059669;
 }
 
 .gallery-card__category.utilities {

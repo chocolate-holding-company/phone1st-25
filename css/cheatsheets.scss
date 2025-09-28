@@ -1,8 +1,20 @@
 @use "root/" as *;
 .container {
- max-width: 800px;
+ max-width: 900px;
  margin: 0 auto;
  padding: 20px;
+}
+
+@include media(700) {
+ .container {
+  padding: 10px;
+ }
+}
+
+@include media(900) {
+ .container {
+  padding: 10px 0;
+ }
 }
 
 .filter-buttons {
@@ -44,4 +56,20 @@
 .code {
  font-weight: 400;
  background-color: #059669;
+}
+
+.index-content a {
+ background-color: transparent;
+ font-weight: 300;
+ &:hover {
+  color: $hover-color;
+ }
+}
+
+.index-content a.utilities {
+ color: #7c3aed;
+}
+
+.index-content a.code {
+ color: #059669;
 }

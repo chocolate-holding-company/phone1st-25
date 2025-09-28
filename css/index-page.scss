@@ -3,7 +3,10 @@
 @use "site/parallax-header";
 
 .home-wrap {
- margin-top: 400px;
+ margin-top: 300px;
+ @include media(400) {
+  margin-top: 400px;
+ }
 }
 .container {
  max-width: 1200px;
@@ -31,11 +34,13 @@
 
  p {
   font-size: 1.3rem;
+  padding: 0 $spacer-small;
   @include media(700) {
    font-size: 1.6rem;
    max-width: 700px;
    margin-left: auto;
    margin-right: auto;
+   padding: 0 $spacer;
   }
  }
 }
@@ -54,11 +59,13 @@
  p {
   font-size: 1.3rem;
   margin-bottom: $spacer-medium;
+  padding: 0 $spacer-small;
   @include media(700) {
    font-size: 1.5rem;
    max-width: 700px;
    margin-left: auto;
    margin-right: auto;
+   padding: 0 $spacer;
   }
  }
 }
@@ -84,7 +91,6 @@
 
 .hero-card {
  padding: 2rem 2rem 0 2rem;
- // margin-bottom: $spacer-large;
  border: $border;
  border-radius: 0.75rem;
  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
@@ -153,11 +159,13 @@
  }
  p {
   font-size: 1.4rem;
+  padding: 0 $spacer-small;
   @include media(700) {
    font-size: 1.6rem;
    max-width: 700px;
    margin-left: auto;
    margin-right: auto;
+   padding: 0 $spacer;
   }
  }
 
@@ -202,7 +210,7 @@
 
 @include media(900) {
  .home-wrap {
-  margin-top: 580px;
+  margin-top: 520px;
  }
 }
 
@@ -349,19 +357,19 @@
   padding: 6px 12px;
   border-radius: 16px;
   color: #fff;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  //background: linear-gradient(135deg, #2563eb, #7c3aed);
  }
  &__title {
   font-size: 1.7rem;
   font-weight: 200;
   line-height: 1.2;
-  color: #0f172a;
   margin-bottom: 12px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
  }
  &:hover .gallery-card__title {
   color: $color-dark;
  }
+
  &__excerpt {
   font-size: 1.2rem;
   line-height: 1.6;
@@ -370,6 +378,15 @@
   margin-bottom: 20px;
  }
 }
+
+.gallery-card__title.utilities {
+ color: #7c3aed;
+}
+
+.gallery-card__title.code {
+ color: #059669;
+}
+
 .gallery-card__category.utilities {
  background: linear-gradient(135deg, #7c3aed, #a855f7);
 }

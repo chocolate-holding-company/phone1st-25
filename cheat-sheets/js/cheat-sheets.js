@@ -10,7 +10,7 @@ function displayLinks(category = "all") {
    const urlLink = cheatlink.title.toLowerCase();
    let newLink = urlLink.split(" ").join("-");
    let html = `<div class="index-content" data-category="${cheatlink.cat}">
-                <h2><a href="/cheat-sheets/${newLink}.html">${cheatlink.title}</a></h2>
+                <h2><a href="/cheat-sheets/${newLink}.html" class="${cheatlink.cat}">${cheatlink.title}</a></h2>
                 <span class="${cheatlink.cat}">${cheatlink.cat}</span>
             </div>`;
    insertIndexLinks.innerHTML += html;

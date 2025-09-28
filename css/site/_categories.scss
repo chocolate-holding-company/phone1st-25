@@ -1,5 +1,5 @@
 @use "../root/" as *;
-
+//see cheatsheets.scss for filter button styles
 .header-cat {
  padding: 6px 10px;
  font-size: calc($third / 1.1);
@@ -54,7 +54,7 @@
    transform: translate3D(0, -1px, 0) scale(1.02);
   }
   h2 {
-   font-size: 1.5rem;
+   font-size: 1.4rem;
   }
  }
 }
