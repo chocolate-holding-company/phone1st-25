@@ -239,6 +239,10 @@
   }
 }
 
+.hero-card-description {
+  margin-bottom: 1.5rem;
+}
+
 .feature-icon {
   margin-bottom: 0.8rem;
 }
@@ -255,6 +259,11 @@
 
 .hero-card-link:hover {
   transform: translateY(-2px);
+}
+
+.card-hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
 .cta {
@@ -311,6 +320,9 @@
 }
 
 @media (min-width: 768px) {
+  .header-title {
+    font-size: 4rem;
+  }
   .hero-container {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -581,6 +593,10 @@
 /* Filter Animation Classes */
 .gallery-card.fade-in {
   animation: slideUp 0.6s ease-out forwards;
+}
+
+.gallery-card.fade-out {
+  animation: slideUp 0.3s ease-out reverse forwards;
 }
 
 /* Staggered Animation Delays */
