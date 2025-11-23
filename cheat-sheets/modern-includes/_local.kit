@@ -1,0 +1,61 @@
+<!-- Local Storage -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-90">
+  Local Storage
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-90" class="dropdown-menu">
+  <p>
+   <strong>Local Storage</strong> in JavaScript allows websites to store
+   <strong>key-value data</strong> persistently and locally within the user's
+   <strong>web browser</strong> with no expiration date, unlike session storage.
+  </p>
+  <pre><code class="lang-js">localStorage.setItem('name', 'peter');
+localStorage.setItem('age', '50');
+
+//get data from local storage
+let name = localStorage.getItem('name');
+let age = localStorage.getItem('age');
+
+console.log(name, age);
+//result - peter 50
+
+//deleting data from local storage
+localStorage.removeItem('name');
+
+//clear all
+localStorage.clear();
+
+name = localStorage.getItem('name');
+age = localStorage.getItem('age');
+
+console.log(name, age);
+//null null
+
+//Arrays
+const todos = [
+ {text: 'I see blue', author: 'blue'},
+ {text: 'I see green', author: 'green'},
+ {text: 'I see red', author: 'red'}
+];
+
+//Turn to json files stored as strings
+console.log(JSON.stringify(todos));
+//answer: [{"text":"I see blue","author":"blue"},{"text":"I see green","author":"green"},{"text":"I see red","author":"red"}]
+
+localStorage.setItem('todos', JSON.stringify(todos));
+
+const stored = localStorage.getItem('todos');
+console.log(stored);
+//answer: [{"text":"I see blue","author":"blue"},{"text":"I see green","author":"green"},{"text":"I see red","author":"red"}]
+
+//Parse the json file
+console.log(JSON.parse(stored));
+//answer:
+//0: {text: "I see blue", author: "blue"}
+//1: {text: "I see green", author: "green"}
+//2: {text: "I see red", author: "red"}</code></pre>
+ </div>
+</div>

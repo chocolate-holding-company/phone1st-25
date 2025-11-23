@@ -1,0 +1,624 @@
+<!-- querySelectors -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-50">
+  QuerySelectors
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-50" class="dropdown-menu">
+  <p>querySelctors retreave node lists</p>
+  <p>node lists are not arrays</p>
+  <p>you can use square bracket notation on node lists</p>
+  <p>you can do forEach on node lists</p>
+  <pre><code class="lang-html">//HTML
+&lt;p&gt;this is the first 'p'&lt;/p&gt;
+&lt;p&gt;this is the second 'p'&lt;/p&gt;
+&lt;p class="error"p&gt;this is the third 'p' with class 'error'&lt;/p&gt;
+&lt;div class="error"&gt;this is a 'div' with class 'error'&lt;/div&gt;</code></pre>
+
+  <pre><code class="lang-js">//js
+//calling the first p
+const para = document.querySelector('p');
+
+//calling the first error class
+const para1 = document.querySelector('.error');
+
+//calling a specific div with class error
+const para2 = document.querySelector('div.error');
+
+console.log(para, para1, para2);
+//answer: &lt;p&gt;this is the first 'p'&lt;/p&gt;
+//answer: &lt;p class="error"&gt;this is the third 'p' with class 'error'&lt;/p&gt;
+//answer: &lt;div class="error"&gt;this is a 'div' with class 'error'&lt;/div&gt;
+
+//query multiple elements at once
+const paras = document.querySelectorAll('p');
+const errors = document.querySelectorAll('.error');
+
+console.log(paras, errors);
+//answer:
+//NodeList(4)[p, p, p.error, p]
+//NodeList(2)[p.error, div.error]
+
+//calling the second p and the first error class
+//using square bracket notation
+//remember javascript starts from 0
+console.log(paras[1], errors[0]);
+//answer:
+//&lt;p&gt;this is the second 'p'&lt;/p&gt;
+//&lt;p class="error"&gt;this is the third 'p' with class 'error'&lt;/p&gt;</code></pre>
+ </div>
+</div>
+
+<!-- GetElementBy -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-51">
+  GetElementBy...
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-51" class="dropdown-menu">
+  <p>get element selectors retreave html collections</p>
+  <p>get element selectors use square bracket notation</p>
+  <p>you cannot do a forEach on html collections</p>
+  <pre><code class="lang-html">//HTML
+&lt;h1 id="title"&gt;This a 'h1' with id of 'title'&lt;/h1&gt;
+&lt;p&gt;This is the first 'p'&lt;/p&gt;
+&lt;p class="error"&gt;This is a 'p' with class 'error'&lt;/p&gt;
+&lt;div class="error"&gt;This is a 'div' with class 'error'&lt;/div&gt;</code></pre>
+
+  <pre><code class="lang-js">//js
+//get elements by #id
+//this one is getElement the others are getElements
+const title = document.getElementById('page-title');
+console.log(title);
+//answer: h1#page-title
+
+//get elements by class name
+const errors = document.getElementsByClassName('error');
+console.log(errors);
+//answer: HTMLCollection(2)[p.error, div.error]
+
+//get the first instance of class 'error'
+console.log(errors[0]);
+//anwswer: p.error
+
+//get elements by tag name
+const paras = document.getElementsByTagName('p');
+console.log(paras);
+//answer: HTMLCollection(4)[p, p, p.error, p]
+
+//select the second 'p' using square bracket notation
+console.log(paras[1]);
+//answer: p - innerHTML: "This is a 'p' with class 'error'"</code></pre>
+ </div>
+</div>
+
+<!-- Replacing Text-->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-52">
+  Replacing Text
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-52" class="dropdown-menu">
+  <p>
+   grabbing the document elements with 'querySelector', getElementById,
+   getElementsByClassName or getElementsByTagName are all done with methods
+  </p>
+  <p>'innerText' and 'innerHTML' are properties</p>
+  <pre><code class="lang-html">//HTML
+&lt;p&gt;This is the first 'p'&lt;/p&gt;
+&lt;p&gt;This is the second 'p'&lt;/p&gt;
+&lt;p class="error"&gt;This is the third 'p'&lt;/p&gt;
+&lt;div class="story"&gt;
+ &lt;p&gt;this is the story 'p'&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+  <pre><code class="lang-js">//js
+const text = document.querySelector('p');
+
+//'innerText' is a property
+console.log(text.innerText);
+//answer: This is the first 'p'
+
+//replace the text
+text.innerText = 'This is some new text';
+
+console.log(text.innerText);
+//answer: This is some new text
+
+//using forEach to change all paragraph text
+const texts = document.querySelectorAll('p');
+
+texts.forEach(p => {
+ console.log(p.innerText);
+//answer:
+//This is the first 'p'
+//This is the second 'p'
+//This is the third 'p'
+//this is the story 'p'
+
+p.innerText = 'new text!';
+
+ console.log(p.innerText);
+//answer:
+//new text!
+//new text!
+//new text!
+//new text!
+});
+
+const story = document.querySelector('.story');
+
+//'innerHTML' is a property
+console.log(story.innerHTML);
+//answer: &lt;p&gt;this is the story 'p'&lt;/p&gt;
+
+//replace the innerHTML
+story.innerHTML = '&lt;h2&gt;this is a new h2&lt;/h2&gt;';
+
+console.log(story.innerHTML);
+//answer: &lt;h2&gt;this is a new h2&lt;/h2&gt;
+
+//add to the innerHTML
+story.innerHTML += '&lt;h4&gt;this is a h4 added to the story&lt;/h4&gt;';
+
+console.log(story.innerHTML);
+//anwser:
+//&lt;h2&gt;this is a new h2&lt;/h2&gt;
+//&lt;h4&gt;this is a h4 added to the story&lt;/h4&gt;
+
+//querying a database (array in this case) and add [+=] the results to the 'div' class 'story'
+const people = ['frank', 'joseph', 'mary'];
+
+people.forEach(person =&gt; {
+  story.innerHTML += `&lt;p&gt;${person}&lt;/p&gt;`;
+});
+console.log(story.innerHTML);
+//answer:
+//&lt;h2&gt;this is a new h2&lt;/h2&gt;
+//&lt;h4&gt;this is a h4 added to the story&lt;/h4&gt;
+//&lt;p&gt;frank&lt;/p&gt;
+//&lt;p&gt;joseph&lt;/p&gt;
+//&lt;p&gt;mary&lt;/p&gt;</code></pre>
+ </div>
+</div>
+
+<!-- Attributes -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-53">
+  Attributes
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-53" class="dropdown-menu">
+  <p>'getAttribute' and 'setAttribute' are methods hence ()</p>
+  <p>Attribute includes 'a', 'class', 'href' etc</p>
+  <p>if an attribute dosen't exit javascript will create it</p>
+  <p>setAttriute over-writes the existing attribute</p>
+  <p>'innerTEXT' gets all visible text</p>
+  <p>'textContent' gets all text including any hidden text</p>
+  <pre><code class="lang-js">//HTML
+&lt;a href="https://website.com"&gt;This link will change&lt;/a&gt;
+&lt;h3 class="changeme"&gt;This is a h3 heading with class changeme&lt;/h3&gt;
+
+//js
+const link = document.querySelector('a');
+
+//html will change from this
+//answer: &lt;a href="https://website.com"&gt;This link will change&lt;/a&gt;
+
+link.setAttribute('href', 'https://phone1st.org');
+//'textContent' gets all text including any hidden text
+link.textContent = 'The Phone1st website';
+
+//inspect elements
+//changed html
+//answer: &lt;a href="https://phone1st.org"&gt;The Phone1st website&lt;/a&gt;
+
+const mssg = document.querySelector('h3');
+
+console.log(mssg.getAttribute('class'));
+//answer: changeme
+
+//html will change from this
+//&lt;h3 class="changeme"&gt;This is a h3 heading with class changeme&lt;/h3&gt;
+
+mssg.setAttribute('class', 'success');
+mssg.setAttribute('style', 'color: green');
+
+//inspect elements
+//setAttriute over-writes the existing attribute
+//the class 'changeme' has been replaced with 'success'
+//if an attribute dosen't exit javascript will create it
+//the style 'color' dosn't exist so javascript creates it
+//answer: &lt;h3 class="success" style="color: green"&gt;This is a h3 heading with class changeme&lt;/h3&gt;
+
+//multiple styles
+//HTML
+&lt;h4&gt;This is a h4 heading&lt;/h4&gt;
+
+//js
+const title = document.querySelector('h4');
+
+//we've been using the longer version
+title.setAttribute('style', 'margin: 150px; font-size: 60px; color: crimson;');
+//inspect elements
+//answer: &lt;h4 style="margin: 150px; font-size: 60px; color: crimson;"&gt;This is a h4 heading&lt;/h4&gt;
+
+//shorter version
+//if the css style uses '-' eg 'font-size' use camel-case eg fontSize
+title.style.margin = '50px';
+title.style.color = 'crimson';
+title.style.fontSize = '60px';
+title.style.margin = '';//remove style
+//inspect elements
+//answer: &lt;h4 style="color: crimson; font-size: 60px;"&gt;This is a h4 heading&lt;/h4&gt;</code></pre>
+ </div>
+</div>
+
+<!-- Classes -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-54">
+  Classes
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-54" class="dropdown-menu">
+  <p>Add, remove classes</p>
+  <pre><code class="lang-html">//HTML
+&lt;p&gt;This is success&lt;/p&gt;
+&lt;p&gt;This another success&lt;/p&gt;
+&lt;p&gt;This is completely different text&lt;/p&gt;
+&lt;p&gt;This is error&lt;/p&gt;
+&lt;p&gt;This is another error&lt;/p&gt;</code></pre>
+
+  <pre><code class="lang-js">//js
+const content = document.querySelector('.box p');
+
+//adds class 'error' to first 'p'
+content.classList.add('error');
+//answer: &lt;p class="error"&gt;This is success&lt;/p&gt;
+
+//removes the class 'error' only on the first 'p'
+content.classList.remove('error');
+//answer: &lt;p&gt;This is success&lt;/p&gt;
+
+//grab all the 'p' elements
+const story = document.querySelectorAll('.box p');
+
+story.forEach(p =&gt; {
+ if(p.textContent.includes('error')){
+  p.classList.add('error');
+   } else if(p.textContent.includes('success')) {
+  p.classList.add('success');
+ }
+
+//inspect elements
+//answer:
+//&lt;p class="success"&gt;This is success&lt;/p&gt;
+//&lt;p class="success"&gt;This another success&lt;/p&gt;
+//&lt;p&gt;This is completely different text&lt;/p&gt;
+//&lt;p class="error"&gt;This is error&lt;/p&gt;
+//&lt;p class="error"&gt;This is another error&lt;/p&gt;
+});</code></pre>
+ </div>
+</div>
+
+<!-- Node Relations -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-55">
+  Node Relations
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-55" class="dropdown-menu">
+  <p>In JavaScript, node relations refer to the inherent connections and hierarchy between different nodes within the Document Object Model (DOM) tree.</p>
+  <p>JavaScript provides several read-only properties on every DOM element to access these relationships:</p>
+  <table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+  <th style="text-align:left;">Property</th>
+  <th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+  <td style="text-align:left;">parentNode</td>
+  <td style="text-align:left;">&#8220;Returns the parent node (an Element, Document, or DocumentFragment).&#8221;</td>
+</tr>
+<tr>
+  <td style="text-align:left;">childNodes</td>
+  <td style="text-align:left;">Returns a live NodeList of all child nodes (including text and comments).</td>
+</tr>
+<tr>
+  <td style="text-align:left;">children</td>
+  <td style="text-align:left;">Returns a live HTMLCollection of only the element children.</td>
+</tr>
+<tr>
+  <td style="text-align:left;">nextSibling</td>
+  <td style="text-align:left;">Returns the next node in the same parent&#8217;s list (can be any type of node).</td>
+</tr>
+<tr>
+  <td style="text-align:left;">nextElementSibling</td>
+  <td style="text-align:left;">Returns the next element sibling.</td>
+</tr>
+</tbody>
+</table>
+
+  <pre><code class="lang-html">//HTML
+&lt;article&gt;
+ &lt;h2&gt;article title&lt;/h2&gt;
+ &lt;p&gt;The first 'p'&lt;/p&gt;
+ &lt;p&gt;The second 'p'&lt;/p&gt;
+ &lt;p&gt;The third 'p'&lt;/p&gt;
+ &lt;div&gt;written by me&lt;/div&gt;
+&lt;/article&gt;</code></pre>
+
+  <pre><code class="lang-js">//js
+const article = document.querySelector('article');
+
+console.log(article.children);
+//answer: HTMLCollection(5)[h2, p, p, p, div]
+//we can't do a forEach on 'HTMLCollections'
+
+//use the javascript 'Array.from' on the 'HTMLCollection'
+console.log(Array.from(article.children));
+//answer: (5)[h2, p, p, p, div] - now it's an array
+
+console.log(article.children);
+//answer: HTMLCollection(5)[h2, p, p, p, div]
+//Array.from is not destructive
+
+Array.from(article.children).forEach(child =&gt; {
+  child.classList.add('error');
+});
+
+//inspect elements
+//answer:
+//&lt;article&gt;
+ //&lt;h2 class="error"&gt;article title&lt;/h2&gt;
+ //&lt;p class="error"&gt;The first 'p'&lt;/p&gt;
+ //&lt;p class="error"&gt;The second 'p'&lt;/p&gt;
+ //&lt;p class="error"&gt;The third 'p'&lt;/p&gt;
+ //&lt;div class="error"&gt;written by me&lt;/div&gt;
+//&lt;/article&gt;</code></pre>
+
+  <pre><code class="lang-html">//HTML
+&lt;section class="wrapper"&gt;
+ &lt;div class="post"&gt;
+  &lt;img src="post-image"&gt;
+  &lt;h2&gt;The Title&lt;/h2&gt;
+  &lt;p&gt;The story&lt;/p&gt;
+  &lt;span&gt;by Author&lt;/span&gt;
+ &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+
+  <pre><code class="lang-js">//js
+const title = document.querySelector('.post h2');
+
+console.log(title.parentElement);
+//answer: div.post
+
+console.log(title.parentElement.parentElement);
+//answer: section.wrapper
+
+console.log(title.nextElementSibling);
+//answer: p
+
+console.log(title.previousElementSibling);
+//answer: img
+
+//chaining
+console.log(title.nextElementSibling.parentElement.children);
+//answer: HTMLCollection(4)[img, h2, p, span]
+//nextElementSibling = p, p parentElement = div.post, div.post children = img, h2, p, span</code></pre>
+ </div>
+</div>
+
+<!-- EventListeners -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-56">
+  EventListeners
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-56" class="dropdown-menu">
+  <p>Some of the most frequently used event types that you attach listeners to in web development:</p>
+<p><strong>Mouse Events</strong><br>click, dblclick, mousedown, mouseup, mouseover, mouseout, mousemove</p>
+<p><strong>Keyboard Events</strong><br>keydown, keyup</p>
+<p><strong>Form Events</strong><br>submit, focus, blur, input, change</p>
+<p><strong>Document/Window Events</strong><br>load, DOMContentLoaded, resize, scroll</p>
+
+  <pre><code class="lang-html">//HTML
+&lt;div class="demo"&gt;&lt;/div&gt;
+&lt;button&gt;Click me&lt;/button&gt;</code></pre>
+
+  <pre><code class="lang-js">//js
+const button = document.querySelector('button');
+
+//very simple addEventListener
+ button.addEventListener('click', () => {
+ console.log('you clicked me');
+ document.querySelector(".demo").innerHTML = 'you clicked me';
+ });
+
+//inspect elements
+//answer:
+//&lt;div class="demo"&gt;you clicked me&lt;/div&gt;
+//&lt;button&gt;Click me&lt;/button&gt;</code></pre>
+
+  <blockquote>
+   <p>e.target</p>
+  </blockquote>
+
+  <pre><code class="lang-html">//HTML
+&lt;ul&gt;
+ &lt;li&gt;This is one&lt;/li&gt;
+ &lt;li&gt;This is two&lt;/li&gt;
+ &lt;li&gt;This is three&lt;/li&gt;
+ &lt;li&gt;This is four&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+  <pre><code class="lang-js">//js
+//results after clicking the first li
+
+const items = document.querySelectorAll('li');
+
+items.forEach(item => {
+ item.addEventListener('click', e => {
+  //event action
+  console.log('item clicked');
+  //answer: item clicked
+
+  //the event
+  console.log(e);
+  //answer: PointerEvent - pointerType: "mouse"
+
+  //the event target
+  console.log(e.target);
+  //answer: &lt;li style="text-decoration: line-through;"&gt;This is one&lt;/li&gt;
+
+  //the forEach item same result as e.target
+  console.log(item);
+  //answer: &lt;li style="text-decoration: line-through;"&gt;This is one&lt;/li&gt;
+
+  //action on click
+  e.target.style.textDecoration = 'line-through';
+ });
+});</code></pre>
+
+  <blockquote>
+   <p>append - prepend</p>
+  </blockquote>
+
+  <pre><code class="lang-js">//js
+const button = document.querySelector('button');
+const ul = document.querySelector('ul');
+
+button.addEventListener('click', () => {
+ const li = document.createElement('li');
+ li.textContent = 'something new to do';
+ ul.appendChild(li);//add to the end of the li list
+ //ul.prepend(li);//add to the beginning of the li list
+});
+
+
+//clicking the button once
+
+//inspect elements
+//answer:
+&lt;ul&gt;
+ &lt;li&gt;something new to do;/li&gt;
+ &lt;li&gt;This is one&lt;/li&gt;
+ &lt;li&gt;This is two&lt;/li&gt;
+ &lt;li&gt;This is three&lt;/li&gt;
+ &lt;li&gt;This is four&lt;/li&gt;
+&lt;/ul&gt;
+
+//add another event to the above code
+const items = document.querySelectorAll('li');
+
+items.forEach(item => {
+ item.addEventListener('click', e => {
+  e.target.style.textDecoration = 'line-through';
+   console.log('LI clicked');
+ });
+});
+
+//clicking the button once to produce another li
+//clicking the first three li
+
+//console answer: 2 LI clicked
+//inspect elements
+//answer:
+&lt;li&gt;something new to do&lt;/li&gt;
+&lt;li style="text-decoration: line-through;"&gt;This is one&lt;/li&gt;
+&lt;li style="text-decoration: line-through;"&gt;This is two&lt;/li&gt;
+&lt;li&gt;This is three&lt;/li&gt;
+&lt;li&gt;This is four&lt;/li&gt;
+
+//the console log only recognises 2 clicks
+//the new created li dosen't get the text decoration
+//the code loads and executes on the dom loading therefore any li elements created after the dom has loaded is not recognised by the forEach method</code></pre>
+
+  <pre><code class="lang-js">//js
+//results after clicking the first li
+
+const items = document.querySelectorAll('li');
+
+items.forEach(item => {
+ item.addEventListener('click', e => {
+  //event action
+  console.log('item clicked');
+  //answer: item clicked
+
+  //the event
+  console.log(e);
+  //answer: PointerEvent - pointerType: "mouse"
+
+  //the event target
+  console.log(e.target);
+  //answer: &lt;li style="text-decoration: line-through;"&gt;This is one&lt;/li&gt;
+
+  //the forEach item same result as e.target
+  console.log(item);
+  //answer: &lt;li style="text-decoration: line-through;"&gt;This is one&lt;/li&gt;
+
+  //action on click
+  e.target.style.textDecoration = 'line-through';
+ });
+});</code></pre>
+
+  <pre><code class="lang-js">//js
+//use the parent ie the ul and use event.target to check property tagName, this will also work with the new li tags
+
+const ul = document.querySelector('ul');
+const button = document.querySelector('button');
+
+button.addEventListener('click', () => {
+ const li = document.createElement('li');
+ li.textContent = 'something new to do';
+ ul.append(li);
+});
+
+ul.addEventListener('click', e => {
+ if(e.target.tagName === 'LI'){
+ e.target.remove();
+ }
+});
+//all clicked li tags are removed including the created li appended (created after) the list</code></pre>
+
+<blockquote>
+   <p><strong>Event bubbling</strong> is the default mechanism in the Document Object Model (DOM) where an event triggered on an element (<em>the innermost target</em>) propagates outward through its ancestors to the root of the document.</p>
+   <h5>How It Works</h5>
+<p><strong>Event Origin:</strong> An event (like a click) occurs on a specific HTML element, such as a button inside a paragraph, inside a div. This is the target element.</p>
+
+<p><strong>Propagation:</strong> The event is first handled by the target element. It then "bubbles" up the DOM tree, triggering any corresponding event handlers on its <strong>Parent</strong> - <strong>Grandparent</strong> - <strong></strong>... and so on, until it reaches the document object.</p>
+
+   <h5>Benefits (Event Delegation)</h5>
+   <p>The main practical benefit of bubbling is <strong>Event Delegation</strong>. Instead of attaching an event listener to dozens of individual elements (e.g., items in a list), you can attach a single listener to a common <strong>parent</strong> element.</p>
+   <h5>Stopping Bubbling</h5>
+   <p>You can stop the bubbling process at any point using the <code>stopPropagation()</code> method on the event object:</p>
+  </blockquote>
+
+   <pre><code class="lang-js">element.addEventListener('click', function(event) {
+// Prevent the event from traveling up to parent elements
+ event.stopPropagation();
+});</code></pre>
+ </div>
+</div>

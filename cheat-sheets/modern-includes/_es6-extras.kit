@@ -1,0 +1,193 @@
+<!-- Rest Parameters -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-200">
+  Rest Parameters
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-200" class="dropdown-menu">
+  <p>
+   <strong>Rest parameters</strong> in modern JavaScript provide a clean way to
+   handle an <strong>indefinite number of arguments</strong> passed to a
+   function.
+   <br />
+   A rest parameter is denoted by three dots (...) followed by a parameter name
+   (e.g., <strong>...args</strong>). It gathers any remaining, unassigned
+   arguments into a single, standard <strong>JavaScript array</strong>.
+  </p>
+  <pre><code class="lang-js">//if we don't know how many different parameters there is use rest parameter (...parameter)
+const double = (...nums) => {
+ console.log(nums);
+//answer: [1, 3, 5, 7, 2, 4, 6, 8]
+ return nums.map(num => num*2);//double the numbers - const result
+};
+
+const result = double(1,3,5,7,2,4,6,8);
+console.log(result);
+//answer: [2, 6, 10, 14, 4, 8, 12, 16]
+
+//spread syntax (arrays)
+//spread works opposite to rest parameter
+//use to spread out the array into individual components
+const people = ['fred', 'john', 'michael'];
+const members = ['hugo', 'len', ...people];
+console.log(members);
+//answer: ["hugo", "len", "fred", "john", "michael"]
+
+//spread syntax (objects)
+const person = { name: 'fred', age: 30, job: 'baker' };
+const personClone = { ...person, location: 'manchester' };
+console.log(person, personClone);
+//answer:
+//{name: "fred", age: 30, job: "baker"}
+//{name: "fred", age: 30, job: "baker", location: "manchester"}</code></pre>
+ </div>
+</div>
+
+<!-- Sets -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-201">
+  Sets
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-201" class="dropdown-menu">
+  <p>
+   A <strong>Set</strong> is a built-in object in modern JavaScript that lets
+   you store <strong>unique values</strong> of any type, whether primitive
+   values or object references.
+  </p>
+  <p>
+   <strong>Key Characteristics</strong><br />
+   <strong>Uniqueness:</strong> The most defining feature of a Set is that it
+   cannot contain duplicate values. If you try to add an element that already
+   exists, the addition is ignored.<br />
+
+   <strong>No Order:</strong> Elements in a Set do not have indexes and are not
+   guaranteed to be stored in the order they were inserted.<br />
+
+   <strong>Iterable:</strong> Sets are iterable, meaning you can loop through
+   their elements using for...of loops.
+  </p>
+  <pre><code class="lang-js">//you create a Set using the new Set() constructor and add items using the .add() method.
+
+const uniqueNumbers = new Set();
+ uniqueNumbers.add(10);
+ uniqueNumbers.add(20);
+ uniqueNumbers.add(10); // This is ignored because 10 is already present
+
+console.log(uniqueNumbers.size); // Output: 2
+
+console.log(uniqueNumbers.has(20)); // Check for existence: true
+uniqueNumbers.delete(10);        // Remove an element
+
+//Sets are commonly used for quickly removing duplicates from an array:
+
+const colors = ["Red", "Blue", "Red", "Green"];
+const uniqueColors = [...new Set(colors)]; // Converts the Set back into an Array
+
+console.log(uniqueColors); // Output: ["Red", "Blue", "Green"]
+
+//more examples
+const namesArray = ['fred', 'peter', 'fred', 'len'];
+console.log(namesArray);
+//answer: ["fred", "peter", "fred", "len"] - normal array
+
+//new Set
+const namesSet = new Set(['fred', 'john', 'fred', 'michael']);
+console.log(namesSet);
+//answer: set(3) {"fred", "john", "michael"} //no duplicates
+// or use const namesSet = new Set(namesArray);
+//answer: set(3) {"fred", "peter", "len"} //no duplicates
+
+//1 - const uniqueNames = [...namesSet];
+2 - const uniqueNames = [...new Set(namesArray)];
+console.log(uniqueNames);
+//answer: (3) ["fred", "john", "michael"] - 1 - const uniqueNames
+//answer: (3) ["fred", "peter", "len"] - 2 - const uniqueNames
+
+//set methods - chainable
+const ages = new Set();
+ages.add(20);
+ages.add(25).add(30);
+ages.add(25);//no dulicates
+console.log(ages, ages.size);//.size like .length
+//answer: {20, 25, 30} 3
+
+//remove 30
+ages.delete(30)
+console.log(ages.has(30), ages.has(20));//.has - boolean
+//answer: false true
+
+//clear the set
+ages.clear();
+console.log(ages);
+//answer: {}
+
+const people = new Set([
+ {name: 'fred', age: 30},
+ {name: 'luc', age: 29},
+ {name: 'martin', age: 32}
+]);
+
+people.forEach(person => {
+ console.log(person.name, person.age);
+});
+//answer:
+//fred 30
+//luc 29
+//martin 32</code></pre>
+ </div>
+</div>
+
+<!-- Symbols -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-202">
+  Symbols
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-202" class="dropdown-menu">
+  <p>
+   A <strong>Symbol</strong> is a primitive data type introduced in ECMAScript 6
+   (ES6) that serves as a unique and immutable identifier. Symbols are primarily
+   used to create <strong>unique object property keys</strong> that are
+   guaranteed not to clash with any other keys.
+  </p>
+  <p>
+   <strong>Key Characteristics</strong><br />
+   <strong>Uniqueness:</strong> Even if you create two Symbols with the same
+   description, they are never equal to each other.<br />
+   <strong>Immutability:</strong> Once a Symbol is created, it cannot be
+   changed.
+   <br />
+   <strong>Non-Enumerable:</strong> Symbols are
+   <strong>not automatically included</strong> when iterating over an object's
+   properties using <strong>for...in</strong> loops or methods like
+   <strong>Object.keys()</strong>. They are intentionally
+   <strong>hidden</strong> from standard property enumeration.<br />
+  </p>
+  <pre><code class="lang-js">//uniqueness
+const sym1 = Symbol('id');
+const sym2 = Symbol('id');
+console.log(sym1 === sym2); // Output: false
+
+const person = {};
+
+person.age = 30;
+person['belt'] = 'black';//overwrites can only have one belt property
+person['belt'] = 'orange';
+
+person[symbolOne] = 'john';
+person[symbolTwo] = 'frank';
+
+console.log(person);
+//answer: {age: 30, belt: "orange", Symbol(a generic name): "john", Symbol(a generic name): "frank"}
+
+console.log(person[symbolOne], person[symbolTwo]);
+//answer: john frank</code></pre>
+ </div>
+</div>

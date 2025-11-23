@@ -1,0 +1,277 @@
+<!-- Filter Method -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-60">
+  Filter Method
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-60" class="dropdown-menu">
+  <p>If true, keep in the array if false, filter it out</p>
+  <pre><code class="lang-js">//Non destructive
+//Returns a new array with new variable
+const scores = [10, 30, 15, 25, 50, 40, 5];
+
+//only show scores greater than 20
+const highScores = scores.filter(score => score > 20);
+
+console.log(highScores);
+//result: [30, 25, 50, 40]
+
+//non-destructive
+console.log(scores);
+//result: [10, 30, 15, 25, 50, 40, 5]
+
+const users = [
+ {name: 'peter', premium: true},
+ {name: 'james', premium: false},
+ {name: 'rick', premium: false},
+ {name: 'john', premium: true}
+];
+
+const premiumUsers = users.filter(user => user.premium);
+
+console.log(premiumUsers);
+//result:
+//0: {name: "peter", premium: true}
+//1: {name: "john", premium: true}</code></pre>
+ </div>
+</div>
+
+<!-- Map Method -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-61">
+  Map Method
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-61" class="dropdown-menu">
+  <p>Non destructive, creates a new array of updated values</p>
+  <pre><code class="lang-js">const prices = [20, 10, 30, 25, 15, 40, 80, 5];
+
+//new array with half price values
+const salePrices = prices.map(price => price / 2);
+
+console.log(salePrices);
+//result: [10, 5, 15, 12.5, 7.5, 20, 40, 2.5]
+
+const products = [
+ {name: 'gold star', price: 20},
+ {name: 'mushroom', price: 40},
+ {name: 'green shells', price: 30},
+ {name: 'banana skin', price: 10},
+ {name: 'red shells', price: 50}
+];
+
+//if the price is greater than 30
+//return products with half the price
+const saleProducts = products.map(product => {
+ if(product.price > 30){
+  return {name: product.name, price: product.price / 2}
+ } else {
+  return product;
+ }
+});
+
+//non-destructive
+console.log(products, saleProducts);
+//result: products
+//0: {name: "gold star", price: 20}
+//1: {name: "mushroom", price: 40}
+//2: {name: "green shells", price: 30}
+//3: {name: "banana skin", price: 10}
+//4: {name: "red shells", price: 50}
+
+//result: salesProducts
+//0: {name: "gold star", price: 20}
+//1: {name: "mushroom", price: 20}
+//2: {name: "green shells", price: 30}
+//3: {name: "banana skin", price: 10}
+//4: {name: "red shells", price: 25}</code></pre>
+ </div>
+</div>
+
+<!-- Reduce Method -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-62">
+  Reduce Method
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-62" class="dropdown-menu">
+  <p>Doesn't necessarily return a new array</p>
+  <pre><code class="lang-js">//Returns the values
+//acc = accumalate - optional name
+//curr = current - optional name
+
+const scores = [10, 20, 60, 40, 70, 90, 30];
+
+const result = scores.reduce((acc, curr) => {
+ if(curr > 50){
+  acc++;
+ }
+  return acc;
+ }, 0);
+
+console.log(result);
+//result: 3 - 3 scores over 50
+
+const scores = [
+  {player: 'james', score: 50},
+  {player: 'mary', score: 30},
+  {player: 'hugo', score: 70},
+  {player: 'mary', score: 60},
+  {player: 'james', score: 50},
+  {player: 'mary', score: 40},
+  {player: 'hugo', score: 70},
+  {player: 'mary', score: 10}
+];
+
+const maryTotal = scores.reduce((acc, curr) => {
+  if(curr.player === 'mary'){
+    acc += curr.score;
+  }
+  return acc;
+}, 0);
+
+console.log(maryTotal);
+//result: 140 - mary score 30 + 60 + 40 + 10</code></pre>
+ </div>
+</div>
+
+<!-- Find Method -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-63">
+  Find Method
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-63" class="dropdown-menu">
+  <p>Returns the first value and stops</p>
+  <pre><code class="lang-js">const scores = [10, 5, 0, 40, 60, 10, 20, 70];
+
+const firstHighScore = scores.find(score => score > 50);
+
+console.log(firstHighScore);
+//result: 60 - first value</code></pre>
+ </div>
+</div>
+
+<!-- Sort Method -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-64">
+  Sort Method
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-64" class="dropdown-menu">
+  <p>Alters the array therefore destructive</p>
+  <pre><code class="lang-js">// example 1 - sorting strings
+
+const names = ['john', 'paul', 'eric', 'jane', 'sarah'];
+
+names.sort();//sorts alphabetically
+console.log(names);
+//result: ["eric", "jane", "john", "paul", "sarah"]
+
+names.reverse();//reverses names
+console.log(names);
+//result: ["sarah", "jane", "eric", "paul", "john"]
+
+// example 2 - sorting numbers
+
+const scores = [10, 50, 20, 5, 35, 70, 45];
+
+scores.sort();
+console.log(scores);
+//sorts the numbers low to high but only reads the first number
+//result: notice the 5 [10, 20, 35, 45, 5, 50, 70]
+
+scores.reverse();
+console.log(scores);
+//reverses the numbers order as written
+//result: [70, 50, 5, 45, 35, 20, 10]
+
+// example 3 - sorting objects
+
+const players = [
+  {name: 'hugo', score: 20},
+  {name: 'mary', score: 10},
+  {name: 'sam', score: 50},
+  {name: 'mike', score: 30},
+  {name: 'tom', score: 70}
+];
+
+//compares a,b and works out as below
+//long version
+//players.sort((b,a) - reverse
+players.sort((a,b) => {
+  if(a.score > b.score){
+    return -1;
+  } else if (b.score > a.score){
+    return 1;
+  } else {
+    return 0;
+  }
+});
+
+//short version
+players.sort((a,b) => b.score - a.score);
+
+console.log(players);
+//result:
+//0: {name: "tom", score: 70}
+//1: {name: "sam", score: 50}
+//2: {name: "mike", score: 30}
+//3: {name: "hugo", score: 20}
+//4: {name: "mary", score: 10}</code></pre>
+ </div>
+</div>
+
+<!-- Chaining Arrays -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-65">
+  Chaining Arrays
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-65" class="dropdown-menu">
+  <p>First Filter, Second Map Filtered results</p>
+  <pre><code class="lang-js">const products = [
+ {name: 'gold star', price: 30},
+ {name: 'green shell', price: 10},
+ {name: 'red shell', price: 40},
+ {name: 'banana skin', price: 5},
+ {name: 'mushroom', price: 50}
+];
+
+//filter products greater than 20
+const filtered = products.filter(product => product.price > 20);
+
+const promos = filtered.map(product => {
+return `the ${product.name} is ${product.price / 2} pounds`;
+});
+
+console.log(filtered);
+//result:
+//0 : {name: "gold star", price: 30}
+//1: {name: "red shell", price: 40}
+//2: {name: "mushroom", price: 50}
+
+console.log(promos);
+//result:
+//0: "the gold star is 15 pounds"
+//1: "the red shell is 20 pounds"
+//2: "the mushroom is 25 pounds"
+
+//write neater code
+const promos = products
+ .filter(product => product.price > 20)
+ .map(product => `the ${product.name} is ${product.price / 2} pounds`);</code></pre>
+ </div>
+</div>

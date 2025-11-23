@@ -1,0 +1,622 @@
+<!-- For Loops -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-21">
+  For Loops
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-21" class="dropdown-menu">
+  <p>For loops are one of the many different types of loop in javascript</p>
+  <pre><code class="lang-js">//for loops don't need a semi-colon to end code blocks
+
+for(let i = 0; i &lt; 5; i++){
+ console.log('loop: ', i);
+}
+//result:
+//loop:  0
+//loop:  1
+//loop:  2
+//loop:  3
+//loop:  4
+
+//the for loop?
+//value - condition - final expression
+//let i = 0; i &lt; 5; i++
+
+//set the value of i = 0
+//loop while i is less than 5
+//after each loop i + 1
+//when i = 5 finish loop
+//return 4 because 5 is not less than 5
+
+
+//most of the time you won't know the number of items in your source, ie. when accessing a database, so we find the total with .length
+//for our example we will use a simple array
+
+const names = ['peter', 'fred', 'john'];
+
+for(let i = 0; i &lt; names.length; i++){
+ console.log(names[i]);
+//result:
+//peter
+//fred
+//john
+
+//create a html template to show the above results on a web page
+let html = `&lt;div&gt;${names[i]}&lt;/div&gt;`;
+ console.log(html);
+//result:
+//&lt;div&gt;peter&lt;/div&gt;
+//&lt;div&gt;fred&lt;/div&gt;
+//&lt;div&gt;john&lt;/div&gt;
+}</code></pre>
+ </div>
+</div>
+
+<!-- While Loops -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-22">
+  While Loops
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-22" class="dropdown-menu">
+  <p>while loops as the name implies loop while the condition is true.</p>
+  <pre><code class="lang-js">//like the for loop, no semi-colon to end the code block
+
+let i = 0;
+//set the value outside the while loop code block
+
+while(i &lt; 5){//set the condition
+ //do something
+ console.log('loop: ', i);
+  i++;//final expression - without this the loop would be infinite
+}
+//result:
+//loop: 0
+//loop: 1
+//loop: 2
+//loop: 3
+//loop: 4
+
+//most of the time you won't know the number of items in your source, ie. when accessing a database, so we find the total with .length
+
+const names = ['peter', 'fred', 'john', 'mel', 'frank', 'martin'];
+
+//it dosen't have to be i
+let a = 0;
+while(a &lt; names.length){
+console.log(names[a]);
+  a++;
+}
+//result:
+//peter
+//fred
+//john
+//mel
+//frank
+//martin
+
+//in this example i-- is i - 1
+i = 8;
+while(i > 5){
+console.log('loop: ', i);
+  i--;
+}
+//answer:
+//loop: 8
+//loop: 7
+//loop: 6</code></pre>
+ </div>
+</div>
+
+<!-- Do While Loops -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-23">
+  Do While Loops
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-23" class="dropdown-menu">
+  <p>
+   Do while loops run the code once even if the condition is false. Then if true
+   will carry on with the loop.
+  </p>
+  <pre><code class="lang-js">//a semi-colon is needed at the end because the while is out of the "do" code block
+
+let i = 5;
+
+do{
+console.log('val of i is: ', i);
+  i++;
+} while(i &lt; 5);//note semi-colon
+//result: val of i is: 5
+//the code runs at least once even if the condition is false - in this example i = 5 is not less than 5 so is false
+
+let x = 5;
+do{
+console.log('val of x is: ', x);
+  x++;
+} while(x &lt; 8);
+//result:
+//val of x is: 5
+//val of x is: 6
+//val of x is: 7</code></pre>
+ </div>
+</div>
+
+<!-- If Statements -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-24">
+  If Statements
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-24" class="dropdown-menu">
+  <p>
+   If statements are Conditional statements, if a condition is true then do
+   something. Unlike the loops we don't check a condition over and over, the
+   conditon is checked once and acted upon if the conditon is true.
+  </p>
+  <pre><code class="lang-js">const age = 25;
+
+//if the condition is true then
+if(age > 20){
+//do something
+console.log('you are over 20 years old');
+}
+//answer: you are over 20 years old
+
+const people = ['michael', 'fred', 'john', 'walter'];
+
+if(people.length > 3){
+console.log("that's a lot of people!");
+//use double quotes if apostrophe in the text
+}
+//answer: that's a lot of people!
+
+const password = 'p@ssword';
+
+//if > or = 8
+if(password.length >= 8){
+console.log('that password is long enough');
+}
+//answer: that password is long enough</code></pre>
+ </div>
+</div>
+
+<!-- Else If Statements -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-25">
+  Else If Statements
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-25" class="dropdown-menu">
+  <p>
+   Using else if we can offer feedback to users even if the conditions are
+   false.
+  </p>
+  <pre><code class="lang-js">const password = 'p@ssword123456';
+
+if(password.length >= 12){
+
+console.log('that password is mighty strong');
+
+} else if(password.length >= 8){
+
+console.log('that password is long enough');
+
+} else {
+
+console.log('password should be at least 8 characters long');
+}
+//answer: that password is mighty strong
+
+//the above if statement runs through the if statement checking if the condition is true, if not it runs through the else if statement and checks if the condition is true. finally if both conditions are false then it will fire the else (fallback) condition. the user will always see a result.</code></pre>
+ </div>
+</div>
+
+<!-- Logical Operators -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-26">
+  Logical Operators
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-26" class="dropdown-menu">
+  <p>
+   If we want to check for two or more conditions we can use the logical
+   operators AND && and OR ||. The Logical NOT(!) switches the boolean value.
+  </p>
+  <pre><code class="lang-js">//checking two or more conditions
+
+//using logical operator OR || and AND &&
+const password = 'p@ss12';
+
+//AND && both conditions must be true
+if(password.length >= 12 && password.includes('@')){
+
+console.log('that password is mighty strong');
+
+//OR || one set of conditions must be true
+//password must be 8 or more characters OR contain character @ AND contain 5 or more characters
+
+} else if(password.length >= 8 || password.includes('@') && password.length > 5){
+
+//password satisfies the two conditions on the right side of the || it contains @ and contains more than 5 characters
+console.log('that password is strong enough');
+
+} else {
+
+console.log('that password is not strong enough');
+}
+//answer: that password is strong enough
+
+
+//The Logical NOT(!) switches the boolean value
+
+const user = false;
+
+if(!user){
+ //do something
+ console.log('you must be logged in to continue');
+}
+//answer: you must be logged in to continue
+
+console.log(!true);
+//answer: false
+
+console.log(!false);
+//answer: true</code></pre>
+ </div>
+</div>
+
+<!-- Ternary Operators -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-27">
+  Ternary Operators
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-27" class="dropdown-menu">
+  <p>
+   Ternary Operator - javaScript provides a special operator called ternary
+   operator that assigns a value to a variable based on some condition. This is
+   the short form of the else if statement
+  </p>
+  <pre><code class="lang-js">//The ternary operator starts with conditional expression followed by the ? operator. The second part (after ? and before :) will be executed if the condition turns out to be true. If the condition returns false, then the third part (after :) will be executed.
+
+//&lt;condition> ? &lt;value1> : &lt;value2>;
+
+let a = 10;
+let b = 5;
+
+let c = a > b? a : b;
+let d = a > b? b : a;
+
+console.log(c);//10
+console.log(d);//5
+//if true it executes value1
+
+const password = 'p@ssword123456';
+
+password.length >= 12 ? console.log('that password is mighty strong') : console.log('password should be at least 8 characters long');
+//answer: that password is mighty strong
+//if true it executes value1
+
+password.length >= 12 ? console.log('password should be at least 8 characters long') : console.log('that password is mighty strong');
+//answer: password should be at least 8 characters long
+//if true it executes value1
+
+//If the condition is true, the ternary operator returns value1, otherwise it returns value2
+
+const body = document.querySelector('body');
+body.style.backgroundColor = "red";
+
+body.style.backgroundColor == 'red' ? body.style.backgroundColor = 'white' : body.style.backgroundColor = 'blue';
+
+//inspect elements
+//&lt;body style="background-color: white;"&gt;</code></pre>
+ </div>
+</div>
+
+<!-- Break and Continue -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-28">
+  Break and Continue
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-28" class="dropdown-menu">
+  <p>
+   Back to loops - The break statement "jumps out" of a loop. The continue
+   statement "jumps over" one iteration in the loop.
+  </p>
+  <pre><code class="lang-js">//The break statement can be used to jump out of a loop
+for(let i = 0; i &lt; 10; i++) {
+  if(i === 5) {
+    break;
+  }
+  console.log(i);
+  //answer: 0 1 2 3 4
+}
+
+//The continue statement skips the specified condition and continues on with the next iteration.
+for(let i = 0; i &lt; 10; i++) {
+  if(i === 5) {
+    continue;
+  }
+  console.log(i);
+  //answer: 0 1 2 3 4 6 7 8 9
+}
+
+//in this case we loop through the array but we don't want to show a score of 0 so it is skipped and continues with the array
+const scores = [50, 25, 0, 30, 100, 20, 10];
+
+ for (let i = 0; i &lt; scores.length; i++) {
+  if (scores[i] === 0) {
+   continue;
+ }
+
+//when we reach 100 the conditon is true so we don't need to go any further (break) and show the result.
+console.log('your score:', scores[i]);
+
+//answer:
+//your score: 50
+//your score: 25
+//your score: 30
+//your score: 100
+//your score: 20
+//your score: 10
+//} end the continue statement
+
+//note: the above answer is without the effect of the break statement, below. The next break statement will break the loop and not show the 20 and 10
+
+ if (scores[i] === 100) {
+  console.log('break the loop', scores[i]);
+  //answer:
+  //your score: 50
+  //your score: 25
+  //your score: 30
+  //your score: 100
+  //break the loop 100
+   break;
+ }
+}//join together the continue and break statements
+
+const colors = ['red', 'blue', 'purple', 'white', 'yellow'];
+
+for (let x = 0; x &lt; colors.length; x++) {
+  if (colors[x].includes('u')) {
+    continue
+  }
+  console.log(colors[x]);
+  //answer: continue past colors containing 'u'
+  //red
+  //white
+  //yellow
+
+  //skip blue and purple
+
+  //note: final answer here is red after taking the effect of the next break statement
+
+  if (colors[x].includes('e')) {
+    console.log(colors[x]);
+    //answer: red - break the first color with an 'e' out of the remaining 3 colors
+    break;
+ }
+}</code></pre>
+ </div>
+</div>
+
+<!-- Switch Statements -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-29">
+  Switch Statements
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-29" class="dropdown-menu">
+  <p>
+   A switch statement is like the if statement giving the user options and
+   breaking when the current option (<em>condition</em>) is true.
+  </p>
+  <pre><code class="lang-js">//The switch expression is evaluated once
+//The value of the expression is compared with the values of each case
+//If there is a match, the associated block of code is executed
+//If there is no match, the default code block is executed
+
+const number = '3';
+
+switch(number){
+ case '1':
+  console.log('number one');
+ break;
+ case '2':
+  console.log('number two');
+ break;
+ case '3':
+  console.log('number three');
+ break;
+ case '4':
+  console.log('number four');
+ break;
+ case '5':
+  console.log('number five');
+ break;
+ default:
+  console.log('run out of numbers');
+}//answer: number three
+
+//using if statements
+if(number === '1'){
+  console.log('number one');
+ } else if(number === '2'){
+  console.log('number two');
+ } else if(number === '3'){
+  console.log('number three');
+ } else if(number === '4'){
+  console.log('number four');
+ } else if(number === '5'){
+  console.log('number five');
+ } else {
+  console.log('run out of numbers');
+ }//answer: number three
+
+//the 'default' does not have to be last but if used elsewhere 'break;' must be used
+
+switch(number){
+ default:
+  console.log('run out of numbers');
+ break;
+ case '1':
+  console.log('number one');
+ break;
+ case '2':
+  console.log('number two');
+ break;
+}//answer: run out of numbers
+
+//sharing code blocks
+
+switch(number){
+ case '1':
+ case '2':
+  console.log('number one and two');
+ break;
+ case '3':
+ case '4':
+  console.log('number three and four');
+ break;
+ default:
+  console.log('run out of numbers');
+}//answer: number three and four
+
+//switch cases use strict comparison (===)
+//The values must be of the same type to match
+//A strict comparison can only be true if the operands are of the same type
+
+switch(number){
+ case 1:
+  console.log('number one');
+ break;
+ case 2:
+  console.log('number two');
+ break;
+ case 3://not '3'
+  console.log('number three');
+ break;
+ case 4:
+  console.log('number four');
+ break;
+ default:
+  console.log('run out of numbers');
+}//answer: run out of numbers</code></pre>
+  <blockquote>
+   <p>practicle example using left and right arrow keys.</p>
+  </blockquote>
+
+  <pre><code class="lang-html">&lt;!-- html --&gt;
+&lt;div class="box-container"&gt;
+ &lt;div class="inner-box"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <pre><code class="lang-css">/** css **/
+.box-container {
+ max-width: 400px;
+ height: 30px;
+ margin: 0 auto;
+ position: relative;
+ border: 1px solid gray;
+}
+
+.inner-box {
+ width: 20px;
+ height: 30px;
+ background-color: red;
+ position: absolute;
+ top: 0;
+ left: 190px;
+}</code></pre>
+
+  <pre><code class="lang-js">//js
+let box = document.querySelector('.inner-box')
+let i = 190
+let width = 50
+
+function Gun() {
+ document.addEventListener('keydown', (e) => {
+  switch (e.key) {
+   case 'ArrowLeft':
+    if(i + width !== 50)
+     i -= 5
+     box.style.left = i + 'px'
+    break
+
+   case 'ArrowRight':
+    if (i + width !== 430)
+     i += 5
+    box.style.left = i + 'px'
+  break
+  }
+ })
+}
+
+Gun()</code></pre>
+ </div>
+</div>
+
+<!-- Variables and Block Scope -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-299">
+  Variables and Block Scope
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-299" class="dropdown-menu">
+  <p>
+   When a variable is defined in the script root it has a global scope. When a
+   variable is defined in a code block it has a block scope. var ignores code
+   blocks
+  </p>
+  <pre><code class="lang-js">//root value
+let age = 30;
+var number = 20;
+
+//new code block
+if(true){
+//re-define age
+ let age = 40;
+ let name = 'peter';
+ //local values
+ var number = 10;
+  console.log('inside 1st code block: ', age, name);
+//answer: inside 1st code block: 40 peter
+
+//nested code block
+if(true){
+//re-define age again
+ let age = 50;
+  console.log('inside 2nd code block: ', age, name);
+//answer: inside 2nd code block: 50 peter
+//takes name value from parent code block still local value
+ }
+}
+
+console.log('outside code block: ', age, name, number);
+//answer: outside code block: 30 10
+//no name value in the root script
+//var was changed in the code block</code></pre>
+ </div>
+</div>

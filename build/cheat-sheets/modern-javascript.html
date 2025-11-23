@@ -1,0 +1,2995 @@
+ <!DOCTYPE html> <html lang="en"> <head> <script async src="https://www.googletagmanager.com/gtag/js?id=G-7WCWMB5E47"></script> <script> window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+  
+        gtag('config', 'G-7WCWMB5E47'); </script> <meta charset="utf-8"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Modern Javascript in Cheat-Sheets</title> <meta name="HandheldFriendly" content="True"> <meta name="mobile-web-app-capable" content="yes"> <meta name="description" content="Starting with ES6 (2015), Modern JS adds let, const, Arrow Functions, Classes, and async, await to create clean, powerful code for web, server (Node), and mobile development."> <meta name="author" content="h@phone1st.org"> <meta name="robots" content="INDEX,FOLLOW"> <meta name="keywords" content="modern, javascript, cheat-sheets"> <link rel="canonical" href="https://phone1st.org/cheat-sheets/modern-javascript.html"> <link rel="apple-touch-icon" href="apple-touch-icon.png"> <meta property="og:site_name" content="phone1st"> <meta property="og:type" content="website"> <meta property="og:title" content="Modern Javascript in Cheat-Sheets"> <meta property="og:description" content="Starting with ES6 (2015), Modern JS adds let, const, Arrow Functions, Classes, and async, await to create clean, powerful code for web, server (Node), and mobile development."> <meta property="og:url" content="https://phone1st.org/cheat-sheets/modern-javascript.html"> <meta property="og:image" content="https://phone1st.org/images/javascript-header-image.png"> <meta property="og:image:width" content="1200"> <meta property="og:image:height" content="630"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="Modern Javascript in Cheat-Sheets"> <meta name="twitter:description" content="Starting with ES6 (2015), Modern JS adds let, const, Arrow Functions, Classes, and async, await to create clean, powerful code for web, server (Node), and mobile development."> <meta name="twitter:url" content="https://phone1st.org/cheat-sheets/modern-javascript.html"> <meta name="twitter:image:src" content="https://phone1st.org/images/javascript-header-image.png"> <link rel="stylesheet" href="../../css/style.css"> <link rel="stylesheet" href="../../css/cheatsheets.css"> </head> <body class="" onload="spinner()"> <div id="top" class="wrapper"> <div id="loader-wrapper"> <div id="loader"></div> <div class="loader-section section-left"></div> <div class="loader-section section-right"></div> </div> <header class="page-header"> <div class="inner"> <div class="logo"> <p><a href="/" class="logo-title">Phone1<sup>st</sup></a> - <a href="/cheat-sheets/cheat-sheets.html">Cheat Sheets</a></p> </div> <div class="header-cat"></div> </div> </header> <div class="main"> <header class="post-header"> <h1>Modern Javascript</h1> </header> <div class="post-content"> <img src="../../images/javascript-header-image.png" alt="Modern Javascript header image"> <p class="post-intro"><b>Modern JavaScript</b> refers to the language's evolution starting primarily with <b>ECMAScript 2015 (ES6)</b>, featuring annual updates that have made it significantly more powerful and readable.</p> <p>It is the essential language for <b>front-end web development</b>, while also dominating the <b>back-end</b> (Node.js) and cross-platform mobile/desktop development.</p> <h3>Key Modern Features</h3> <p>Modern JS introduced crucial elements that simplify complex tasks:</p> <ul> <li><b>Clean Syntax:</b> Uses <b>let and const</b> for better variable scoping and <b>Arrow Functions</b> for compact function writing.</li> <li><b>Structure:</b> Facilitates large-scale apps with <b>Classes</b> (for OOP) and <b>Modules</b> (for file organization).</li> <li><b>Async Handling:</b> Simplifies asynchronous operations (like network requests) with <b>Promises</b> and the clean <b>async/await</b> syntax.</li> </ul> <p>In short, <b>Modern JavaScript</b> transformed the language from a simple script into a versatile, high-level programming tool used across the entire development stack.</p> <hr> <h2 id="summary" class="centered">- Summary -</h2> <div id="summary" class="summary-links"> <div> <a href="#basics">Basics</a> <a href="#control-flow">Control Flow</a> <a href="#functions">Functions</a> <a href="#objects">Objects</a> <a href="#dom">Dom</a> <a href="#array-methods">Array Methods</a> </div> <div> <a href="#dates">Dates</a> <a href="#async">Async Javascript</a> <a href="#local">Local Storage</a> <a href="#object-orientated">Object Orientated Javascript</a> <a href="#es6-extras">ES6 Extras</a> </div> </div> <hr> <h2 id="basics" class="centered">Basics</h2> <div class="dropdown-container"> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-1"> Variables <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-1" class="dropdown-menu"> <p> A <em>variable</em> is a named storage for data. We can use variables to store data that can be recalled when needed. </p> <pre><code class="lang-js">const points = 100;
+  //using const will not allow the variable to be changed
+  //only use const if you know you will not need to change the variable
+  
+  let age = 25;
+  //using let allows us to change the variable
+  
+  age = 30;
+  //no need to add the let keyword when changing the same variable
+  
+  var score = 25;
+  //this is the old type of variable but is still valid
+  //many developers still use var
+  
+  //spaces are not allowed in variables
+  let myCount = 100; //this is ok
+  let my Count = 100; //this isn't ok
+  
+  //variables can't start with a number
+  5mySpace = "100"; //this isn't allowed
+  
+  //variables can't use keywords that are reserved for javascript
+  let const = 100; //this isn't allowed
+  
+  //use camal-case to make variables clearer
+  let mySpace = 'big room'; //this works and looks neater
+  let myspace = 'big room'; //this also works
+  let MYSPACE = 'big room'; //and so does this
+  
+  //comments
+  //single line comment
+  /*This is a
+  multi-line
+  block comment*/</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-2"> Strings <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-2" class="dropdown-menu"> <p> Strings are used for storing letters, numbers or other characters even spaces. </p> <pre><code class="lang-js">//you can use single or double quotes
+  //mix and match the quotes as long as the inside doesn't match the outside
+  let okay = "it's alright";
+  let him = "they call him 'Fred'";
+  let me = 'they call me "Fred"';
+  
+  console.log(okay, him, me)
+  //result: it's alright they call him 'Fred' they call me "Fred"
+  
+  //string concatenation (join together)
+  let firstName = 'Michael';
+  let lastName = 'Cain';
+  let fullName = firstName + ' ' + lastName;
+  //fullName = firstName space lastName
+  
+  console.log(fullName);
+  //result: Michael Cain
+  
+  console.log('My name is ' + fullName);
+  //result: My name is Michael Cain
+  
+  //getting individual characters
+  //fullName = Michael Cain
+  console.log(fullName[2]);
+  //result: c
+  //javascript starts counting from 0 ie. M=0, i=1, c=2
+  
+  //fullName = Michael Cain
+  console.log(fullName[8]);
+  //result: C
+  //spaces are included in the count
+  
+  //string length
+  //fullName = Michael Cain
+  console.log(fullName.length);
+  //result: 12
+  //counting starts at 1 and includes spaces</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-3"> Common String Methods <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-3" class="dropdown-menu"> <p> String methods are just functions that belong to a specific object or object type. </p> <pre><code class="lang-js">let fullName = 'Michael Cain';
+  
+  console.log(fullName.toUpperCase());
+  //result: MICHAEL CAIN
+  
+  let result = fullName.toLocaleLowerCase();
+  console.log(result);
+  //result: michael cain
+  
+  
+  let email = 'mike@home.co.uk';
+  
+  //indexOf() - starts count at 0
+  let index = email.indexOf('@');
+  console.log('index of the @ sign is', index);
+  //result: index of the @ sign is 4
+  
+  //lastIndexOf()
+  let result2 = email.lastIndexOf('m');
+  console.log(result2);
+  //result: 7
+  
+  //'mike@home.co.uk'
+  //slice()
+  //count the first parameter from the beginning
+  //count the second parameter from the beginning
+  let result3 = email.slice(0,5);
+  console.log(result3);
+  //result: mike@
+  
+  //slice includes 012/ 34567 /8
+  let result4 = email.slice(3,8);
+  console.log(result4);
+  //result: e@hom
+  
+  //'mike@home.co.uk'
+  //If you omit the second parameter, the method will slice out the rest of the string
+  let result5 = email.slice(6);
+  console.log(result5);
+  //result: ome.co.uk
+  
+  //negative numbers count from the end
+  let result6 = email.slice(-8);
+  console.log(result6);
+  //result: me.co.uk
+  
+  let result7 = email.slice(-9,-3);
+  console.log(result7);
+  //result: ome.co
+  
+  
+  //'mike@home.co.uk'
+  //substring() are similar to slice() but they cannot except negative indexes
+  //slice includes 0123/ 45678 /9
+  let result8 = email.substring(3,9);
+  console.log(result8);
+  //result: e@home
+  
+  
+  //substr() - starts from 3 + 9
+  //includes 012/ 312345678/ 9
+  let result9 = email.substr(3,9);
+  console.log(result9);
+  //result: e@home.co
+  
+  
+  //'mike@home.co.uk'
+  //replace()
+  let result10 = email.replace('m', 'w');
+  console.log(result10);
+  //result: wike@home.co.uk
+  //replaces the first instance
+  
+  let result11 = email.replace('e', 'w');
+  console.log(result11);
+  //result: mikw@home.co.uk
+  //only replaces first instance of multi instances
+  
+  
+  //the trim() method removes whitespace from both sides of a string
+  let text = "  This is untidy    "
+  let result12 = text.trim()
+  console.log(result12)
+  //result: This is untidy</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-4"> Numbers <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-4" class="dropdown-menu"> <p> JavaScript has one Number type that handles both whole numbers and decimals. It uses 64-bit floating-point representation, which means all numbers are treated like decimals internally, and it includes special values like <em>Infinity</em> and <em>NaN</em>. </p> <pre><code class="lang-js">//math operators: +, -, *, /, **, %
+  
+  // + : Addition
+  // - : Subtraction
+  // * : Multiplication
+  // / : Division
+  // ** : Exponentiation (power)
+  // % : Modulus (remainder)
+  // ++ : Increment
+  // -- : Decrement
+  
+  let radius = 10;
+  let pi = 3.14;
+  
+  let result = radius % 3;
+  console.log(result);
+  //result: 1
+  //10 / 3 = 3 remainder 1
+  
+  let result2 = pi * radius**2;
+  console.log(result2);
+  //result: 314
+  //3.14 x 10 x 10
+  
+  // order of operation - B I D M A S
+  
+  // Brackets
+  // Indices
+  // Divide
+  // Multiply
+  // Addition
+  // Subtraction
+  
+  let result3 = 5 * (10 - 3)**2;
+  console.log(result3);
+  //answer: 245
+  
+  // How its worked out:
+  // Brackets : 10 - 3 = 7
+  // Indices : 7 x 7 = 49
+  // Multiply : 5 x 49 = 245
+  
+  //shorthands
+  let count = 10;
+  
+  count = count + 1; //answer 11
+  //shorter
+  count++; //answer 11
+  
+  count = count + 10; //answer 20
+  //shorter
+  count += 10; //answer 20
+  count *= 2; //answer 20
+  count /= 2; //answer 5
+  
+  //NaN - not a number
+  console.log(5 / 'hello');
+  //answer: NaN
+  
+  
+  let result4 = 'the total count is ' + count;
+  console.log(result4);
+  //answer:the total count is 32
+  //sum of all the above count: 10 + 1 + 1 + 10 + 10 x 2 / 2</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-5"> Template Strings <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-5" class="dropdown-menu"> <p> Concatenation (join together) or Template string? Below shows examples of both. Both are correct it's your choice which you prefer. </p> <pre><code class="lang-js">const title = 'Practical Fly Fishing';
+  const author = 'J R Harpur';
+  const likes = 30;
+  
+  //concatenation way
+  
+  let result = 'The blog called ' + title + ' by ' + author + ' has ' + likes + ' likes';
+  
+  console.log(result);
+  //result: The blog called Practical Fly Fishing by J R Harpur has 30 likes
+  
+  
+  //template string way(``)
+  
+  let result2 = `The blog called ${title} by ${author} has ${likes} likes`;
+  console.log(result2);
+  //result: The blog called Practical Fly Fishing by J R Harpur has 30 likes
+  
+  //creating html templates
+  let html = `
+   &lt;h2&gt;${title}&lt;/h2&gt;
+   &lt;h3&gt;By ${author}&lt;/h3&gt;
+   &lt;p&gt;This blog has ${likes} likes&lt;/p&gt;
+  `;
+  
+  console.log(html);
+  //result:
+  //&lt;h2&gt;Practical Fly Fishing&lt;/h2&gt;
+  //&lt;h3&gt;By J R Harpur&lt;/h3&gt;
+  //&lt;p&gt;This blog has 30 likes&lt;/p&gt;</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-6"> Arrays <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-6" class="dropdown-menu"> <p> An array is a special variable, which can hold more than one value at a time. </p> <pre><code class="lang-js">let people = ['peter', 'john', 'mike'];
+  
+  console.log(people);
+  //result:["peter", "john", "mike"]
+  
+  people[1] = 'ken';
+  console.log(people);
+  //result:["peter", "ken", "mike"]
+  
+  console.log(people[1]);
+  //answer: ken
+  
+  let ages = [20, 25, 30, 35];
+  console.log(ages[2]);
+  //answer: 30
+  //arrays count from 0
+  
+  //mixed values
+  //not good practice but does work
+  let random = ['frank', 'jane', 30, 20];
+  console.log(random);
+  //result: ["frank", "jane", 30, 20]
+  
+  //array length
+  console.log(people.length);
+  //result: 3
+  
+  
+  //common array methods
+  
+  //join arrays with ','
+  let result = people.join(',');
+  console.log(result);
+  //result: peter,ken,mike
+  
+  //join arrays with '-'
+  let result1 = people.join('-');
+  console.log(result1);
+  //result: peter-ken-mike
+  
+  let result2 = people.indexOf('mike');
+  console.log(result2);
+  //result: 2
+  
+  let result3 = people.concat(['mel', 'jane']);
+  console.log(result3);
+  //result: ["peter", "ken", "mike", "mel", "jane"]
+  
+  //The push() method adds new items to the end of an array, and returns the new length.
+  let result4 = people.push('robert');
+  console.log(result4);
+  // result: 4
+  
+  let result5 = people;
+  console.log(result5);
+  //result: ["peter", "ken", "mike", "robert"]
+  
+  //The pop() method removes the last element of an array, and returns that element.
+  let result6 = people.pop();
+  console.log(result6);
+  //result: robert
+  
+  let result7 = people
+  console.log(result7);
+  //result: ["peter", "ken", "mike"]
+  
+  //accessing the last array element
+  let result8 = people[people.length - 1];
+  console.log(result8);
+  //result: mike</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-7"> Null and Undefined <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-7" class="dropdown-menu"> <p> Setting a value of null is intentionally leaving the value undefined whereas a variable that has no value is set to undefined by the browser. </p> <pre><code class="lang-js">//null and undefined are primitive values in JavaScript
+  //a null or undefined value evalutes to false in conditional expression
+  
+  //a null value means absence
+  
+  let count = null;
+  //intentionally setting no value
+  
+  console.log(count, count + 3, `the sum is ${count}`);
+  //result: null 3 "the sum is null"
+  //count is null
+  //no value + 3 = 3
+  //${count} is null
+  
+  
+  //an undefined value means lack of value
+  
+  let counter
+  //awaiting a value
+  //browser sets count to undefined
+  
+  console.log(counter, counter + 3, `the sum is ${counter}`);
+  //result: undefined NaN "the sum is undefined"</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-8"> Booleans and Comparisons <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-8" class="dropdown-menu"> <p>How booleans and comparisons work - true or false.</p> <pre><code class="lang-js">//methods can return booleans
+  let email = 'michael@michaelcain.co.uk';
+  let names = ['michael', 'fred', 'john'];
+  
+  let result = email.includes('@');
+  console.log(result);
+  //answer: true
+  
+  let result2 = names.includes('fred');
+  console.log(result2);
+  //answer: true
+  
+  
+  //comparison operators
+  let age = 25;
+  
+  console.log('1', age == 25);
+  //answer: true
+  
+  console.log('2', age == 30);
+  //answer: false
+  
+  console.log('3', age != 30);
+  //answer: true
+  
+  console.log('4', age > 20);
+  //answer: true
+  
+  console.log('5', age &lt; 20);
+  //answer: false
+  
+  console.log('6', age &lt;= 25);
+  //answer: true
+  
+  console.log('7', age >= 25);
+  //answer: true
+  
+  
+  let name = 'peter';
+  
+  console.log('8', name == 'peter');
+  //answer: true
+  
+  console.log('9', name == 'Peter');
+  //answer: false
+  
+  //p comes after c
+  console.log('10', name > 'claire');
+  //answer: true
+  
+  //lowercase is greater than uppercase
+  console.log('11', name > 'Peter');
+  //answer: true
+  
+  console.log('12', name > 'Claire');
+  //answer: true</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-9"> Loose and Strict Comparisons <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-9" class="dropdown-menu"> <p> <em>Loose Comparison</em> '==' allows us to compare two or more operands by converting their value to a common type first and then checking for the equality between them. </p> <p> <em>Strict Comparison</em> '===' allows us to compare two or more operands by checking the equality between the values as well as their types . It returns true only if the values and the type both match with the other operand. </p> <pre><code class="lang-js">let age = 25;
+  
+  //loose comparison (different types can still be equal)
+  
+  console.log('1', age == 25);
+  //result: true
+  
+  console.log('2', age == '25');
+  //result: true
+  
+  console.log('3', age != 25);
+  //result: false
+  
+  console.log('4', age != '25');
+  //result: false
+  
+  
+  //strict comparison (different types cannot be equal)
+  
+  console.log('5', age === 25);
+  //result: true
+  
+  console.log('6', age === '25');
+  //result: false
+  
+  console.log('7', age !== 25);
+  //result: false
+  
+  console.log('8', age !== '25');
+  //result: true</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-10"> Type Conversion <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-10" class="dropdown-menu"> <p> There are also cases when we need to explicitly convert a value to the expected type. </p> <pre><code class="lang-js">let score = '100';
+  
+  console.log(score + 1);
+  //result: 1001
+  //This is not what we want
+  
+  console.log(typeof score);
+  //result: string
+  
+  //convert to a number
+  score = Number(score);
+  
+  console.log(score + 1);
+  //result: 101
+  //Thats better
+  
+  console.log(typeof score);
+  //result: number
+  
+  let result = Number('hello');
+  
+  console.log(result, typeof result);
+  //result: NaN "number"
+  
+  let result2 = String(50);
+  
+  console.log(result2, typeof result2);
+  //result: 50 string
+  
+  let result3 = Boolean(100);
+  
+  console.log(result3, typeof result3);
+  //result: true "boolean"
+  
+  let result4 = Boolean(0);
+  
+  console.log(result4, typeof result4);
+  //result: false "boolean"
+  //A boolean set to 0 is false
+  
+  let result5 = Boolean('0');
+  
+  console.log(result5, typeof result5);
+  //result: true "boolean"
+  //boolean set to a string is true
+  
+  let result6 = Boolean('');
+  console.log(result6, typeof result6);
+  //result: false "boolean"
+  //boolean set to a string with no value is false</code></pre> </div> </div> </div> <h2 id="control-flow" class="centered">Control Flow</h2> <div class="dropdown-container"> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-21"> For Loops <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-21" class="dropdown-menu"> <p>For loops are one of the many different types of loop in javascript</p> <pre><code class="lang-js">//for loops don't need a semi-colon to end code blocks
+  
+  for(let i = 0; i &lt; 5; i++){
+   console.log('loop: ', i);
+  }
+  //result:
+  //loop:  0
+  //loop:  1
+  //loop:  2
+  //loop:  3
+  //loop:  4
+  
+  //the for loop?
+  //value - condition - final expression
+  //let i = 0; i &lt; 5; i++
+  
+  //set the value of i = 0
+  //loop while i is less than 5
+  //after each loop i + 1
+  //when i = 5 finish loop
+  //return 4 because 5 is not less than 5
+  
+  
+  //most of the time you won't know the number of items in your source, ie. when accessing a database, so we find the total with .length
+  //for our example we will use a simple array
+  
+  const names = ['peter', 'fred', 'john'];
+  
+  for(let i = 0; i &lt; names.length; i++){
+   console.log(names[i]);
+  //result:
+  //peter
+  //fred
+  //john
+  
+  //create a html template to show the above results on a web page
+  let html = `&lt;div&gt;${names[i]}&lt;/div&gt;`;
+   console.log(html);
+  //result:
+  //&lt;div&gt;peter&lt;/div&gt;
+  //&lt;div&gt;fred&lt;/div&gt;
+  //&lt;div&gt;john&lt;/div&gt;
+  }</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-22"> While Loops <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-22" class="dropdown-menu"> <p>while loops as the name implies loop while the condition is true.</p> <pre><code class="lang-js">//like the for loop, no semi-colon to end the code block
+  
+  let i = 0;
+  //set the value outside the while loop code block
+  
+  while(i &lt; 5){//set the condition
+   //do something
+   console.log('loop: ', i);
+    i++;//final expression - without this the loop would be infinite
+  }
+  //result:
+  //loop: 0
+  //loop: 1
+  //loop: 2
+  //loop: 3
+  //loop: 4
+  
+  //most of the time you won't know the number of items in your source, ie. when accessing a database, so we find the total with .length
+  
+  const names = ['peter', 'fred', 'john', 'mel', 'frank', 'martin'];
+  
+  //it dosen't have to be i
+  let a = 0;
+  while(a &lt; names.length){
+  console.log(names[a]);
+    a++;
+  }
+  //result:
+  //peter
+  //fred
+  //john
+  //mel
+  //frank
+  //martin
+  
+  //in this example i-- is i - 1
+  i = 8;
+  while(i > 5){
+  console.log('loop: ', i);
+    i--;
+  }
+  //answer:
+  //loop: 8
+  //loop: 7
+  //loop: 6</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-23"> Do While Loops <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-23" class="dropdown-menu"> <p> Do while loops run the code once even if the condition is false. Then if true will carry on with the loop. </p> <pre><code class="lang-js">//a semi-colon is needed at the end because the while is out of the "do" code block
+  
+  let i = 5;
+  
+  do{
+  console.log('val of i is: ', i);
+    i++;
+  } while(i &lt; 5);//note semi-colon
+  //result: val of i is: 5
+  //the code runs at least once even if the condition is false - in this example i = 5 is not less than 5 so is false
+  
+  let x = 5;
+  do{
+  console.log('val of x is: ', x);
+    x++;
+  } while(x &lt; 8);
+  //result:
+  //val of x is: 5
+  //val of x is: 6
+  //val of x is: 7</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-24"> If Statements <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-24" class="dropdown-menu"> <p> If statements are Conditional statements, if a condition is true then do something. Unlike the loops we don't check a condition over and over, the conditon is checked once and acted upon if the conditon is true. </p> <pre><code class="lang-js">const age = 25;
+  
+  //if the condition is true then
+  if(age > 20){
+  //do something
+  console.log('you are over 20 years old');
+  }
+  //answer: you are over 20 years old
+  
+  const people = ['michael', 'fred', 'john', 'walter'];
+  
+  if(people.length > 3){
+  console.log("that's a lot of people!");
+  //use double quotes if apostrophe in the text
+  }
+  //answer: that's a lot of people!
+  
+  const password = 'p@ssword';
+  
+  //if > or = 8
+  if(password.length >= 8){
+  console.log('that password is long enough');
+  }
+  //answer: that password is long enough</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-25"> Else If Statements <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-25" class="dropdown-menu"> <p> Using else if we can offer feedback to users even if the conditions are false. </p> <pre><code class="lang-js">const password = 'p@ssword123456';
+  
+  if(password.length >= 12){
+  
+  console.log('that password is mighty strong');
+  
+  } else if(password.length >= 8){
+  
+  console.log('that password is long enough');
+  
+  } else {
+  
+  console.log('password should be at least 8 characters long');
+  }
+  //answer: that password is mighty strong
+  
+  //the above if statement runs through the if statement checking if the condition is true, if not it runs through the else if statement and checks if the condition is true. finally if both conditions are false then it will fire the else (fallback) condition. the user will always see a result.</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-26"> Logical Operators <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-26" class="dropdown-menu"> <p> If we want to check for two or more conditions we can use the logical operators AND && and OR ||. The Logical NOT(!) switches the boolean value. </p> <pre><code class="lang-js">//checking two or more conditions
+  
+  //using logical operator OR || and AND &&
+  const password = 'p@ss12';
+  
+  //AND && both conditions must be true
+  if(password.length >= 12 && password.includes('@')){
+  
+  console.log('that password is mighty strong');
+  
+  //OR || one set of conditions must be true
+  //password must be 8 or more characters OR contain character @ AND contain 5 or more characters
+  
+  } else if(password.length >= 8 || password.includes('@') && password.length > 5){
+  
+  //password satisfies the two conditions on the right side of the || it contains @ and contains more than 5 characters
+  console.log('that password is strong enough');
+  
+  } else {
+  
+  console.log('that password is not strong enough');
+  }
+  //answer: that password is strong enough
+  
+  
+  //The Logical NOT(!) switches the boolean value
+  
+  const user = false;
+  
+  if(!user){
+   //do something
+   console.log('you must be logged in to continue');
+  }
+  //answer: you must be logged in to continue
+  
+  console.log(!true);
+  //answer: false
+  
+  console.log(!false);
+  //answer: true</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-27"> Ternary Operators <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-27" class="dropdown-menu"> <p> Ternary Operator - javaScript provides a special operator called ternary operator that assigns a value to a variable based on some condition. This is the short form of the else if statement </p> <pre><code class="lang-js">//The ternary operator starts with conditional expression followed by the ? operator. The second part (after ? and before :) will be executed if the condition turns out to be true. If the condition returns false, then the third part (after :) will be executed.
+  
+  //&lt;condition> ? &lt;value1> : &lt;value2>;
+  
+  let a = 10;
+  let b = 5;
+  
+  let c = a > b? a : b;
+  let d = a > b? b : a;
+  
+  console.log(c);//10
+  console.log(d);//5
+  //if true it executes value1
+  
+  const password = 'p@ssword123456';
+  
+  password.length >= 12 ? console.log('that password is mighty strong') : console.log('password should be at least 8 characters long');
+  //answer: that password is mighty strong
+  //if true it executes value1
+  
+  password.length >= 12 ? console.log('password should be at least 8 characters long') : console.log('that password is mighty strong');
+  //answer: password should be at least 8 characters long
+  //if true it executes value1
+  
+  //If the condition is true, the ternary operator returns value1, otherwise it returns value2
+  
+  const body = document.querySelector('body');
+  body.style.backgroundColor = "red";
+  
+  body.style.backgroundColor == 'red' ? body.style.backgroundColor = 'white' : body.style.backgroundColor = 'blue';
+  
+  //inspect elements
+  //&lt;body style="background-color: white;"&gt;</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-28"> Break and Continue <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-28" class="dropdown-menu"> <p> Back to loops - The break statement "jumps out" of a loop. The continue statement "jumps over" one iteration in the loop. </p> <pre><code class="lang-js">//The break statement can be used to jump out of a loop
+  for(let i = 0; i &lt; 10; i++) {
+    if(i === 5) {
+      break;
+    }
+    console.log(i);
+    //answer: 0 1 2 3 4
+  }
+  
+  //The continue statement skips the specified condition and continues on with the next iteration.
+  for(let i = 0; i &lt; 10; i++) {
+    if(i === 5) {
+      continue;
+    }
+    console.log(i);
+    //answer: 0 1 2 3 4 6 7 8 9
+  }
+  
+  //in this case we loop through the array but we don't want to show a score of 0 so it is skipped and continues with the array
+  const scores = [50, 25, 0, 30, 100, 20, 10];
+  
+   for (let i = 0; i &lt; scores.length; i++) {
+    if (scores[i] === 0) {
+     continue;
+   }
+  
+  //when we reach 100 the conditon is true so we don't need to go any further (break) and show the result.
+  console.log('your score:', scores[i]);
+  
+  //answer:
+  //your score: 50
+  //your score: 25
+  //your score: 30
+  //your score: 100
+  //your score: 20
+  //your score: 10
+  //} end the continue statement
+  
+  //note: the above answer is without the effect of the break statement, below. The next break statement will break the loop and not show the 20 and 10
+  
+   if (scores[i] === 100) {
+    console.log('break the loop', scores[i]);
+    //answer:
+    //your score: 50
+    //your score: 25
+    //your score: 30
+    //your score: 100
+    //break the loop 100
+     break;
+   }
+  }//join together the continue and break statements
+  
+  const colors = ['red', 'blue', 'purple', 'white', 'yellow'];
+  
+  for (let x = 0; x &lt; colors.length; x++) {
+    if (colors[x].includes('u')) {
+      continue
+    }
+    console.log(colors[x]);
+    //answer: continue past colors containing 'u'
+    //red
+    //white
+    //yellow
+  
+    //skip blue and purple
+  
+    //note: final answer here is red after taking the effect of the next break statement
+  
+    if (colors[x].includes('e')) {
+      console.log(colors[x]);
+      //answer: red - break the first color with an 'e' out of the remaining 3 colors
+      break;
+   }
+  }</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-29"> Switch Statements <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-29" class="dropdown-menu"> <p> A switch statement is like the if statement giving the user options and breaking when the current option (<em>condition</em>) is true. </p> <pre><code class="lang-js">//The switch expression is evaluated once
+  //The value of the expression is compared with the values of each case
+  //If there is a match, the associated block of code is executed
+  //If there is no match, the default code block is executed
+  
+  const number = '3';
+  
+  switch(number){
+   case '1':
+    console.log('number one');
+   break;
+   case '2':
+    console.log('number two');
+   break;
+   case '3':
+    console.log('number three');
+   break;
+   case '4':
+    console.log('number four');
+   break;
+   case '5':
+    console.log('number five');
+   break;
+   default:
+    console.log('run out of numbers');
+  }//answer: number three
+  
+  //using if statements
+  if(number === '1'){
+    console.log('number one');
+   } else if(number === '2'){
+    console.log('number two');
+   } else if(number === '3'){
+    console.log('number three');
+   } else if(number === '4'){
+    console.log('number four');
+   } else if(number === '5'){
+    console.log('number five');
+   } else {
+    console.log('run out of numbers');
+   }//answer: number three
+  
+  //the 'default' does not have to be last but if used elsewhere 'break;' must be used
+  
+  switch(number){
+   default:
+    console.log('run out of numbers');
+   break;
+   case '1':
+    console.log('number one');
+   break;
+   case '2':
+    console.log('number two');
+   break;
+  }//answer: run out of numbers
+  
+  //sharing code blocks
+  
+  switch(number){
+   case '1':
+   case '2':
+    console.log('number one and two');
+   break;
+   case '3':
+   case '4':
+    console.log('number three and four');
+   break;
+   default:
+    console.log('run out of numbers');
+  }//answer: number three and four
+  
+  //switch cases use strict comparison (===)
+  //The values must be of the same type to match
+  //A strict comparison can only be true if the operands are of the same type
+  
+  switch(number){
+   case 1:
+    console.log('number one');
+   break;
+   case 2:
+    console.log('number two');
+   break;
+   case 3://not '3'
+    console.log('number three');
+   break;
+   case 4:
+    console.log('number four');
+   break;
+   default:
+    console.log('run out of numbers');
+  }//answer: run out of numbers</code></pre> <blockquote> <p>practicle example using left and right arrow keys.</p> </blockquote> <pre><code class="lang-html">&lt;!-- html --&gt;
+  &lt;div class="box-container"&gt;
+   &lt;div class="inner-box"&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre> <pre><code class="lang-css">/** css **/
+  .box-container {
+   max-width: 400px;
+   height: 30px;
+   margin: 0 auto;
+   position: relative;
+   border: 1px solid gray;
+  }
+  
+  .inner-box {
+   width: 20px;
+   height: 30px;
+   background-color: red;
+   position: absolute;
+   top: 0;
+   left: 190px;
+  }</code></pre> <pre><code class="lang-js">//js
+  let box = document.querySelector('.inner-box')
+  let i = 190
+  let width = 50
+  
+  function Gun() {
+   document.addEventListener('keydown', (e) => {
+    switch (e.key) {
+     case 'ArrowLeft':
+      if(i + width !== 50)
+       i -= 5
+       box.style.left = i + 'px'
+      break
+  
+     case 'ArrowRight':
+      if (i + width !== 430)
+       i += 5
+      box.style.left = i + 'px'
+    break
+    }
+   })
+  }
+  
+  Gun()</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-299"> Variables and Block Scope <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-299" class="dropdown-menu"> <p> When a variable is defined in the script root it has a global scope. When a variable is defined in a code block it has a block scope. var ignores code blocks </p> <pre><code class="lang-js">//root value
+  let age = 30;
+  var number = 20;
+  
+  //new code block
+  if(true){
+  //re-define age
+   let age = 40;
+   let name = 'peter';
+   //local values
+   var number = 10;
+    console.log('inside 1st code block: ', age, name);
+  //answer: inside 1st code block: 40 peter
+  
+  //nested code block
+  if(true){
+  //re-define age again
+   let age = 50;
+    console.log('inside 2nd code block: ', age, name);
+  //answer: inside 2nd code block: 50 peter
+  //takes name value from parent code block still local value
+   }
+  }
+  
+  console.log('outside code block: ', age, name, number);
+  //answer: outside code block: 30 10
+  //no name value in the root script
+  //var was changed in the code block</code></pre> </div> </div> </div> <h2 id="functions" class="centered">Functions</h2> <div class="dropdown-container"> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-30"> Functions <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-30" class="dropdown-menu"> <p> A function is a block of code that is defined once but can be used multiple times </p> <pre><code class="lang-js">//function declaration
+  function greet(){
+   console.log('hello there');
+  }//no semi-colon
+  //these functions are hoisted to the top of the page so can be invoked before the function is read
+  
+  //invoke (call) the function
+  greet();
+  //answer: hello there
+  
+  
+  //function expression
+  const speak = function(){
+   console.log('good day!');
+  };//notice semi-colon
+  //these functions are NOT hoisted to the top of the page and will cause an error if invoked before being declared
+  
+  speak();
+  //answer: good day!
+  
+  //arguments & parameters
+  //name and time are local values scoped to this function
+  const spoke = function(name, time) {
+   console.log(`good ${time}, ${name}!`);
+  };
+  
+  spoke();
+  //answer: good undefined undefined!
+  //there are no default parameters set and no arguments
+  
+  //arguments should be set in the correct order to match function parameters, if not:
+  spoke('night', 'peter');
+  //answer: good peter, night!
+  
+  //should be:
+  spoke('peter', 'night');
+  //answer: good night, peter!
+  
+  //default parameters
+  //values are still local to this function
+  const speaking = function(name = 'peter', time = 'night'){
+   console.log(`good ${time}, ${name}!`);
+  };
+  
+  speaking();
+  //uses default parameters
+  //answer: good night, peter!
+  
+  //set new arguments to over-ride defaults
+  //aguments must be in the same order as the function parameters
+  speaking('john', 'morning');
+  //answer: good morning, john!
+  
+  //uses default time parameter
+  speaking('fred');
+  //answer: good night, fred!
+  
+  
+  
+  //return values
+  //the area value is stored local
+  const calcArea = function(radius){
+   let area = 3.14 * radius**2;
+    return area;
+  }
+  
+  //store the return value in a variable so it can be used whenever
+  const area = calcArea(5);
+  console.log('area is:', area);
+  //answer: 78.5
+  //3.14 x 5 x 5
+  
+  //remove the local value and return directly
+  const calcArea2 = function(radius){
+   return 3.14 * radius**2;
+  }
+  
+  const area2 = calcArea2(5);
+  console.log('area is:', area2);
+  //answer: 78.5
+  
+  
+  const sum = function(a,b,c) {
+   return a + b * c;
+  }
+  
+  const sums = sum(2,3,4);
+  
+  console.log(sums);
+  //answer: 14
+  //how: B I D M A S: 3 x 4 + 2 - see numbers</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-31"> Arrow Functions <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-31" class="dropdown-menu"> <p> Arrow functions are in most cases a shorter, neater version of the regular function. It's not always better using arrow functions in place of regular functions. </p> <pre><code class="lang-js">//regular function
+  const calcArea = function(radius){
+   return 3.14 * radius**2;
+  };
+  
+  //arrow function
+  //if only one parameter take away parenthasis
+  const calcArea = radius => {
+   return 3.14 * radius**2;
+  };
+  
+  //if no parameters we need parenthasis
+  const calcArea = () => {
+   code block
+  };
+  
+  //if more than one parameter we need parenthasis
+  const calcArea = (one, two) => {
+   code block
+  };
+  
+  
+  //if there is only one return
+  //put on one line remove keyword 'return' and code block curly braces
+  const calcArea = radius => 3.14 * radius**2;
+  
+  const area = calcArea(5);
+   console.log('area is:', area);
+  //answer: 78.5
+  
+  
+  //regular function
+  const greet = function(){
+   return 'hello, world';
+  }
+  
+  //arrow function
+  const greet = () => 'hello, world';
+   console.log(greet());
+  //answer: hello, world
+  
+  //regular function
+  const bill = function(products, tax){
+   let total = 0;
+    for(let i = 0; i &lt; products.length; i++){
+     total += products[i] + products[i] * tax;
+   }
+   return total;
+  }
+  
+  //arrow function not much shorter
+  const bill = (products, tax) => {
+   let total = 0;
+    for(let i = 0; i &lt; products.length; i++){
+     total += products[i]  + products[i] * tax;
+   }
+   return total;
+  }
+  console.log(bill([10,15,30], 0.2));
+  //answer: 66
+  //products 10 + 15 + 30 = 55 x tax 0.2 = 11 products 55 + tax 11 = 66
+  
+  //multi parameters
+  //one return
+  const sum = (a,b,c) => a + b * c;
+  
+  const sums = sum(2,3,4);
+  
+  console.log(sums);
+  //answer: 14
+  //3 x 4 + 2 - B I D M A S - see numbers</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-32"> Callback and forEach <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-32" class="dropdown-menu"> <p> Functions taking functions as arguments are called 'callback functions'. ForEach is a method that expects a callback function </p> <pre><code class="lang-js">//callback functions
+  //long example of callback function
+  const myFunc = (callbackFunc) => {
+   //do something
+   let value = 100;//simple example
+   callbackFunc(value);
+  }
+  
+  //pass callback function into another function
+  myFunc(function(value) {
+   //do something
+   console.log(value);
+  })
+  //answer: 100
+  
+  //shorten to arrow function
+  myFunc(value => {
+   //do something
+   console.log(value);
+  });
+  //answer: 100
+  
+  
+  //another example
+  //regular function
+  function greeting(name) {
+   console.log('Hello ' + `${name}`)
+  }
+  
+  //arrow function
+  greeting = (name => {
+   console.log('Hello ' + `${name}`)
+  })
+  
+  //regular callback function
+  function user(callback) {
+   let name = 'John';
+   callback(name);
+  }
+  
+  //arrow callback function
+  user = (callback => {
+   let name = 'John';
+   callback(name);
+  })
+  
+  //evoke the two functions
+  user(greeting);
+  //answer: Hello John
+  
+  
+  //forEach
+  
+  let people = ['peter', 'fred', 'john', 'mel', 'george'];
+  
+  //built-in array method forEach
+  people.forEach(function() {
+   //do something
+  });
+  
+  //add parameters
+  //in this example person is a singular value of people. The 'person' value can be given any name eg. 'x'. The forEach iterates through the array values
+  people.forEach(function(person) {
+   //do something
+  });
+  
+  //convert to arrow function
+  people.forEach(person => {
+   //do something
+  });
+  
+  //make callback function
+  //console.log the value of each person and the index property
+  const logPerson = (person, index) => {
+   console.log(`${index} - hello ${person}`);
+  };
+  
+  //evoke logPerson
+  people.forEach(logPerson);
+  //answer:
+  //0 - hello peter
+  //1 - hello fred
+  //2 - hello john
+  //3 - hello mel
+  //4 - hello george
+  
+  
+  //outputting to the dom
+  //select an element from the dom
+  const ul = document.querySelector('ul');
+  
+  //prepare an empty template
+  let html = ``;
+  
+  //make the callback
+  people.forEach(person => {
+   //create html template for each person
+   html += `&lt;li style="color: purple"&gt;${person}&lt;/li&gt;`;
+  });
+  
+  console.log(html);
+  //answer:
+  //&lt;li style="color: purple"&gt;peter&lt;/li&gt;
+  //&lt;li style="color: purple"&gt;fred&lt;/li&gt;
+  //&lt;li style="color: purple"&gt;john&lt;/li&gt;
+  //&lt;li style="color: purple"&gt;mel&lt;/li&gt;
+  //&lt;li style="color: purple"&gt;george&lt;/li&gt;
+  
+  //display the html template
+  ul.innerHTML = html;
+  //inspect elements
+  //&lt;ul&gt;
+  //&lt;li style="color: purple"&gt;peter&lt;/li&gt;
+  //&lt;li style="color: purple"&gt;fred&lt;/li&gt;
+  //&lt;li style="color: purple"&gt;john&lt;/li&gt;
+  //&lt;li style="color: purple"&gt;mel&lt;/li&gt;
+  //&lt;li style="color: purple"&gt;george&lt;/li&gt;
+  //&lt;/ul&gt;</code></pre> </div> </div> </div> <h2 id="objects" class="centered">Objects</h2> <div class="dropdown-container"> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-40"> Object Literals <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-40" class="dropdown-menu"> <p> Objects are variables, that can contain many values. The values are written as name:value pairs (<em>name and value separated by a colon</em>). </p> <p> You define (<em>and create</em>) a JavaScript object with an object literal </p> <p>The name:values pairs in JavaScript objects are called properties</p> <p> Objects can also have methods. Methods are actions that can be performed on objects. Methods are stored in properties as function definitions. </p> <p> In a function definition, <strong>this</strong> refers to the "owner" of the function. </p> <pre><code class="lang-js">//surround objects with curly braces
+  //objects contain key value pairs
+  //key = name: value = 'fred'
+  //place each property on a new line for better reading
+  let user = {
+   name: 'fred',//key value pair
+   age: 30,
+   email: 'fred@me.com',
+   location: 'london',
+   blogs: ['all the worlds a stage', 'tomorrow never comes']
+  };
+  
+  console.log(user);
+  //answer: name: "fred", age: 30, email: "fred@me.com", location: "london", blogs: Array(2) ['all the worlds a stage', 'tomorrow never comes']
+  
+  //access properties with dot notation
+  console.log(user.name);
+  //answer: fred
+  
+  //change the properties
+  user.name = 'john';
+  console.log(user.name);
+  //answer: john
+  
+  //access using brackets
+  user['name'] = 'eric';
+  console.log(user['name']);
+  //answer: eric
+  
+  //brackets advantage is you can use variables which isn't possible with dot notation:
+  const key = 'location';
+  
+  console.log(user[key]);
+  //answer: london
+  
+  console.log(user.key);
+  //answer: undefined
+  //will not work with dot notation
+  
+  
+  //adding methods
+  let user2 = {
+   name: 'fred',//key value pair
+   age: 30,
+   email: 'fred@me.com',
+   location: 'london',
+   blogs: ['all the worlds a stage', 'tomorrow never comes'],
+  //Methods
+   login: function() {
+    console.log('user 2 logged in')
+   },
+  
+   logout: function() {
+    console.log('user 2 logged out')
+   }
+  };//user
+  
+  //methods are functions on objects
+  user2.login();//answer: the user logged in
+  user2.logout();//answer: the user logged out
+  
+  //[this] key word
+  //in order to access the blogs array we need to use the [this] key word
+  let user3 = {
+   name: 'fred',
+   age: 30,
+   email: 'fred@me.com',
+   location: 'london',
+   blogs: ['all the worlds a stage', 'tomorrow never comes'],
+  //Methods
+   login: function() {
+    console.log('user 3 logged in')
+   },
+  
+   logout: function() {
+    console.log('user 3 logged out')
+   },
+  
+  //access the blogs using the [this] keyword
+  //arrow function will not work here with [this] keyword use normal function
+   logBlogs: function() {
+   console.log(this.blogs);
+   //answer: ["all the worlds a stage", "tomorrow never comes"]
+  
+   //we can list the blogs using an arrow function and the forEach method
+   this.blogs.forEach(blog => {
+    console.log(blog);
+   });
+   }
+  };//user3
+  
+  user3.logBlogs();
+  //answer:
+  //all the worlds a stage
+  //tomorrow never comes
+  
+  //the [this] keyword is local to the user object
+  //logBlogs must be a normal function for the [this] keyword to work
+  
+  
+  //the functions can still be shortened and still allow us to use the [this] keyword inside the functions when using objects
+  let user4 = {
+   name: 'fred',
+   age: 30,
+   email: 'fred@me.com',
+   location: 'london',
+   blogs: ['all the worlds a stage', 'tomorrow never comes'],
+   //shorthand
+   login() {
+    console.log('user 4 logged in')
+   },
+  
+   logout() {
+    console.log('user 4 logged out')
+   },
+  
+   logBlogs() {
+    this.blogs.forEach(blog => {
+     console.log(blog);
+    });
+   }
+  };//user4
+  
+  user4.logBlogs();
+  //answer:
+  //all the worlds a stage
+  //tomorrow never comes
+  
+  
+  //storing objects in arrays
+  
+  //quick example
+  const blogs = [
+  {title: 'all the worlds a stage', likes: 30},
+  {title: 'tomorrow never comes', likes: 10}
+  ]
+  
+  console.log(blogs);
+  //answer:
+  //0: {title: "all the worlds a stage", likes: 30}
+  //1: {title: "tomorrow never comes", likes: 10}
+  
+  
+  //Put the blogs into our user example
+  let user5 = {
+   name: 'fred',
+   age: 30,
+   email: 'fred@me.com',
+   location: 'london',
+   //objects in arrays
+   blogs: [
+    {title: 'all the worlds a stage', likes: 30},
+    {title: 'tomorrow never comes', likes: 10}
+   ],
+  
+   login() {
+    console.log('user 5 logged in')
+   },
+  
+   logout() {
+    console.log('user 5 logged out')
+   },
+  
+   logBlogs() {
+    this.blogs.forEach(blog => {
+     console.log(blog.title, blog.likes);
+    });
+   }
+  };//user5
+  
+  user5.logBlogs();
+  //answer:
+  //all the worlds a stage 30
+  //tomorrow never comes 10</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-41"> Math Object <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-41" class="dropdown-menu"> <p> Unlike other objects, the Math object has no constructor. The Math object is static. All methods and properties can be used without creating a Math object first. </p> <pre><code class="lang-js">console.log(Math.PI);
+  //answer: 3.141592653589793
+  
+  console.log(Math.E);
+  //answer: 2.718281828459045
+  //The E property returns the Euler's number and the base of natural logarithms.
+  
+  const area = 7.7;
+  
+  console.log(Math.round(area));
+  //answer: 8
+  //nearest whole number
+  //if const area is 7.3 anwser: 7
+  
+  console.log(Math.floor(area));
+  //answer: 7
+  //bottom whole number
+  
+  console.log(Math.ceil(area));
+  //answer: 8
+  //top whole number
+  
+  console.log(Math.trunc(area));
+  //answer: 7
+  //remove decimal place
+  
+  
+  //random numbers
+  
+  const random = Math.random();
+  
+  console.log(random);
+  //this answer: 0.5640304369763256
+  //different random answer with each refresh
+  //random between 0 and 1
+  
+  console.log(Math.round(random * 100));
+  //this answer: 56
+  //different random answer with each refresh
+  //random between 1 and 100</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-42"> Primative and Reference Values <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-42" class="dropdown-menu"> <p> Primitive and Reference values are stored in memory. Primitive values are stored on the <em>Stack</em> and Reference values are stored on the <em>Heap</em>. <strong>Primitive</strong> types include <em>numbers, strings, Booleans, null, undefined</em> and <em>symbols</em>. <strong>Reference</strong> types include <em>all types of objects, object literals, arrays, functions, dates</em> and <em>all other objects</em> </p> <pre><code class="lang-js">//primitive values
+  let scoreOne = 50;
+  let scoreTwo = scoreOne;
+  
+  console.log(`scoreOne: ${scoreOne}`, `scoreTwo: ${scoreTwo}`);
+  //answer: scoreOne: 50 scoreTwo: 50
+  
+  scoreOne = 100;
+  console.log(`scoreOne: ${scoreOne}`, `scoreTwo: ${scoreTwo}`);
+  //answer: scoreOne: 100 scoreTwo: 50
+  
+  
+  //reference values
+  userOne = { name: 'mike', age: 30 };
+  userTwo = userOne;
+  console.log(userOne, userTwo);
+  //answer: {name: "mike", age: 30} {name: "mike", age: 30}
+  
+  userOne.name = 'peter';
+  console.log(userOne, userTwo);
+  //answer: {name: "peter", age: 30} {name: "peter", age: 30}</code></pre> </div> </div> </div> <h2 id="dom" class="centered">Dom</h2> <div class="dropdown-container"> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-50"> QuerySelectors <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-50" class="dropdown-menu"> <p>querySelctors retreave node lists</p> <p>node lists are not arrays</p> <p>you can use square bracket notation on node lists</p> <p>you can do forEach on node lists</p> <pre><code class="lang-html">//HTML
+  &lt;p&gt;this is the first 'p'&lt;/p&gt;
+  &lt;p&gt;this is the second 'p'&lt;/p&gt;
+  &lt;p class="error"p&gt;this is the third 'p' with class 'error'&lt;/p&gt;
+  &lt;div class="error"&gt;this is a 'div' with class 'error'&lt;/div&gt;</code></pre> <pre><code class="lang-js">//js
+  //calling the first p
+  const para = document.querySelector('p');
+  
+  //calling the first error class
+  const para1 = document.querySelector('.error');
+  
+  //calling a specific div with class error
+  const para2 = document.querySelector('div.error');
+  
+  console.log(para, para1, para2);
+  //answer: &lt;p&gt;this is the first 'p'&lt;/p&gt;
+  //answer: &lt;p class="error"&gt;this is the third 'p' with class 'error'&lt;/p&gt;
+  //answer: &lt;div class="error"&gt;this is a 'div' with class 'error'&lt;/div&gt;
+  
+  //query multiple elements at once
+  const paras = document.querySelectorAll('p');
+  const errors = document.querySelectorAll('.error');
+  
+  console.log(paras, errors);
+  //answer:
+  //NodeList(4)[p, p, p.error, p]
+  //NodeList(2)[p.error, div.error]
+  
+  //calling the second p and the first error class
+  //using square bracket notation
+  //remember javascript starts from 0
+  console.log(paras[1], errors[0]);
+  //answer:
+  //&lt;p&gt;this is the second 'p'&lt;/p&gt;
+  //&lt;p class="error"&gt;this is the third 'p' with class 'error'&lt;/p&gt;</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-51"> GetElementBy... <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-51" class="dropdown-menu"> <p>get element selectors retreave html collections</p> <p>get element selectors use square bracket notation</p> <p>you cannot do a forEach on html collections</p> <pre><code class="lang-html">//HTML
+  &lt;h1 id="title"&gt;This a 'h1' with id of 'title'&lt;/h1&gt;
+  &lt;p&gt;This is the first 'p'&lt;/p&gt;
+  &lt;p class="error"&gt;This is a 'p' with class 'error'&lt;/p&gt;
+  &lt;div class="error"&gt;This is a 'div' with class 'error'&lt;/div&gt;</code></pre> <pre><code class="lang-js">//js
+  //get elements by #id
+  //this one is getElement the others are getElements
+  const title = document.getElementById('page-title');
+  console.log(title);
+  //answer: h1#page-title
+  
+  //get elements by class name
+  const errors = document.getElementsByClassName('error');
+  console.log(errors);
+  //answer: HTMLCollection(2)[p.error, div.error]
+  
+  //get the first instance of class 'error'
+  console.log(errors[0]);
+  //anwswer: p.error
+  
+  //get elements by tag name
+  const paras = document.getElementsByTagName('p');
+  console.log(paras);
+  //answer: HTMLCollection(4)[p, p, p.error, p]
+  
+  //select the second 'p' using square bracket notation
+  console.log(paras[1]);
+  //answer: p - innerHTML: "This is a 'p' with class 'error'"</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-52"> Replacing Text <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-52" class="dropdown-menu"> <p> grabbing the document elements with 'querySelector', getElementById, getElementsByClassName or getElementsByTagName are all done with methods </p> <p>'innerText' and 'innerHTML' are properties</p> <pre><code class="lang-html">//HTML
+  &lt;p&gt;This is the first 'p'&lt;/p&gt;
+  &lt;p&gt;This is the second 'p'&lt;/p&gt;
+  &lt;p class="error"&gt;This is the third 'p'&lt;/p&gt;
+  &lt;div class="story"&gt;
+   &lt;p&gt;this is the story 'p'&lt;/p&gt;
+  &lt;/div&gt;</code></pre> <pre><code class="lang-js">//js
+  const text = document.querySelector('p');
+  
+  //'innerText' is a property
+  console.log(text.innerText);
+  //answer: This is the first 'p'
+  
+  //replace the text
+  text.innerText = 'This is some new text';
+  
+  console.log(text.innerText);
+  //answer: This is some new text
+  
+  //using forEach to change all paragraph text
+  const texts = document.querySelectorAll('p');
+  
+  texts.forEach(p => {
+   console.log(p.innerText);
+  //answer:
+  //This is the first 'p'
+  //This is the second 'p'
+  //This is the third 'p'
+  //this is the story 'p'
+  
+  p.innerText = 'new text!';
+  
+   console.log(p.innerText);
+  //answer:
+  //new text!
+  //new text!
+  //new text!
+  //new text!
+  });
+  
+  const story = document.querySelector('.story');
+  
+  //'innerHTML' is a property
+  console.log(story.innerHTML);
+  //answer: &lt;p&gt;this is the story 'p'&lt;/p&gt;
+  
+  //replace the innerHTML
+  story.innerHTML = '&lt;h2&gt;this is a new h2&lt;/h2&gt;';
+  
+  console.log(story.innerHTML);
+  //answer: &lt;h2&gt;this is a new h2&lt;/h2&gt;
+  
+  //add to the innerHTML
+  story.innerHTML += '&lt;h4&gt;this is a h4 added to the story&lt;/h4&gt;';
+  
+  console.log(story.innerHTML);
+  //anwser:
+  //&lt;h2&gt;this is a new h2&lt;/h2&gt;
+  //&lt;h4&gt;this is a h4 added to the story&lt;/h4&gt;
+  
+  //querying a database (array in this case) and add [+=] the results to the 'div' class 'story'
+  const people = ['frank', 'joseph', 'mary'];
+  
+  people.forEach(person =&gt; {
+    story.innerHTML += `&lt;p&gt;${person}&lt;/p&gt;`;
+  });
+  console.log(story.innerHTML);
+  //answer:
+  //&lt;h2&gt;this is a new h2&lt;/h2&gt;
+  //&lt;h4&gt;this is a h4 added to the story&lt;/h4&gt;
+  //&lt;p&gt;frank&lt;/p&gt;
+  //&lt;p&gt;joseph&lt;/p&gt;
+  //&lt;p&gt;mary&lt;/p&gt;</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-53"> Attributes <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-53" class="dropdown-menu"> <p>'getAttribute' and 'setAttribute' are methods hence ()</p> <p>Attribute includes 'a', 'class', 'href' etc</p> <p>if an attribute dosen't exit javascript will create it</p> <p>setAttriute over-writes the existing attribute</p> <p>'innerTEXT' gets all visible text</p> <p>'textContent' gets all text including any hidden text</p> <pre><code class="lang-js">//HTML
+  &lt;a href="https://website.com"&gt;This link will change&lt;/a&gt;
+  &lt;h3 class="changeme"&gt;This is a h3 heading with class changeme&lt;/h3&gt;
+  
+  //js
+  const link = document.querySelector('a');
+  
+  //html will change from this
+  //answer: &lt;a href="https://website.com"&gt;This link will change&lt;/a&gt;
+  
+  link.setAttribute('href', 'https://phone1st.org');
+  //'textContent' gets all text including any hidden text
+  link.textContent = 'The Phone1st website';
+  
+  //inspect elements
+  //changed html
+  //answer: &lt;a href="https://phone1st.org"&gt;The Phone1st website&lt;/a&gt;
+  
+  const mssg = document.querySelector('h3');
+  
+  console.log(mssg.getAttribute('class'));
+  //answer: changeme
+  
+  //html will change from this
+  //&lt;h3 class="changeme"&gt;This is a h3 heading with class changeme&lt;/h3&gt;
+  
+  mssg.setAttribute('class', 'success');
+  mssg.setAttribute('style', 'color: green');
+  
+  //inspect elements
+  //setAttriute over-writes the existing attribute
+  //the class 'changeme' has been replaced with 'success'
+  //if an attribute dosen't exit javascript will create it
+  //the style 'color' dosn't exist so javascript creates it
+  //answer: &lt;h3 class="success" style="color: green"&gt;This is a h3 heading with class changeme&lt;/h3&gt;
+  
+  //multiple styles
+  //HTML
+  &lt;h4&gt;This is a h4 heading&lt;/h4&gt;
+  
+  //js
+  const title = document.querySelector('h4');
+  
+  //we've been using the longer version
+  title.setAttribute('style', 'margin: 150px; font-size: 60px; color: crimson;');
+  //inspect elements
+  //answer: &lt;h4 style="margin: 150px; font-size: 60px; color: crimson;"&gt;This is a h4 heading&lt;/h4&gt;
+  
+  //shorter version
+  //if the css style uses '-' eg 'font-size' use camel-case eg fontSize
+  title.style.margin = '50px';
+  title.style.color = 'crimson';
+  title.style.fontSize = '60px';
+  title.style.margin = '';//remove style
+  //inspect elements
+  //answer: &lt;h4 style="color: crimson; font-size: 60px;"&gt;This is a h4 heading&lt;/h4&gt;</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-54"> Classes <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-54" class="dropdown-menu"> <p>Add, remove classes</p> <pre><code class="lang-html">//HTML
+  &lt;p&gt;This is success&lt;/p&gt;
+  &lt;p&gt;This another success&lt;/p&gt;
+  &lt;p&gt;This is completely different text&lt;/p&gt;
+  &lt;p&gt;This is error&lt;/p&gt;
+  &lt;p&gt;This is another error&lt;/p&gt;</code></pre> <pre><code class="lang-js">//js
+  const content = document.querySelector('.box p');
+  
+  //adds class 'error' to first 'p'
+  content.classList.add('error');
+  //answer: &lt;p class="error"&gt;This is success&lt;/p&gt;
+  
+  //removes the class 'error' only on the first 'p'
+  content.classList.remove('error');
+  //answer: &lt;p&gt;This is success&lt;/p&gt;
+  
+  //grab all the 'p' elements
+  const story = document.querySelectorAll('.box p');
+  
+  story.forEach(p =&gt; {
+   if(p.textContent.includes('error')){
+    p.classList.add('error');
+     } else if(p.textContent.includes('success')) {
+    p.classList.add('success');
+   }
+  
+  //inspect elements
+  //answer:
+  //&lt;p class="success"&gt;This is success&lt;/p&gt;
+  //&lt;p class="success"&gt;This another success&lt;/p&gt;
+  //&lt;p&gt;This is completely different text&lt;/p&gt;
+  //&lt;p class="error"&gt;This is error&lt;/p&gt;
+  //&lt;p class="error"&gt;This is another error&lt;/p&gt;
+  });</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-55"> Node Relations <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-55" class="dropdown-menu"> <p>In JavaScript, node relations refer to the inherent connections and hierarchy between different nodes within the Document Object Model (DOM) tree.</p> <p>JavaScript provides several read-only properties on every DOM element to access these relationships:</p> <table> <colgroup> <col style="text-align:left;"> <col style="text-align:left;"> </colgroup> <thead> <tr> <th style="text-align:left;">Property</th> <th style="text-align:left;">Description</th> </tr> </thead> <tbody> <tr> <td style="text-align:left;">parentNode</td> <td style="text-align:left;">&#8220;Returns the parent node (an Element, Document, or DocumentFragment).&#8221;</td> </tr> <tr> <td style="text-align:left;">childNodes</td> <td style="text-align:left;">Returns a live NodeList of all child nodes (including text and comments).</td> </tr> <tr> <td style="text-align:left;">children</td> <td style="text-align:left;">Returns a live HTMLCollection of only the element children.</td> </tr> <tr> <td style="text-align:left;">nextSibling</td> <td style="text-align:left;">Returns the next node in the same parent&#8217;s list (can be any type of node).</td> </tr> <tr> <td style="text-align:left;">nextElementSibling</td> <td style="text-align:left;">Returns the next element sibling.</td> </tr> </tbody> </table> <pre><code class="lang-html">//HTML
+  &lt;article&gt;
+   &lt;h2&gt;article title&lt;/h2&gt;
+   &lt;p&gt;The first 'p'&lt;/p&gt;
+   &lt;p&gt;The second 'p'&lt;/p&gt;
+   &lt;p&gt;The third 'p'&lt;/p&gt;
+   &lt;div&gt;written by me&lt;/div&gt;
+  &lt;/article&gt;</code></pre> <pre><code class="lang-js">//js
+  const article = document.querySelector('article');
+  
+  console.log(article.children);
+  //answer: HTMLCollection(5)[h2, p, p, p, div]
+  //we can't do a forEach on 'HTMLCollections'
+  
+  //use the javascript 'Array.from' on the 'HTMLCollection'
+  console.log(Array.from(article.children));
+  //answer: (5)[h2, p, p, p, div] - now it's an array
+  
+  console.log(article.children);
+  //answer: HTMLCollection(5)[h2, p, p, p, div]
+  //Array.from is not destructive
+  
+  Array.from(article.children).forEach(child =&gt; {
+    child.classList.add('error');
+  });
+  
+  //inspect elements
+  //answer:
+  //&lt;article&gt;
+   //&lt;h2 class="error"&gt;article title&lt;/h2&gt;
+   //&lt;p class="error"&gt;The first 'p'&lt;/p&gt;
+   //&lt;p class="error"&gt;The second 'p'&lt;/p&gt;
+   //&lt;p class="error"&gt;The third 'p'&lt;/p&gt;
+   //&lt;div class="error"&gt;written by me&lt;/div&gt;
+  //&lt;/article&gt;</code></pre> <pre><code class="lang-html">//HTML
+  &lt;section class="wrapper"&gt;
+   &lt;div class="post"&gt;
+    &lt;img src="post-image"&gt;
+    &lt;h2&gt;The Title&lt;/h2&gt;
+    &lt;p&gt;The story&lt;/p&gt;
+    &lt;span&gt;by Author&lt;/span&gt;
+   &lt;/div&gt;
+  &lt;/section&gt;</code></pre> <pre><code class="lang-js">//js
+  const title = document.querySelector('.post h2');
+  
+  console.log(title.parentElement);
+  //answer: div.post
+  
+  console.log(title.parentElement.parentElement);
+  //answer: section.wrapper
+  
+  console.log(title.nextElementSibling);
+  //answer: p
+  
+  console.log(title.previousElementSibling);
+  //answer: img
+  
+  //chaining
+  console.log(title.nextElementSibling.parentElement.children);
+  //answer: HTMLCollection(4)[img, h2, p, span]
+  //nextElementSibling = p, p parentElement = div.post, div.post children = img, h2, p, span</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-56"> EventListeners <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-56" class="dropdown-menu"> <p>Some of the most frequently used event types that you attach listeners to in web development:</p> <p><strong>Mouse Events</strong><br>click, dblclick, mousedown, mouseup, mouseover, mouseout, mousemove</p> <p><strong>Keyboard Events</strong><br>keydown, keyup</p> <p><strong>Form Events</strong><br>submit, focus, blur, input, change</p> <p><strong>Document/Window Events</strong><br>load, DOMContentLoaded, resize, scroll</p> <pre><code class="lang-html">//HTML
+  &lt;div class="demo"&gt;&lt;/div&gt;
+  &lt;button&gt;Click me&lt;/button&gt;</code></pre> <pre><code class="lang-js">//js
+  const button = document.querySelector('button');
+  
+  //very simple addEventListener
+   button.addEventListener('click', () => {
+   console.log('you clicked me');
+   document.querySelector(".demo").innerHTML = 'you clicked me';
+   });
+  
+  //inspect elements
+  //answer:
+  //&lt;div class="demo"&gt;you clicked me&lt;/div&gt;
+  //&lt;button&gt;Click me&lt;/button&gt;</code></pre> <blockquote> <p>e.target</p> </blockquote> <pre><code class="lang-html">//HTML
+  &lt;ul&gt;
+   &lt;li&gt;This is one&lt;/li&gt;
+   &lt;li&gt;This is two&lt;/li&gt;
+   &lt;li&gt;This is three&lt;/li&gt;
+   &lt;li&gt;This is four&lt;/li&gt;
+  &lt;/ul&gt;</code></pre> <pre><code class="lang-js">//js
+  //results after clicking the first li
+  
+  const items = document.querySelectorAll('li');
+  
+  items.forEach(item => {
+   item.addEventListener('click', e => {
+    //event action
+    console.log('item clicked');
+    //answer: item clicked
+  
+    //the event
+    console.log(e);
+    //answer: PointerEvent - pointerType: "mouse"
+  
+    //the event target
+    console.log(e.target);
+    //answer: &lt;li style="text-decoration: line-through;"&gt;This is one&lt;/li&gt;
+  
+    //the forEach item same result as e.target
+    console.log(item);
+    //answer: &lt;li style="text-decoration: line-through;"&gt;This is one&lt;/li&gt;
+  
+    //action on click
+    e.target.style.textDecoration = 'line-through';
+   });
+  });</code></pre> <blockquote> <p>append - prepend</p> </blockquote> <pre><code class="lang-js">//js
+  const button = document.querySelector('button');
+  const ul = document.querySelector('ul');
+  
+  button.addEventListener('click', () => {
+   const li = document.createElement('li');
+   li.textContent = 'something new to do';
+   ul.appendChild(li);//add to the end of the li list
+   //ul.prepend(li);//add to the beginning of the li list
+  });
+  
+  
+  //clicking the button once
+  
+  //inspect elements
+  //answer:
+  &lt;ul&gt;
+   &lt;li&gt;something new to do;/li&gt;
+   &lt;li&gt;This is one&lt;/li&gt;
+   &lt;li&gt;This is two&lt;/li&gt;
+   &lt;li&gt;This is three&lt;/li&gt;
+   &lt;li&gt;This is four&lt;/li&gt;
+  &lt;/ul&gt;
+  
+  //add another event to the above code
+  const items = document.querySelectorAll('li');
+  
+  items.forEach(item => {
+   item.addEventListener('click', e => {
+    e.target.style.textDecoration = 'line-through';
+     console.log('LI clicked');
+   });
+  });
+  
+  //clicking the button once to produce another li
+  //clicking the first three li
+  
+  //console answer: 2 LI clicked
+  //inspect elements
+  //answer:
+  &lt;li&gt;something new to do&lt;/li&gt;
+  &lt;li style="text-decoration: line-through;"&gt;This is one&lt;/li&gt;
+  &lt;li style="text-decoration: line-through;"&gt;This is two&lt;/li&gt;
+  &lt;li&gt;This is three&lt;/li&gt;
+  &lt;li&gt;This is four&lt;/li&gt;
+  
+  //the console log only recognises 2 clicks
+  //the new created li dosen't get the text decoration
+  //the code loads and executes on the dom loading therefore any li elements created after the dom has loaded is not recognised by the forEach method</code></pre> <pre><code class="lang-js">//js
+  //results after clicking the first li
+  
+  const items = document.querySelectorAll('li');
+  
+  items.forEach(item => {
+   item.addEventListener('click', e => {
+    //event action
+    console.log('item clicked');
+    //answer: item clicked
+  
+    //the event
+    console.log(e);
+    //answer: PointerEvent - pointerType: "mouse"
+  
+    //the event target
+    console.log(e.target);
+    //answer: &lt;li style="text-decoration: line-through;"&gt;This is one&lt;/li&gt;
+  
+    //the forEach item same result as e.target
+    console.log(item);
+    //answer: &lt;li style="text-decoration: line-through;"&gt;This is one&lt;/li&gt;
+  
+    //action on click
+    e.target.style.textDecoration = 'line-through';
+   });
+  });</code></pre> <pre><code class="lang-js">//js
+  //use the parent ie the ul and use event.target to check property tagName, this will also work with the new li tags
+  
+  const ul = document.querySelector('ul');
+  const button = document.querySelector('button');
+  
+  button.addEventListener('click', () => {
+   const li = document.createElement('li');
+   li.textContent = 'something new to do';
+   ul.append(li);
+  });
+  
+  ul.addEventListener('click', e => {
+   if(e.target.tagName === 'LI'){
+   e.target.remove();
+   }
+  });
+  //all clicked li tags are removed including the created li appended (created after) the list</code></pre> <blockquote> <p><strong>Event bubbling</strong> is the default mechanism in the Document Object Model (DOM) where an event triggered on an element (<em>the innermost target</em>) propagates outward through its ancestors to the root of the document.</p> <h5>How It Works</h5> <p><strong>Event Origin:</strong> An event (like a click) occurs on a specific HTML element, such as a button inside a paragraph, inside a div. This is the target element.</p> <p><strong>Propagation:</strong> The event is first handled by the target element. It then "bubbles" up the DOM tree, triggering any corresponding event handlers on its <strong>Parent</strong> - <strong>Grandparent</strong> - <strong></strong>... and so on, until it reaches the document object.</p> <h5>Benefits (Event Delegation)</h5> <p>The main practical benefit of bubbling is <strong>Event Delegation</strong>. Instead of attaching an event listener to dozens of individual elements (e.g., items in a list), you can attach a single listener to a common <strong>parent</strong> element.</p> <h5>Stopping Bubbling</h5> <p>You can stop the bubbling process at any point using the <code>stopPropagation()</code> method on the event object:</p> </blockquote> <pre><code class="lang-js">element.addEventListener('click', function(event) {
+  // Prevent the event from traveling up to parent elements
+   event.stopPropagation();
+  });</code></pre> </div> </div> </div> <h2 id="array-methods" class="centered">Array Methods</h2> <div class="dropdown-container"> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-60"> Filter Method <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-60" class="dropdown-menu"> <p>If true, keep in the array if false, filter it out</p> <pre><code class="lang-js">//Non destructive
+  //Returns a new array with new variable
+  const scores = [10, 30, 15, 25, 50, 40, 5];
+  
+  //only show scores greater than 20
+  const highScores = scores.filter(score => score > 20);
+  
+  console.log(highScores);
+  //result: [30, 25, 50, 40]
+  
+  //non-destructive
+  console.log(scores);
+  //result: [10, 30, 15, 25, 50, 40, 5]
+  
+  const users = [
+   {name: 'peter', premium: true},
+   {name: 'james', premium: false},
+   {name: 'rick', premium: false},
+   {name: 'john', premium: true}
+  ];
+  
+  const premiumUsers = users.filter(user => user.premium);
+  
+  console.log(premiumUsers);
+  //result:
+  //0: {name: "peter", premium: true}
+  //1: {name: "john", premium: true}</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-61"> Map Method <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-61" class="dropdown-menu"> <p>Non destructive, creates a new array of updated values</p> <pre><code class="lang-js">const prices = [20, 10, 30, 25, 15, 40, 80, 5];
+  
+  //new array with half price values
+  const salePrices = prices.map(price => price / 2);
+  
+  console.log(salePrices);
+  //result: [10, 5, 15, 12.5, 7.5, 20, 40, 2.5]
+  
+  const products = [
+   {name: 'gold star', price: 20},
+   {name: 'mushroom', price: 40},
+   {name: 'green shells', price: 30},
+   {name: 'banana skin', price: 10},
+   {name: 'red shells', price: 50}
+  ];
+  
+  //if the price is greater than 30
+  //return products with half the price
+  const saleProducts = products.map(product => {
+   if(product.price > 30){
+    return {name: product.name, price: product.price / 2}
+   } else {
+    return product;
+   }
+  });
+  
+  //non-destructive
+  console.log(products, saleProducts);
+  //result: products
+  //0: {name: "gold star", price: 20}
+  //1: {name: "mushroom", price: 40}
+  //2: {name: "green shells", price: 30}
+  //3: {name: "banana skin", price: 10}
+  //4: {name: "red shells", price: 50}
+  
+  //result: salesProducts
+  //0: {name: "gold star", price: 20}
+  //1: {name: "mushroom", price: 20}
+  //2: {name: "green shells", price: 30}
+  //3: {name: "banana skin", price: 10}
+  //4: {name: "red shells", price: 25}</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-62"> Reduce Method <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-62" class="dropdown-menu"> <p>Doesn't necessarily return a new array</p> <pre><code class="lang-js">//Returns the values
+  //acc = accumalate - optional name
+  //curr = current - optional name
+  
+  const scores = [10, 20, 60, 40, 70, 90, 30];
+  
+  const result = scores.reduce((acc, curr) => {
+   if(curr > 50){
+    acc++;
+   }
+    return acc;
+   }, 0);
+  
+  console.log(result);
+  //result: 3 - 3 scores over 50
+  
+  const scores = [
+    {player: 'james', score: 50},
+    {player: 'mary', score: 30},
+    {player: 'hugo', score: 70},
+    {player: 'mary', score: 60},
+    {player: 'james', score: 50},
+    {player: 'mary', score: 40},
+    {player: 'hugo', score: 70},
+    {player: 'mary', score: 10}
+  ];
+  
+  const maryTotal = scores.reduce((acc, curr) => {
+    if(curr.player === 'mary'){
+      acc += curr.score;
+    }
+    return acc;
+  }, 0);
+  
+  console.log(maryTotal);
+  //result: 140 - mary score 30 + 60 + 40 + 10</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-63"> Find Method <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-63" class="dropdown-menu"> <p>Returns the first value and stops</p> <pre><code class="lang-js">const scores = [10, 5, 0, 40, 60, 10, 20, 70];
+  
+  const firstHighScore = scores.find(score => score > 50);
+  
+  console.log(firstHighScore);
+  //result: 60 - first value</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-64"> Sort Method <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-64" class="dropdown-menu"> <p>Alters the array therefore destructive</p> <pre><code class="lang-js">// example 1 - sorting strings
+  
+  const names = ['john', 'paul', 'eric', 'jane', 'sarah'];
+  
+  names.sort();//sorts alphabetically
+  console.log(names);
+  //result: ["eric", "jane", "john", "paul", "sarah"]
+  
+  names.reverse();//reverses names
+  console.log(names);
+  //result: ["sarah", "jane", "eric", "paul", "john"]
+  
+  // example 2 - sorting numbers
+  
+  const scores = [10, 50, 20, 5, 35, 70, 45];
+  
+  scores.sort();
+  console.log(scores);
+  //sorts the numbers low to high but only reads the first number
+  //result: notice the 5 [10, 20, 35, 45, 5, 50, 70]
+  
+  scores.reverse();
+  console.log(scores);
+  //reverses the numbers order as written
+  //result: [70, 50, 5, 45, 35, 20, 10]
+  
+  // example 3 - sorting objects
+  
+  const players = [
+    {name: 'hugo', score: 20},
+    {name: 'mary', score: 10},
+    {name: 'sam', score: 50},
+    {name: 'mike', score: 30},
+    {name: 'tom', score: 70}
+  ];
+  
+  //compares a,b and works out as below
+  //long version
+  //players.sort((b,a) - reverse
+  players.sort((a,b) => {
+    if(a.score > b.score){
+      return -1;
+    } else if (b.score > a.score){
+      return 1;
+    } else {
+      return 0;
+    }
+  });
+  
+  //short version
+  players.sort((a,b) => b.score - a.score);
+  
+  console.log(players);
+  //result:
+  //0: {name: "tom", score: 70}
+  //1: {name: "sam", score: 50}
+  //2: {name: "mike", score: 30}
+  //3: {name: "hugo", score: 20}
+  //4: {name: "mary", score: 10}</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-65"> Chaining Arrays <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-65" class="dropdown-menu"> <p>First Filter, Second Map Filtered results</p> <pre><code class="lang-js">const products = [
+   {name: 'gold star', price: 30},
+   {name: 'green shell', price: 10},
+   {name: 'red shell', price: 40},
+   {name: 'banana skin', price: 5},
+   {name: 'mushroom', price: 50}
+  ];
+  
+  //filter products greater than 20
+  const filtered = products.filter(product => product.price > 20);
+  
+  const promos = filtered.map(product => {
+  return `the ${product.name} is ${product.price / 2} pounds`;
+  });
+  
+  console.log(filtered);
+  //result:
+  //0 : {name: "gold star", price: 30}
+  //1: {name: "red shell", price: 40}
+  //2: {name: "mushroom", price: 50}
+  
+  console.log(promos);
+  //result:
+  //0: "the gold star is 15 pounds"
+  //1: "the red shell is 20 pounds"
+  //2: "the mushroom is 25 pounds"
+  
+  //write neater code
+  const promos = products
+   .filter(product => product.price > 20)
+   .map(product => `the ${product.name} is ${product.price / 2} pounds`);</code></pre> </div> </div> </div> <h2 id="dates" class="centered">Dates</h2> <div class="dropdown-container"> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-70"> Dates <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-70" class="dropdown-menu"> <p> In JavaScript, <strong><em>Date</em></strong> objects manage points in <strong>time</strong>, storing them as the <strong>number of milliseconds</strong> since the <strong>Unix Epoch (January 1, 1970, UTC)</strong>, <em>zero point for computer time</em>. </p> <pre><code class="lang-js">const now = new Date();
+  
+  console.log(now);
+  //result - Thu Jan 07 2021 15:05:14 GMT+0000 (Greenwich Mean Time)
+  
+  console.log(typeof now);
+  //result - object
+  
+  // years, months, days, times
+  console.log('getFullYear:', now.getFullYear());
+  //result - getFullYear: 2021
+  
+  console.log('getMonth (0-based):', now.getMonth());
+  //result - getMonth (0-based): 0
+  
+  console.log('getDate:', now.getDate());
+  //result - getDate: 7
+  
+  console.log('getDay (0-based):', now.getDay());
+  //result - getDay (0-based): 4
+  
+  console.log('getHours:', now.getHours());
+  //result - getHours: 15
+  
+  console.log('getMinutes:', now.getMinutes());
+  //result - getMinutes: 5
+  
+  console.log('getSeconds:', now.getSeconds());
+  //result - getSeconds: 14
+  
+  // timestamps
+  console.log('timestamp:', now.getTime());
+  //result - timestamp: 1610031914135
+  
+  // date strings
+  console.log(now.toDateString());
+  //result - Thu Jan 07 2021
+  
+  console.log(now.toTimeString());
+  //result - 15:05:14 GMT+0000 (Greenwich Mean Time)
+  
+  console.log(now.toLocaleString());
+  //result - 07/01/2021, 15:05:1</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-71"> Timestamps <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-71" class="dropdown-menu"> <p> A <strong>timestamp</strong> is the numeric primitive value that the Date object internally uses to track the time. It is a single, unambiguous value used for calculations and storage. It is defined as the total number of milliseconds elapsed since the <strong>Unix Epoch (January 1, 1970, UTC)</strong>, <em>zero point for computer time</em>. </p> <pre><code class="lang-js">//const before = new Date('02/01/2019 7:30:59');
+  const before = new Date('February 1 2019 7:30:59');
+  const now = new Date();
+  
+  const diff = now.getTime() - before.getTime();
+  //const diff = now - before;
+  
+  console.log(diff);
+  //result - 61028271900
+  
+  const mins = Math.round(diff / 1000 / 60);
+  const hours = Math.round(mins / 60);
+  const days = Math.round(hours / 24);
+  
+  console.log(`the before date was ${mins} mins ago`);
+  //result - the before date was 1017138 mins ago
+  
+  console.log(`the before date was ${hours} hours ago`);
+  //result - the before date was 16952 hours ago
+  
+  console.log(`the before date was ${days} days ago`);
+  //result - the before date was 706 days ago
+  
+  // converting timestamps to dates
+  const timestamp = 1675938474990;
+  console.log(new Date(timestamp));
+  //result - Thu Feb 09 2023 10:27:54 GMT+0000 (Greenwich Mean Time)</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-72"> Date Fns <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-72" class="dropdown-menu"> <p> <strong>date-fns</strong> provides the most comprehensive, yet simple and consistent toolset for manipulating <strong>JavaScript dates</strong> in a <strong>browser</strong> & <strong>Node.js</strong>. </p> <p> <strong>date-fns</strong> is like <a href="https://lodash.com/">lodash</a> for dates. It has <a href="https://date-fns.org/docs/">140+ functions</a> for all occasions. </p> <pre><code class="lang-js">const now = new Date();
+  
+  console.log(dateFns.isToday(now));
+  //result - true
+  
+  //formatting options
+  console.log(dateFns.format(now, 'YYYY'));
+  //result - 2021
+  console.log(dateFns.format(now, 'MMMM'));
+  //result - January
+  console.log(dateFns.format(now, 'dddd'));
+  //result - Thursday
+  console.log(dateFns.format(now, 'Do'));
+  //result - 7th
+  console.log(dateFns.format(now, 'dddd, Do MMMM, YYYY'));
+  //result - Thursday, 7th January, 2021
+  
+  //comparing dates
+  const before = new Date('February 1 2019 12:00:00');
+  
+  console.log(dateFns.distanceInWords(now, before, {addSuffix: true}));
+  //result - almost 2 years ago</code></pre> </div> </div> </div> <h2 id="async" class="centered">Async Javascript</h2> <div class="dropdown-container"> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-80"> Async Javascript <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-80" class="dropdown-menu"> <p>Asynchronous Code in Action</p> <p>Start now and finish later</p> <p>Takes a callback function to send back later</p> <pre><code class="lang-js">//Simulated asynchronous code
+  console.log(1);
+  console.log(2);
+  
+  setTimeout(() => {
+    console.log('callback function fired');
+  }, 2000);
+  
+  console.log(3);
+  console.log(4);
+  
+  //result
+  // 1
+  // 2
+  // 3
+  // 4
+  // callback function fired</code></pre> <h4>Making HTTP Requests (XHR)</h4> <blockquote> <p> Using data from: <a href="https://jsonplaceholder.typicode.com/">JSON Placeholder</a> </p> <p>Free to use fake online REST API for testing and prototyping.</p> </blockquote> <pre><code class="lang-js">//The 4 XHR states are taken from:
+  //https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/readyState
+  
+  //An XHR client exists in one of the following states:
+  //0 UNSENT
+  //The XMLHttpRequest client has been created, but the open() method hasn't been called yet.
+  
+  //1 OPENED
+  // open() method has been invoked. During this state, the request headers can be set using the setRequestHeader() method and the send() method can be called which will initiate the fetch.
+  
+  //2 HEADERS_RECEIVED
+  // send() has been called and the response headers have been received.
+  
+  //3 LOADING
+  // Response's body is being received. If responseType is "text" or empty string, responseText will have the partial text response as it loads.
+  
+  //4 DONE
+  // The fetch operation is complete. This could mean that either the data transfer has been completed successfully or failed.
+  
+  //New request
+  const request = new XMLHttpRequest();
+  
+  //readystatechange
+  request.addEventListener('readystatechange', () => {
+  
+  console.log(request);
+  //part answer:
+  //XMLHttpRequest {onreadystatechange: null, readyState: 1,...
+  //XMLHttpRequest {onreadystatechange: null, readyState: 2,...
+  //XMLHttpRequest {onreadystatechange: null, readyState: 3,...
+  //XMLHttpRequest {onreadystatechange: null, readyState: 4,...
+  
+  //request status
+   if(request.readyState === 4 && request.status === 200){
+   console.log(request.responseText);
+  //part answer:
+  //[
+  //{
+  // "userId": 1,
+  //   "id": 1,
+  //   "title": "delectus aut autem",
+  //   "completed": false
+  // },
+  // {
+  //   "userId": 1,
+  //   "id": 2,
+  //   "title": "quis ut nam facilis et officia qui",
+  //   "completed": false
+  // },...
+  
+    } else if (request.readyState === 4){
+   console.log('could not fetch the data');
+  //part answer - url made invalid
+  //XMLHttpRequest {onreadystatechange: null, readyState: 1,...
+  //XMLHttpRequest {onreadystatechange: null, readyState: 4,...
+  //could not fetch the data
+   }
+  });
+  
+  //open request and send request
+   request.open('GET', 'https://jsonplaceholder.typicode.com/todos/');
+   request.send();</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-81"> Local Data <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-81" class="dropdown-menu"> <p> The term <em>"local data"</em> often refers to data, like a <em>JSON</em> file, that is stored on the user's machine or directly within the client-side script, accessible without needing a network request. </p> <pre><code class="lang-js">//calling local data
+  //json is strings
+  //json must be in double quotes("")
+  //numbers and booleans don't have quotes
+  
+   const getTodos = (callback) => {
+  
+   const request = new XMLHttpRequest();
+  
+   request.addEventListener('readystatechange', () => {
+  
+   if(request.readyState === 4 && request.status === 200){
+   //parse the json strings into javascript objects
+    const data = JSON.parse(request.responseText);
+   //error undefined
+     callback(undefined, data);
+     } else if (request.readyState === 4){
+  //data undefined
+     callback('could not fetch the data', undefined);
+     }
+   });
+  
+  request.open('GET', 'todos.json');
+  request.send();
+  };
+  
+  getTodos((err, data) => {
+   console.log('callback function fired');
+    if(err){
+    console.log(err);
+   } else {
+    console.log(data);
+   }
+  });
+  //err: callback function fired
+  //could not fetch the data
+  
+  //data:
+  //0: {text: "I see Green", author: "Green"}
+  //1: {text: "I see Blue", author: "Blue"}
+  //2: {text: "I see Red", author: "Red"}</code></pre> <pre><code class="lang-json">//Local Data
+  json/blue.json
+  [
+   {"text": "The color Blue", "author": "Blue"},
+   {"text": "Blue Box", "author": "Blue"},
+   {"text": "I see Blue", "author": "Blue"}
+  ]
+  
+  json/green.json
+  [
+   {"text": "The color Green", "author": "Green"},
+   {"text": "Green Box", "author": "Green"},
+   {"text": "I see Green", "author": "Green"}
+  ]
+  
+  json/red.json
+  [
+   {"text": "The color Red", "author": "Red"},
+   {"text": "Red Box", "author": "Red"},
+   {"text": "I see Red", "author": "Red"}
+  ]</code></pre> <pre><code class="lang-js">//Too many callbacks
+  
+  const getTodos = (resource, callback) => {
+  
+  const request = new XMLHttpRequest();
+  
+   request.addEventListener('readystatechange', () => {
+  
+   if(request.readyState === 4 && request.status === 200){
+    const data = JSON.parse(request.responseText);
+     callback(undefined, data);
+    } else if (request.readyState === 4){
+     callback('could not fetch the data', undefined);
+    }
+  });
+  
+  request.open('GET', resource);
+  request.send();
+  };
+  
+  //To many callbacks
+  //after one getTodos returns data, request another, then another
+  
+  getTodos('json/blue.json', (err, data) => {
+   console.log(data);
+  //answer:
+  //0: {text: "The color Blue", author: "Blue"}
+  //1: {text: "Blue Box", author: "Blue"}
+  //2: {text: "I see Blue", author: "Blue"}
+    getTodos('json/green.json', (err, data) => {
+    console.log(data);
+  //answer:
+  //0: {text: "The color Green", author: "Green"}
+  //1: {text: "Green Box", author: "Green"}
+  //2: {text: "I see Green", author: "Green"}
+     getTodos('json/red.json', (err, data) => {
+     console.log(data);
+  //answer:
+  //0: {text: "The color Red", author: "Red"}
+  //1: {text: "Red Box", author: "Red"}
+  //2: {text: "I see Red", author: "Red"}
+    });
+   });
+  });</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-82"> Callback Function <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-82" class="dropdown-menu"> <p> A <strong>callback function</strong> is a function passed as an <strong>argument</strong> to another function, which is then <strong>executed later</strong>, typically after an <strong>asynchronous operation</strong> completes or an event occurs. </p> <pre><code class="lang-js">const getTodos = (callback) => {
+  
+   const request = new XMLHttpRequest();
+  
+   request.addEventListener('readystatechange', () => {
+  
+   if(request.readyState === 4 && request.status === 200){
+    callback(undefined, request.responseText);
+    } else if (request.readyState === 4){
+    callback('could not fetch the data', undefined);
+    }
+  });
+  
+   request.open('GET', 'https://jsonplaceholder.typicode.com/todos/');
+   request.send();
+  
+  };
+  
+  console.log(1);
+  console.log(2);
+  
+  //callback function
+  //resolves after 'console.log(4);'
+  getTodos((err, data) => {
+  console.log('callback function fired');
+  
+   if(err){
+   console.log(err);
+   } else {
+   console.log(data);
+   }
+  });
+  
+  console.log(3);
+  console.log(4);
+  //part answer:
+  //1
+  //2
+  //3
+  //4
+  //callback function fired
+  //[
+  // {
+  // "userId": 1,
+  // "id": 1,
+  // "title": "delectus aut autem",
+  // "completed": false
+  // },...more data available</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-83"> Using promise <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-83" class="dropdown-menu"> <p> Using a <strong>Promise</strong> instead of a traditional callback function for asynchronous operations is a modern pattern in JavaScript that greatly improves readability and error handling, solving a problem often referred to as <strong>"callback hell."</strong><br> A <strong>Promise</strong> is an object that represents the eventual completion (or failure) of an asynchronous operation and its resulting value. </p> <pre><code class="lang-js">//promise example
+  
+  const getSomething = () => {
+  
+   return new Promise((resolve, reject) => {
+   //do something (fetch data)
+     resolve('some data');
+     reject('some error');
+    });
+  };
+  
+   getSomething().then(data => {
+    console.log('promise resolved:', data);
+  }, err => {
+    console.log('promise rejected:', err);
+  });
+  //answer: promise resolved: some data
+  
+   getSomething().then(data => {
+    console.log('promise resolved:', data);
+  }).catch(err => {
+    console.log('promise rejected:', err);
+  });
+  //answer: promise resolved: some data</code></pre> <pre><code class="lang-js">//Using promise
+  const getTodos = (resource) => {
+  
+   return new Promise((resolve, reject) => {
+   const request = new XMLHttpRequest();
+  
+   request.addEventListener('readystatechange', () => {
+  
+    if(request.readyState === 4 && request.status === 200){
+     const data = JSON.parse(request.responseText);
+      resolve(data);
+      } else if (request.readyState === 4){
+      reject('could not fetch the data');
+      }
+   });
+  
+   request.open('GET', resource);
+   request.send();
+   });
+  };
+  
+  getTodos('json/blue.json').then(data => {
+    console.log('promise resolved:', data);
+  }).catch(err => {
+    console.log('promise rejected:', err);
+  });
+  //answer:
+  //promise resolved:
+  //0: {text: "The color Blue", author: "Blue"}
+  //1: {text: "Blue Box", author: "Blue"}
+  //2: {text: "I see Blue", author: "Blue"}</code></pre> <h4>Chaining Promise</h4> <pre><code class="lang-js">const getTodos = (resource) => {
+  
+   return new Promise((resolve, reject) => {
+   const request = new XMLHttpRequest();
+  
+    request.addEventListener('readystatechange', () => {
+  
+     if(request.readyState === 4 && request.status === 200){
+      const data = JSON.parse(request.responseText);
+       resolve(data);
+       } else if (request.readyState === 4){
+       reject('could not fetch the data');
+       }
+    });
+  
+    request.open('GET', resource);
+    request.send();
+    });
+  };
+  
+  //chaining promise is better than callbacks
+  getTodos('json/blue.json').then(data => {
+    console.log('promise 1 resolved:', data);
+  //answer: promise 1 resolved:
+  //0: {text: "The color Blue", author: "Blue"}
+  //1: {text: "Blue Box", author: "Blue"}
+  //2: {text: "I see Blue", author: "Blue"}
+  
+    return getTodos('json/green.json');
+  }).then(data => {
+    console.log('promise 2 resolved:', data);
+  //answer: promise 2 resolved:
+  //0: {text: "The color Green", author: "Green"}
+  //1: {text: "Green Box", author: "Green"}
+  //2: {text: "I see Green", author: "Green"}
+  
+    return getTodos('json/red.json');
+  }).then(data => {
+    console.log('promise 3 resolved:', data);
+  //answer: promise 3 resolved:
+  //0: {text: "The color Red", author: "Red"}
+  //1: {text: "Red Box", author: "Red"}
+  //2: {text: "I see Red", author: "Red"}
+  
+  }).catch(err => {
+    console.log('promise rejected:', err);
+  //answer: if return getTodos('json/greeneee.json');
+  //promise 1 resolved:
+  //0: {text: "The color Blue", author: "Blue"}
+  //1: {text: "Blue Box", author: "Blue"}
+  //2: {text: "I see Blue", author: "Blue"}
+  //promise rejected: could not fetch the data</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-84"> Fetch API <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-84" class="dropdown-menu"> <p> A newer way of calling data, "fetch API", built into javascript much simpler and quicker. </p> <pre><code class="lang-js">//fetch API
+  
+  fetch('json/blue.json').then(response => {
+   console.log(response);
+  //answer: Response {type: "basic", url: "https://howardlucas.co.uk/json/blue.json", redirected: false, status: 200, ok: true, …}
+  
+   return response.json();
+    }).then(data => {
+    console.log(data);
+  //0: {text: "The color Blue", author: "Blue"}
+  //1: {text: "Blue Box", author: "Blue"}
+  //2: {text: "I see Blue", author: "Blue"}
+  
+    }).catch(err => {
+    console.log(err);
+  //answer: if fetch('json/blueeee.json')...
+  //Response {type: "basic", url: "https://howardlucas.co.uk/json/blueeee.json", redirected: false, status: 404, ok: false, …}
+  //SyntaxError: Unexpected token &lt; in JSON at position 0
+  });</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-85"> Async and Await <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-85" class="dropdown-menu"> <p> <strong>async</strong> and <strong>await</strong> keywords simplify working with <strong>Promises</strong>, making asynchronous JavaScript code look and behave like cleaner, sequential <strong>synchronous</strong> code, improving readability. </p> <pre><code class="lang-js">const getTodos = async () => {
+  
+   let response = await fetch('json/blue.json');
+  
+   if(response.status !== 200){
+   //new error
+   throw new Error('cannot fetch the data');
+    }
+  
+  //parses json file
+   let data = await response.json();
+    return data;
+  };
+  
+  getTodos()
+   .then(data => console.log('resolved:', data))
+  //answer: resolved:
+  //0: {text: "The color Blue", author: "Blue"}
+  //1: {text: "Blue Box", author: "Blue"}
+  //2: {text: "I see Blue", author: "Blue"}
+  
+   .catch(err => console.log('rejected:', err.message));
+  //answer: if let response = await fetch('json/blueee.json');
+  //rejected: cannot fetch the data</code></pre> </div> </div> </div> <h2 id="local" class="centered">Local Storage</h2> <div class="dropdown-container"> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-90"> Local Storage <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-90" class="dropdown-menu"> <p> <strong>Local Storage</strong> in JavaScript allows websites to store <strong>key-value data</strong> persistently and locally within the user's <strong>web browser</strong> with no expiration date, unlike session storage. </p> <pre><code class="lang-js">localStorage.setItem('name', 'peter');
+  localStorage.setItem('age', '50');
+  
+  //get data from local storage
+  let name = localStorage.getItem('name');
+  let age = localStorage.getItem('age');
+  
+  console.log(name, age);
+  //result - peter 50
+  
+  //deleting data from local storage
+  localStorage.removeItem('name');
+  
+  //clear all
+  localStorage.clear();
+  
+  name = localStorage.getItem('name');
+  age = localStorage.getItem('age');
+  
+  console.log(name, age);
+  //null null
+  
+  //Arrays
+  const todos = [
+   {text: 'I see blue', author: 'blue'},
+   {text: 'I see green', author: 'green'},
+   {text: 'I see red', author: 'red'}
+  ];
+  
+  //Turn to json files stored as strings
+  console.log(JSON.stringify(todos));
+  //answer: [{"text":"I see blue","author":"blue"},{"text":"I see green","author":"green"},{"text":"I see red","author":"red"}]
+  
+  localStorage.setItem('todos', JSON.stringify(todos));
+  
+  const stored = localStorage.getItem('todos');
+  console.log(stored);
+  //answer: [{"text":"I see blue","author":"blue"},{"text":"I see green","author":"green"},{"text":"I see red","author":"red"}]
+  
+  //Parse the json file
+  console.log(JSON.parse(stored));
+  //answer:
+  //0: {text: "I see blue", author: "blue"}
+  //1: {text: "I see green", author: "green"}
+  //2: {text: "I see red", author: "red"}</code></pre> </div> </div> </div> <h2 id="object-orientated" class="centered">Object Orientated Javascript</h2> <div class="dropdown-container"> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-100"> Object Literal Recap <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-100" class="dropdown-menu"> <p> An <strong>object literal</strong> is a concise way to create a JavaScript object using <strong>curly braces</strong> <strong>{}</strong> to define a list of <strong>key-value pairs</strong> (properties and methods) immediately at declaration. </p> <pre><code class="lang-js">const userOne = {
+   username: 'peter',
+   email: 'peter@me.com',
+   login(){
+    console.log('the user logged in');
+    },
+   logout(){
+    console.log('the user logged out');
+   }
+  };
+  
+  console.log(userOne.email, userOne.username);
+  userOne.login();
+  userOne.logout();
+  //answer: peter@me.com peter
+  //the user logged in
+  //the user logged out
+  
+  const userTwo = {
+   username: 'john',
+   email: 'john@me.com',
+   login(){
+    console.log('the user logged in');
+   },
+   logout(){
+    console.log('the user logged out');
+   }
+  };
+  
+  console.log(userTwo.email, userTwo.username);
+  userTwo.login();
+  //answer: john@me.com john
+  //the user logged in
+  
+  //see if we can make a new User?
+  const userThree = new User('frank', 'frank@me.com');
+  
+  console.log(userThree.email, userThree.name);
+  //answer: error: User is not defined
+  //enter Classes</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-101"> Classes <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-101" class="dropdown-menu"> <p> <strong>JavaScript classes</strong> are templates for creating <strong>objects</strong>, providing a cleaner, more structured, <strong>syntactic sugar</strong> way to implement object-oriented programming with constructors, methods, and inheritance. </p> <pre><code class="lang-js">//Class Constructors
+  class User {
+   constructor(username, email){
+    this.username = username;
+    this.email = email;
+   }
+  }
+  
+  const userOne = new User('peter', 'peter@me.com');
+  const userTwo = new User('john', 'john@me.com');
+  
+  console.log(userOne, userTwo);
+  //answer: returns object User
+  //User {username: "peter", email: "peter@me.com"}
+  //User {username: "john", email: "john@me.com"}
+  //proto__:
+  //constructor: class User
+  
+  // the 'new' keyword
+  // 1 - it creates a new empty object {}
+  // 2 - it binds the value of 'this' to the new empty object
+  // 3 - it calls the constructor function to 'build' the object</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-102"> Class Methods and Method Chaining <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-102" class="dropdown-menu"> <p> <strong>Class methods</strong> are functions inside a class that operate on objects. <strong>Method chaining</strong> lets you call multiple methods on the same object sequentially by having each method return <strong>this</strong>. </p> <pre><code class="lang-js">class User {
+   constructor(username, email){
+    this.username = username;
+    this.email = email;
+    this.score = 0;
+    }
+   login(){
+    console.log(`${this.username} just logged in`);
+     return this;
+    }
+   logout(){
+    console.log(`${this.username} just logged out`);
+     return this;
+    }
+   incScore(){
+    this.score += 1;
+     console.log(`${this.username} has a score of ${this.score}`);
+      return this;
+    }
+  }
+  
+  const userOne = new User('peter', 'peter@me.com');
+  const userTwo = new User('john', 'john@me.com');
+  
+  userOne.login();//answer: peter just logged in
+  userOne.logout();//answer: peter just logged out
+  userTwo.login();//answer: john just logged in
+  userTwo.logout();////answer: john just logged out
+  
+  userTwo.login()//answer: john just logged in
+   .incScore()//answer: john has a score of 1
+   .incScore()//answer: john has a score of 2
+   .logout();//answer: john just logged out
+  
+  userOne.incScore()//answer: peter has a score of 1
+   .incScore()//answer: peter has a score of 2
+   .incScore()//answer: peter has a score of 3</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-103"> Class Inheritance (subclasses) <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-103" class="dropdown-menu"> <p> <strong>Class Inheritance</strong> allows a <strong>subclass</strong> (child) to inherit properties and methods from a <strong>superclass</strong> (parent) using the <strong>extends</strong> keyword, promoting code <strong>reuse</strong> and hierarchical structure. </p> <pre><code class="lang-js">class User {
+   constructor(username, email){
+    this.username = username;
+    this.email = email;
+    this.score = 0;
+   }
+   login(){
+    console.log(`${this.username} just logged in`);
+     return this;
+   }
+   logout(){
+    console.log(`${this.username} just logged out`);
+     return this;
+   }
+   incScore(){
+    this.score += 1;
+     console.log(`${this.username} has a score of ${this.score}`);
+      return this;
+   }
+  }
+  
+  //deleteUser only applies to Admin
+  class Admin extends User {
+   deleteUser(user){
+    users = users.filter(u => u.username !== user.username);
+    return this; // allow method chaining
+   }
+  }
+  
+  const userOne = new User('peter', 'peter@me.com');
+  const userTwo = new User('john', 'john@me.com');
+  const userThree = new Admin('frank', 'frank@me.com');
+  
+  console.log(userOne, userTwo, userThree);
+  //answer: object
+  //User {username: "peter", email: "peter@me.com", score: 0}
+  //User {username: "john", email: "john@me.com", score: 0}
+  //Admin {username: "frank", email: "frank@me.com", score: 0}
+  
+  let users = [userOne, userTwo, userThree];
+  console.log(users);
+  //answer: array, object
+  //[User, User, Admin]
+  //0: User {username: "peter", email: "peter@me.com", score: 0}
+  //1: User {username: "john", email: "john@me.com", score: 0}
+  //2: Admin {username: "frank", email: "frank@me.com", score: 0}
+  
+  userThree.deleteUser(userTwo);
+  console.log(users);
+  //answer: array, object
+  //[User, Admin]
+  //0: User {username: "peter", email: "peter@me.com", score: 0}
+  //1: Admin {username: "frank", email: "frank@me.com", score: 0}</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-104"> Super() <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-104" class="dropdown-menu"> <p> The <strong>super()</strong> keyword is used within a <strong>subclass constructor</strong> to call the <strong>constructor of the parent class (superclass)</strong>, ensuring inherited properties are correctly initialized before the subclass adds its own. </p> <pre><code class="lang-js">class User {
+   constructor(username, email){
+    this.username = username;
+    this.email = email;
+    this.score = 0;
+   }
+   login(){
+    console.log(`${this.username} just logged in`);
+     return this;
+   }
+   logout(){
+    console.log(`${this.username} just logged out`);
+     return this;
+   }
+   incScore(){
+    this.score += 1;
+     console.log(`${this.username} has a score of ${this.score}`);
+      return this;
+   }
+  }
+  
+  class Admin extends User {
+   constructor(username, email, title){
+    super(username, email);
+    this.title = title;
+   }
+   deleteUser(user){
+    users = users.filter(u => u.username !== user.username);
+    return this; // allow method chaining
+   }
+  }
+  
+  const userOne = new User('peter', 'peter@me.com');
+  const userTwo = new User('john', 'john@me.com');
+  const userThree = new Admin('frank', 'frank@me.com', 'Administrator');
+  
+  console.log(userOne, userThree);
+  //answer:
+  //User {username: "peter", email: "peter@me.com", score: 0}
+  //__proto__: Object
+  //constructor: class User
+  //incScore: ƒ incScore()
+  //login: ƒ login()
+  //logout: ƒ logout()
+  
+  //Admin {username: "frank", email: "frank@me.com", score: 0, title: "Administrator"}
+  //proto__: User
+  //constructor: class Admin
+  //deleteUser: deleteUser(user){ users = users.filter(u => {…}
+  //__proto__: Object
+  //constructor: class User
+  //incScore: ƒ incScore()
+  //login: ƒ login()
+  //logout: ƒ logout()</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-105"> Constructors (under the hood) <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-105" class="dropdown-menu"> <p> The <strong>constructor</strong> is a <strong>special method</strong> within a JavaScript class that is automatically called <strong>exactly once</strong> when you create a new object instance of that class using the <strong>new</strong> keyword.<br> Its primary purpose is to <strong>initialize</strong> the new object by setting up its initial <strong>properties</strong> (instance variables) and performing any necessary setup tasks. </p> <pre><code class="lang-js">//How constructors work
+  class Pet {
+  // The constructor runs when 'new Pet(...)' is called
+   constructor(name, species) {
+   // 1. Assign the received arguments to properties of the new object
+     this.name = name;
+     this.species = species;
+   // 2. You can also set default properties
+      this.isAsleep = false;
+  }
+  
+  // Other methods...
+   sleep() {
+    this.isAsleep = true;
+   }
+  }
+  
+  // When 'new Pet()' is called, the constructor runs with "Waffles" and "Dog"
+  const myPet = new Pet("Waffles", "Dog");
+  
+  console.log(myPet.name);     // Output: Waffles
+  console.log(myPet.isAsleep); // Output: false
+  
+  //A class can have only one constructor. If you try to define more than one, JavaScript will throw an error.
+  //If you don't define a constructor, JavaScript automatically supplies a default, empty one for you.
+  //The constructor cannot explicitly return a value. It implicitly returns the newly created object instance (this).
+  //In a subclass (child class), if you define a constructor, you must call super() first before using this. This ensures the parent class's constructor runs to initialize inherited properties.
+  
+  //Think of the constructor as the factory floor for a specific model of car (the class). It takes the specific options you ordered (the arguments) and puts them onto the car's frame (the this object) before the car is ready to leave the lot.</code></pre> <h3>Under the Hood</h3> <pre><code class="lang-js">//Class
+  class User {
+   constructor(username){
+    this.username = username;
+   }
+  }
+  
+  //constructor functions
+  function User(username, email){
+   this.username = username;
+   this.email = email;
+   this.login = function(){
+    console.log(`${this.username} has logged in`);
+   };
+  }
+  
+  const userOne = new User('peter', 'peter@me.com');
+  const userTwo = new User('john', 'john@me.com');
+  
+  console.log(userOne, userTwo);
+  userOne.login();
+  //answer:
+  //User {username: "peter", email: "peter@me.com", login: ƒ}
+  //User {username: "john", email: "john@me.com", login: ƒ}
+  //peter has logged in
+  
+  //recap
+  // the 'new' keyword
+  // 1 - it creates a new empty object {}
+  // 2 - it binds the value of 'this' to the new empty object
+  // 3 - it calls the constructor function to 'build' the object</code></pre> <h4>Prototype Model</h4> <pre><code class="lang-js">function User(username, email){
+   this.username = username;
+   this.email = email;
+  }
+  
+  User.prototype.login = function(){
+   console.log(`${this.username} has logged in`);
+   return this;
+  };
+  
+  User.prototype.logout = function(){
+   console.log(`${this.username} has logged out`);
+   return this;
+  };
+  
+  const userOne = new User('peter', 'peter@me.com');
+  const userTwo = new User('john', 'john@me.com');
+  
+  console.log(userOne);
+  //answer:
+  //User {username: "peter", email: "peter@me.com"}
+  //__proto__: Object
+  // login: ƒ ()
+  // logout: ƒ ()
+  // constructor: ƒ User(username, email)
+  // __proto__: Object
+  
+  userOne.login().logout();
+  //answer:
+  //peter has logged in
+  //peter has logged out</code></pre> <h4>Prototype Inheritance</h4> <pre><code class="lang-js">function User(username, email){
+   this.username = username;
+   this.email = email;
+  }
+  
+  User.prototype.login = function(){
+   console.log(`${this.username} has logged in`);
+   return this;
+  };
+  
+  User.prototype.logout = function(){
+   console.log(`${this.username} has logged out`);
+   return this;
+  };
+  
+  //admin
+  function Admin(username, email){
+   User.call(this, username, email);
+  }
+  
+  Admin.prototype = Object.create(User.prototype);
+  
+  Admin.prototype.deleteUser = function(user){
+  //delete the user
+  };
+  
+  const userOne = new User('peter', 'peter@me.com');
+  const userTwo = new User('john', 'john@me.com');
+  const userThree = new Admin('frank', 'frank@me.com');
+  
+  console.log(userOne, userThree);
+  //answer:
+  //User {username: "peter", email: "peter@me.com"}
+  //__proto__: Object
+  //login: ƒ ()
+  //logout: ƒ ()
+  //constructor: ƒ User(username, email)
+  //__proto__: Object
+  
+  //Admin {username: "frank", email: "frank@me.com"}
+  //_proto__: User
+  //deleteUser: ƒ (user)
+  //__proto__: Object
+  //login: ƒ ()
+  //logout: ƒ ()
+  //constructor: ƒ User(username, email)
+  //__proto__: Object</code></pre> </div> </div> </div> <h2 id="es6-extras" class="centered">ES6 Extras</h2> <div class="dropdown-container"> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-200"> Rest Parameters <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-200" class="dropdown-menu"> <p> <strong>Rest parameters</strong> in modern JavaScript provide a clean way to handle an <strong>indefinite number of arguments</strong> passed to a function. <br> A rest parameter is denoted by three dots (...) followed by a parameter name (e.g., <strong>...args</strong>). It gathers any remaining, unassigned arguments into a single, standard <strong>JavaScript array</strong>. </p> <pre><code class="lang-js">//if we don't know how many different parameters there is use rest parameter (...parameter)
+  const double = (...nums) => {
+   console.log(nums);
+  //answer: [1, 3, 5, 7, 2, 4, 6, 8]
+   return nums.map(num => num*2);//double the numbers - const result
+  };
+  
+  const result = double(1,3,5,7,2,4,6,8);
+  console.log(result);
+  //answer: [2, 6, 10, 14, 4, 8, 12, 16]
+  
+  //spread syntax (arrays)
+  //spread works opposite to rest parameter
+  //use to spread out the array into individual components
+  const people = ['fred', 'john', 'michael'];
+  const members = ['hugo', 'len', ...people];
+  console.log(members);
+  //answer: ["hugo", "len", "fred", "john", "michael"]
+  
+  //spread syntax (objects)
+  const person = { name: 'fred', age: 30, job: 'baker' };
+  const personClone = { ...person, location: 'manchester' };
+  console.log(person, personClone);
+  //answer:
+  //{name: "fred", age: 30, job: "baker"}
+  //{name: "fred", age: 30, job: "baker", location: "manchester"}</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-201"> Sets <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-201" class="dropdown-menu"> <p> A <strong>Set</strong> is a built-in object in modern JavaScript that lets you store <strong>unique values</strong> of any type, whether primitive values or object references. </p> <p> <strong>Key Characteristics</strong><br> <strong>Uniqueness:</strong> The most defining feature of a Set is that it cannot contain duplicate values. If you try to add an element that already exists, the addition is ignored.<br> <strong>No Order:</strong> Elements in a Set do not have indexes and are not guaranteed to be stored in the order they were inserted.<br> <strong>Iterable:</strong> Sets are iterable, meaning you can loop through their elements using for...of loops. </p> <pre><code class="lang-js">//you create a Set using the new Set() constructor and add items using the .add() method.
+  
+  const uniqueNumbers = new Set();
+   uniqueNumbers.add(10);
+   uniqueNumbers.add(20);
+   uniqueNumbers.add(10); // This is ignored because 10 is already present
+  
+  console.log(uniqueNumbers.size); // Output: 2
+  
+  console.log(uniqueNumbers.has(20)); // Check for existence: true
+  uniqueNumbers.delete(10);        // Remove an element
+  
+  //Sets are commonly used for quickly removing duplicates from an array:
+  
+  const colors = ["Red", "Blue", "Red", "Green"];
+  const uniqueColors = [...new Set(colors)]; // Converts the Set back into an Array
+  
+  console.log(uniqueColors); // Output: ["Red", "Blue", "Green"]
+  
+  //more examples
+  const namesArray = ['fred', 'peter', 'fred', 'len'];
+  console.log(namesArray);
+  //answer: ["fred", "peter", "fred", "len"] - normal array
+  
+  //new Set
+  const namesSet = new Set(['fred', 'john', 'fred', 'michael']);
+  console.log(namesSet);
+  //answer: set(3) {"fred", "john", "michael"} //no duplicates
+  // or use const namesSet = new Set(namesArray);
+  //answer: set(3) {"fred", "peter", "len"} //no duplicates
+  
+  //1 - const uniqueNames = [...namesSet];
+  2 - const uniqueNames = [...new Set(namesArray)];
+  console.log(uniqueNames);
+  //answer: (3) ["fred", "john", "michael"] - 1 - const uniqueNames
+  //answer: (3) ["fred", "peter", "len"] - 2 - const uniqueNames
+  
+  //set methods - chainable
+  const ages = new Set();
+  ages.add(20);
+  ages.add(25).add(30);
+  ages.add(25);//no dulicates
+  console.log(ages, ages.size);//.size like .length
+  //answer: {20, 25, 30} 3
+  
+  //remove 30
+  ages.delete(30)
+  console.log(ages.has(30), ages.has(20));//.has - boolean
+  //answer: false true
+  
+  //clear the set
+  ages.clear();
+  console.log(ages);
+  //answer: {}
+  
+  const people = new Set([
+   {name: 'fred', age: 30},
+   {name: 'luc', age: 29},
+   {name: 'martin', age: 32}
+  ]);
+  
+  people.forEach(person => {
+   console.log(person.name, person.age);
+  });
+  //answer:
+  //fred 30
+  //luc 29
+  //martin 32</code></pre> </div> </div> <div class="dropdown"> <div class="dropdown-header" data-target="#dropdown-menu-202"> Symbols <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path d="M7 10l5 5 5-5z"/> </svg> </div> <div id="dropdown-menu-202" class="dropdown-menu"> <p> A <strong>Symbol</strong> is a primitive data type introduced in ECMAScript 6 (ES6) that serves as a unique and immutable identifier. Symbols are primarily used to create <strong>unique object property keys</strong> that are guaranteed not to clash with any other keys. </p> <p> <strong>Key Characteristics</strong><br> <strong>Uniqueness:</strong> Even if you create two Symbols with the same description, they are never equal to each other.<br> <strong>Immutability:</strong> Once a Symbol is created, it cannot be changed. <br> <strong>Non-Enumerable:</strong> Symbols are <strong>not automatically included</strong> when iterating over an object's properties using <strong>for...in</strong> loops or methods like <strong>Object.keys()</strong>. They are intentionally <strong>hidden</strong> from standard property enumeration.<br> </p> <pre><code class="lang-js">//uniqueness
+  const sym1 = Symbol('id');
+  const sym2 = Symbol('id');
+  console.log(sym1 === sym2); // Output: false
+  
+  const person = {};
+  
+  person.age = 30;
+  person['belt'] = 'black';//overwrites can only have one belt property
+  person['belt'] = 'orange';
+  
+  person[symbolOne] = 'john';
+  person[symbolTwo] = 'frank';
+  
+  console.log(person);
+  //answer: {age: 30, belt: "orange", Symbol(a generic name): "john", Symbol(a generic name): "frank"}
+  
+  console.log(person[symbolOne], person[symbolTwo]);
+  //answer: john frank</code></pre> </div> </div> </div> </div> <div class="related-post-wrap"> <h2>Similar Cheat Sheets</h2> <div class="related-wrap"></div> </div> </div> <footer class="footer"> <div class="footer-inner-post"> <p class="third"> <a href="/cheat-sheets/cheat-sheets.html">Cheat Sheets</a> </p> <p class="third"> &copy;2025 <a href="/">Phone1<sup>st</sup></a> . <a id="contactLink" href="/contact.html">Contact</a> . <a id="privacyLink" href="/privacy.html">Privacy</a> </p> <a id="topBtn" href="#top" class="top"> <svg class="arrow-up" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="#E71F3F" fill="none"> <path d="M12 4l-8 8h6v8h4v-8h6z"/> </svg></a> </div> </footer> <div class="modal" id="contactModal"> <div class="modal-content"> <div class="modal-header"> <h2>Contact Us</h2> <button class="modal-close-btn" id="closeModalBtn">&times;</button> </div> <form id="contactForm"> <div class="form-group" id="nameGroup"> <label for="name">Name</label> <input id="name" name="name" required placeholder="Your Name"> <div class="error-message" id="nameError">Name is required.</div> </div> <div class="form-group" id="emailGroup"> <label for="email">Email</label> <input type="email" id="email" name="email" required placeholder="you@example.com"> <div class="error-message" id="emailError"> Please enter a valid email address. </div> </div> <div class="form-group" id="messageGroup"> <label for="message">Message</label> <textarea id="message" name="message" rows="5" required placeholder="Your message..."></textarea> <div class="error-message" id="messageError"> A message of at least 15 characters. </div> </div> <button type="submit" class="submit-btn">Send Message</button> </form> </div> </div> <div id="messageBox"></div> <div class="modal" id="privacyModal"> <div class="modal-content"> <div class="modal-header"> <h2>Privacy Policy</h2> <button class="modal-close-btn" id="closePrivacyBtn">&times;</button> </div> <div class="modal-body"> <h3>Information We Collect</h3> <p> We collect information you provide directly to us through our contact form, including your name and email address. </p> <h3>How We Use Your Information</h3> <p>We use the information we collect to:</p> <ul> <li>Respond to your inquiries and communications</li> <li>Provide and maintain our services</li> <li>Improve our website and user experience</li> </ul> <h3>Data Protection</h3> <p> We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, modification, or destruction. </p> <h3>Contact Us</h3> <p> If you have any questions about this Privacy Policy, please contact us using the contact form on this website. </p> <p class="third">Last updated: September 2025</p> </div> </div> </div> </div> <script> const linkTitle = 'Modern Javascript'
+   const cat = 'code' </script> <script src="../../js/highlight.js"></script> <script src="../../js/app.js"></script> <script src="../../js/modal.js"></script> <script src="../../js/contact.js"></script> <script src="js/links.js"></script> <script src="js/related-link.js"></script> <script src="js/dropdowns.js"></script> </body> </html>

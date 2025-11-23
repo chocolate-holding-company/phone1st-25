@@ -1,0 +1,503 @@
+<!-- Async Javascript -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-80">
+  Async Javascript
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-80" class="dropdown-menu">
+  <p>Asynchronous Code in Action</p>
+  <p>Start now and finish later</p>
+  <p>Takes a callback function to send back later</p>
+  <pre><code class="lang-js">//Simulated asynchronous code
+console.log(1);
+console.log(2);
+
+setTimeout(() => {
+  console.log('callback function fired');
+}, 2000);
+
+console.log(3);
+console.log(4);
+
+//result
+// 1
+// 2
+// 3
+// 4
+// callback function fired</code></pre>
+
+  <h4>Making HTTP Requests (XHR)</h4>
+
+  <blockquote>
+   <p>
+    Using data from:
+    <a href="https://jsonplaceholder.typicode.com/">JSON Placeholder</a>
+   </p>
+   <p>Free to use fake online REST API for testing and prototyping.</p>
+  </blockquote>
+
+  <pre><code class="lang-js">//The 4 XHR states are taken from:
+//https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/readyState
+
+//An XHR client exists in one of the following states:
+//0 UNSENT
+//The XMLHttpRequest client has been created, but the open() method hasn't been called yet.
+
+//1 OPENED
+// open() method has been invoked. During this state, the request headers can be set using the setRequestHeader() method and the send() method can be called which will initiate the fetch.
+
+//2 HEADERS_RECEIVED
+// send() has been called and the response headers have been received.
+
+//3 LOADING
+// Response's body is being received. If responseType is "text" or empty string, responseText will have the partial text response as it loads.
+
+//4 DONE
+// The fetch operation is complete. This could mean that either the data transfer has been completed successfully or failed.
+
+//New request
+const request = new XMLHttpRequest();
+
+//readystatechange
+request.addEventListener('readystatechange', () => {
+
+console.log(request);
+//part answer:
+//XMLHttpRequest {onreadystatechange: null, readyState: 1,...
+//XMLHttpRequest {onreadystatechange: null, readyState: 2,...
+//XMLHttpRequest {onreadystatechange: null, readyState: 3,...
+//XMLHttpRequest {onreadystatechange: null, readyState: 4,...
+
+//request status
+ if(request.readyState === 4 && request.status === 200){
+ console.log(request.responseText);
+//part answer:
+//[
+//{
+// "userId": 1,
+//   "id": 1,
+//   "title": "delectus aut autem",
+//   "completed": false
+// },
+// {
+//   "userId": 1,
+//   "id": 2,
+//   "title": "quis ut nam facilis et officia qui",
+//   "completed": false
+// },...
+
+  } else if (request.readyState === 4){
+ console.log('could not fetch the data');
+//part answer - url made invalid
+//XMLHttpRequest {onreadystatechange: null, readyState: 1,...
+//XMLHttpRequest {onreadystatechange: null, readyState: 4,...
+//could not fetch the data
+ }
+});
+
+//open request and send request
+ request.open('GET', 'https://jsonplaceholder.typicode.com/todos/');
+ request.send();</code></pre>
+ </div>
+</div>
+
+<!-- Local Data -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-81">
+  Local Data
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-81" class="dropdown-menu">
+  <p>
+   The term <em>"local data"</em> often refers to data, like a
+   <em>JSON</em> file, that is stored on the user's machine or directly within
+   the client-side script, accessible without needing a network request.
+  </p>
+  <pre><code class="lang-js">//calling local data
+//json is strings
+//json must be in double quotes("")
+//numbers and booleans don't have quotes
+
+ const getTodos = (callback) => {
+
+ const request = new XMLHttpRequest();
+
+ request.addEventListener('readystatechange', () => {
+
+ if(request.readyState === 4 && request.status === 200){
+ //parse the json strings into javascript objects
+  const data = JSON.parse(request.responseText);
+ //error undefined
+   callback(undefined, data);
+   } else if (request.readyState === 4){
+//data undefined
+   callback('could not fetch the data', undefined);
+   }
+ });
+
+request.open('GET', 'todos.json');
+request.send();
+};
+
+getTodos((err, data) => {
+ console.log('callback function fired');
+  if(err){
+  console.log(err);
+ } else {
+  console.log(data);
+ }
+});
+//err: callback function fired
+//could not fetch the data
+
+//data:
+//0: {text: "I see Green", author: "Green"}
+//1: {text: "I see Blue", author: "Blue"}
+//2: {text: "I see Red", author: "Red"}</code></pre>
+
+  <pre><code class="lang-json">//Local Data
+json/blue.json
+[
+ {"text": "The color Blue", "author": "Blue"},
+ {"text": "Blue Box", "author": "Blue"},
+ {"text": "I see Blue", "author": "Blue"}
+]
+
+json/green.json
+[
+ {"text": "The color Green", "author": "Green"},
+ {"text": "Green Box", "author": "Green"},
+ {"text": "I see Green", "author": "Green"}
+]
+
+json/red.json
+[
+ {"text": "The color Red", "author": "Red"},
+ {"text": "Red Box", "author": "Red"},
+ {"text": "I see Red", "author": "Red"}
+]</code></pre>
+
+  <pre><code class="lang-js">//Too many callbacks
+
+const getTodos = (resource, callback) => {
+
+const request = new XMLHttpRequest();
+
+ request.addEventListener('readystatechange', () => {
+
+ if(request.readyState === 4 && request.status === 200){
+  const data = JSON.parse(request.responseText);
+   callback(undefined, data);
+  } else if (request.readyState === 4){
+   callback('could not fetch the data', undefined);
+  }
+});
+
+request.open('GET', resource);
+request.send();
+};
+
+//To many callbacks
+//after one getTodos returns data, request another, then another
+
+getTodos('json/blue.json', (err, data) => {
+ console.log(data);
+//answer:
+//0: {text: "The color Blue", author: "Blue"}
+//1: {text: "Blue Box", author: "Blue"}
+//2: {text: "I see Blue", author: "Blue"}
+  getTodos('json/green.json', (err, data) => {
+  console.log(data);
+//answer:
+//0: {text: "The color Green", author: "Green"}
+//1: {text: "Green Box", author: "Green"}
+//2: {text: "I see Green", author: "Green"}
+   getTodos('json/red.json', (err, data) => {
+   console.log(data);
+//answer:
+//0: {text: "The color Red", author: "Red"}
+//1: {text: "Red Box", author: "Red"}
+//2: {text: "I see Red", author: "Red"}
+  });
+ });
+});</code></pre>
+ </div>
+</div>
+
+<!-- Callback Function -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-82">
+  Callback Function
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-82" class="dropdown-menu">
+  <p>
+   A <strong>callback function</strong> is a function passed as an
+   <strong>argument</strong> to another function, which is then
+   <strong>executed later</strong>, typically after an
+   <strong>asynchronous operation</strong> completes or an event occurs.
+  </p>
+  <pre><code class="lang-js">const getTodos = (callback) => {
+
+ const request = new XMLHttpRequest();
+
+ request.addEventListener('readystatechange', () => {
+
+ if(request.readyState === 4 && request.status === 200){
+  callback(undefined, request.responseText);
+  } else if (request.readyState === 4){
+  callback('could not fetch the data', undefined);
+  }
+});
+
+ request.open('GET', 'https://jsonplaceholder.typicode.com/todos/');
+ request.send();
+
+};
+
+console.log(1);
+console.log(2);
+
+//callback function
+//resolves after 'console.log(4);'
+getTodos((err, data) => {
+console.log('callback function fired');
+
+ if(err){
+ console.log(err);
+ } else {
+ console.log(data);
+ }
+});
+
+console.log(3);
+console.log(4);
+//part answer:
+//1
+//2
+//3
+//4
+//callback function fired
+//[
+// {
+// "userId": 1,
+// "id": 1,
+// "title": "delectus aut autem",
+// "completed": false
+// },...more data available</code></pre>
+ </div>
+</div>
+
+<!-- Using promise -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-83">
+  Using promise
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-83" class="dropdown-menu">
+  <p>
+   Using a <strong>Promise</strong> instead of a traditional callback function
+   for asynchronous operations is a modern pattern in JavaScript that greatly
+   improves readability and error handling, solving a problem often referred to
+   as <strong>"callback hell."</strong><br />
+   A <strong>Promise</strong> is an object that represents the eventual
+   completion (or failure) of an asynchronous operation and its resulting value.
+  </p>
+  <pre><code class="lang-js">//promise example
+
+const getSomething = () => {
+
+ return new Promise((resolve, reject) => {
+ //do something (fetch data)
+   resolve('some data');
+   reject('some error');
+  });
+};
+
+ getSomething().then(data => {
+  console.log('promise resolved:', data);
+}, err => {
+  console.log('promise rejected:', err);
+});
+//answer: promise resolved: some data
+
+ getSomething().then(data => {
+  console.log('promise resolved:', data);
+}).catch(err => {
+  console.log('promise rejected:', err);
+});
+//answer: promise resolved: some data</code></pre>
+
+  <pre><code class="lang-js">//Using promise
+const getTodos = (resource) => {
+
+ return new Promise((resolve, reject) => {
+ const request = new XMLHttpRequest();
+
+ request.addEventListener('readystatechange', () => {
+
+  if(request.readyState === 4 && request.status === 200){
+   const data = JSON.parse(request.responseText);
+    resolve(data);
+    } else if (request.readyState === 4){
+    reject('could not fetch the data');
+    }
+ });
+
+ request.open('GET', resource);
+ request.send();
+ });
+};
+
+getTodos('json/blue.json').then(data => {
+  console.log('promise resolved:', data);
+}).catch(err => {
+  console.log('promise rejected:', err);
+});
+//answer:
+//promise resolved:
+//0: {text: "The color Blue", author: "Blue"}
+//1: {text: "Blue Box", author: "Blue"}
+//2: {text: "I see Blue", author: "Blue"}</code></pre>
+
+  <h4>Chaining Promise</h4>
+
+  <pre><code class="lang-js">const getTodos = (resource) => {
+
+ return new Promise((resolve, reject) => {
+ const request = new XMLHttpRequest();
+
+  request.addEventListener('readystatechange', () => {
+
+   if(request.readyState === 4 && request.status === 200){
+    const data = JSON.parse(request.responseText);
+     resolve(data);
+     } else if (request.readyState === 4){
+     reject('could not fetch the data');
+     }
+  });
+
+  request.open('GET', resource);
+  request.send();
+  });
+};
+
+//chaining promise is better than callbacks
+getTodos('json/blue.json').then(data => {
+  console.log('promise 1 resolved:', data);
+//answer: promise 1 resolved:
+//0: {text: "The color Blue", author: "Blue"}
+//1: {text: "Blue Box", author: "Blue"}
+//2: {text: "I see Blue", author: "Blue"}
+
+  return getTodos('json/green.json');
+}).then(data => {
+  console.log('promise 2 resolved:', data);
+//answer: promise 2 resolved:
+//0: {text: "The color Green", author: "Green"}
+//1: {text: "Green Box", author: "Green"}
+//2: {text: "I see Green", author: "Green"}
+
+  return getTodos('json/red.json');
+}).then(data => {
+  console.log('promise 3 resolved:', data);
+//answer: promise 3 resolved:
+//0: {text: "The color Red", author: "Red"}
+//1: {text: "Red Box", author: "Red"}
+//2: {text: "I see Red", author: "Red"}
+
+}).catch(err => {
+  console.log('promise rejected:', err);
+//answer: if return getTodos('json/greeneee.json');
+//promise 1 resolved:
+//0: {text: "The color Blue", author: "Blue"}
+//1: {text: "Blue Box", author: "Blue"}
+//2: {text: "I see Blue", author: "Blue"}
+//promise rejected: could not fetch the data</code></pre>
+ </div>
+</div>
+
+<!-- Fetch API -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-84">
+  Fetch API
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-84" class="dropdown-menu">
+  <p>
+   A newer way of calling data, "fetch API", built into javascript much simpler
+   and quicker.
+  </p>
+  <pre><code class="lang-js">//fetch API
+
+fetch('json/blue.json').then(response => {
+ console.log(response);
+//answer: Response {type: "basic", url: "https://howardlucas.co.uk/json/blue.json", redirected: false, status: 200, ok: true, …}
+
+ return response.json();
+  }).then(data => {
+  console.log(data);
+//0: {text: "The color Blue", author: "Blue"}
+//1: {text: "Blue Box", author: "Blue"}
+//2: {text: "I see Blue", author: "Blue"}
+
+  }).catch(err => {
+  console.log(err);
+//answer: if fetch('json/blueeee.json')...
+//Response {type: "basic", url: "https://howardlucas.co.uk/json/blueeee.json", redirected: false, status: 404, ok: false, …}
+//SyntaxError: Unexpected token &lt; in JSON at position 0
+});</code></pre>
+ </div>
+</div>
+
+<!-- Async and Await -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-85">
+  Async and Await
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-85" class="dropdown-menu">
+  <p>
+   <strong>async</strong> and <strong>await</strong> keywords simplify working
+   with <strong>Promises</strong>, making asynchronous JavaScript code look and
+   behave like cleaner, sequential <strong>synchronous</strong> code, improving
+   readability.
+  </p>
+  <pre><code class="lang-js">const getTodos = async () => {
+
+ let response = await fetch('json/blue.json');
+
+ if(response.status !== 200){
+ //new error
+ throw new Error('cannot fetch the data');
+  }
+
+//parses json file
+ let data = await response.json();
+  return data;
+};
+
+getTodos()
+ .then(data => console.log('resolved:', data))
+//answer: resolved:
+//0: {text: "The color Blue", author: "Blue"}
+//1: {text: "Blue Box", author: "Blue"}
+//2: {text: "I see Blue", author: "Blue"}
+
+ .catch(err => console.log('rejected:', err.message));
+//answer: if let response = await fetch('json/blueee.json');
+//rejected: cannot fetch the data</code></pre>
+ </div>
+</div>

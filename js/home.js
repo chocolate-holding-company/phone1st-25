@@ -1,5 +1,9 @@
+window.addEventListener("load", function () {
+ window.scrollTo(0, 0);
+});
+
 document.addEventListener("DOMContentLoaded", () => {
-// Header hide effect
+ // Header hide effect
  const header = document.querySelector(".header");
  const headerHeight = header.offsetHeight;
  let lastScrollY = window.scrollY;

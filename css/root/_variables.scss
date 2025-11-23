@@ -15,7 +15,7 @@ $secondary: calc($font-size / 1.125);
 $third: calc($font-size / 1.255);
 
 // SIZE
-$radius: 0.1875rem;
+$radius: 10px;
 $spacer: 2rem;
 $spacer-large: 4rem;
 $spacer-medium: 3rem;
@@ -30,7 +30,7 @@ $medium-gray: #999;
 $light-gray: #ddd;
 
 // Site colors
-$color-dark: #E71F3F;
+$color-dark: #e71f3f;
 $color-light: $medium-gray;
 $menu-line: $color-light;
 
@@ -45,13 +45,9 @@ $background: $color-light;
 $light-background: color-mix(in srgb, $background, white 65%);
 
 // Informaton colors
-$error-color: #ba221d;
+$error-color: #db4f4a;
 $alert-color: #bd912f;
-$success-color: #3f913a;
-
-// Hamburger colors
-$hamburger: $medium-gray;
-$hamburger-open: $white;
+$success-color: #73bf6f;
 
 // Button
 $button-color: $black;

@@ -30,14 +30,22 @@ const relatedLinks = () => {
 relatedLinks();
 
 const color = document.querySelector(".header-cat");
+const colorLink = document.querySelectorAll(".related-post h3 a");
 
 const color_cat = () => {
  if (cat === "utilities") {
   color.style.background = "linear-gradient(135deg, #7c3aed, #a855f7)";
   color.innerText = "Utilities";
+
+  colorLink.forEach((tlink) => {
+   tlink.style.color = "#a855f7";
+  });
  } else {
   color.style.background = "linear-gradient(135deg, #10b981, #059669)";
   color.innerText = "Code";
+  colorLink.forEach((tlink) => {
+   tlink.style.color = " #059669";
+  });
  }
 };
 

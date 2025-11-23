@@ -21,12 +21,14 @@
 //start to build the stylesheet
 @use "site/utilities";
 @use "site/site";
-@use "site/menu";
+//@use "site/menu";
+@use "site/modal";
 @use "site/post";
 @use "site/categories";
 @use "site/related-posts";
 @use "site/highlight";
 @use "site/contact";
+//@use "site/scss-mixins";
 
 // =============
 // Print styles

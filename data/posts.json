@@ -1,0 +1,52 @@
+{
+ "posts": [
+  {
+   "id": 1,
+   "title": "Command Line Basics",
+   "image": "images/command-header-image.png",
+   "description": "The Command Line is a text based interface that exists on every operating system in some form. By typing commands you can access files, install and manipulate programs and communicate with the computer internal workings.",
+   "category": "Utilities",
+   "link": "/cheat-sheets/command-line-basics.html"
+  },
+  {
+   "id": 2,
+   "title": "Git and GitHub Basics",
+   "image": "images/git-header-image.png",
+   "description": "Git is a distributed version control system that tracks changes in code. GitHub is a web-based platform that uses Git, providing a place to store, manage, and collaborate on code projects.",
+   "category": "Utilities",
+   "link": "/cheat-sheets/git-and-github-basics.html"
+  },
+  {
+   "id": 3,
+   "title": "Markdown Guide",
+   "image": "images/markdown-header-image.png",
+   "description": "Markdown and Multi-Markdown for writing quicker html articles and posts. Easy to pick up as you will see from this article which explains all you need to know to get you started.",
+   "category": "Utilities",
+   "link": "/cheat-sheets/markdown-and-multi-markdown-guide.html"
+  },
+  {
+   "id": 4,
+   "title": "CSS Flexbox",
+   "image": "images/flexbox-header-image.png",
+   "description": "Flexbox is a CSS layout model that provides a more efficient way to lay out, align, and distribute space among items in a container, even when their size is unknown or dynamic.",
+   "category": "Code",
+   "link": "/cheat-sheets/flexbox.html"
+  },
+  {
+   "id": 5,
+   "title": "CSS Flexbox Items",
+   "image": "images/flexbox-item-header-image.png",
+   "description": "Flexbox children are the direct items within a flex container. They can be aligned, ordered, and sized according to the flex container's properties, creating flexible and responsive layouts.",
+   "category": "Code",
+   "link": "/cheat-sheets/flexbox-items.html"
+  },
+  {
+   "id": 6,
+   "title": "Modern Javascript",
+   "image": "images/javascript-header-image.png",
+   "description": "Flexbox children are the direct items within a flex container. They can be aligned, ordered, and sized according to the flex container's properties, creating flexible and responsive layouts.",
+   "category": "Code",
+   "link": "/cheat-sheets/modern-javascript.html"
+  }
+ ]
+}

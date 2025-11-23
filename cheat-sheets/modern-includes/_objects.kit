@@ -1,0 +1,300 @@
+<!-- Object Literals -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-40">
+  Object Literals
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-40" class="dropdown-menu">
+  <p>
+   Objects are variables, that can contain many values. The values are written
+   as name:value pairs (<em>name and value separated by a colon</em>).
+  </p>
+  <p>
+   You define (<em>and create</em>) a JavaScript object with an object literal
+  </p>
+  <p>The name:values pairs in JavaScript objects are called properties</p>
+  <p>
+   Objects can also have methods. Methods are actions that can be performed on
+   objects. Methods are stored in properties as function definitions.
+  </p>
+  <p>
+   In a function definition, <strong>this</strong> refers to the "owner" of the
+   function.
+  </p>
+  <pre><code class="lang-js">//surround objects with curly braces
+//objects contain key value pairs
+//key = name: value = 'fred'
+//place each property on a new line for better reading
+let user = {
+ name: 'fred',//key value pair
+ age: 30,
+ email: 'fred@me.com',
+ location: 'london',
+ blogs: ['all the worlds a stage', 'tomorrow never comes']
+};
+
+console.log(user);
+//answer: name: "fred", age: 30, email: "fred@me.com", location: "london", blogs: Array(2) ['all the worlds a stage', 'tomorrow never comes']
+
+//access properties with dot notation
+console.log(user.name);
+//answer: fred
+
+//change the properties
+user.name = 'john';
+console.log(user.name);
+//answer: john
+
+//access using brackets
+user['name'] = 'eric';
+console.log(user['name']);
+//answer: eric
+
+//brackets advantage is you can use variables which isn't possible with dot notation:
+const key = 'location';
+
+console.log(user[key]);
+//answer: london
+
+console.log(user.key);
+//answer: undefined
+//will not work with dot notation
+
+
+//adding methods
+let user2 = {
+ name: 'fred',//key value pair
+ age: 30,
+ email: 'fred@me.com',
+ location: 'london',
+ blogs: ['all the worlds a stage', 'tomorrow never comes'],
+//Methods
+ login: function() {
+  console.log('user 2 logged in')
+ },
+
+ logout: function() {
+  console.log('user 2 logged out')
+ }
+};//user
+
+//methods are functions on objects
+user2.login();//answer: the user logged in
+user2.logout();//answer: the user logged out
+
+//[this] key word
+//in order to access the blogs array we need to use the [this] key word
+let user3 = {
+ name: 'fred',
+ age: 30,
+ email: 'fred@me.com',
+ location: 'london',
+ blogs: ['all the worlds a stage', 'tomorrow never comes'],
+//Methods
+ login: function() {
+  console.log('user 3 logged in')
+ },
+
+ logout: function() {
+  console.log('user 3 logged out')
+ },
+
+//access the blogs using the [this] keyword
+//arrow function will not work here with [this] keyword use normal function
+ logBlogs: function() {
+ console.log(this.blogs);
+ //answer: ["all the worlds a stage", "tomorrow never comes"]
+
+ //we can list the blogs using an arrow function and the forEach method
+ this.blogs.forEach(blog => {
+  console.log(blog);
+ });
+ }
+};//user3
+
+user3.logBlogs();
+//answer:
+//all the worlds a stage
+//tomorrow never comes
+
+//the [this] keyword is local to the user object
+//logBlogs must be a normal function for the [this] keyword to work
+
+
+//the functions can still be shortened and still allow us to use the [this] keyword inside the functions when using objects
+let user4 = {
+ name: 'fred',
+ age: 30,
+ email: 'fred@me.com',
+ location: 'london',
+ blogs: ['all the worlds a stage', 'tomorrow never comes'],
+ //shorthand
+ login() {
+  console.log('user 4 logged in')
+ },
+
+ logout() {
+  console.log('user 4 logged out')
+ },
+
+ logBlogs() {
+  this.blogs.forEach(blog => {
+   console.log(blog);
+  });
+ }
+};//user4
+
+user4.logBlogs();
+//answer:
+//all the worlds a stage
+//tomorrow never comes
+
+
+//storing objects in arrays
+
+//quick example
+const blogs = [
+{title: 'all the worlds a stage', likes: 30},
+{title: 'tomorrow never comes', likes: 10}
+]
+
+console.log(blogs);
+//answer:
+//0: {title: "all the worlds a stage", likes: 30}
+//1: {title: "tomorrow never comes", likes: 10}
+
+
+//Put the blogs into our user example
+let user5 = {
+ name: 'fred',
+ age: 30,
+ email: 'fred@me.com',
+ location: 'london',
+ //objects in arrays
+ blogs: [
+  {title: 'all the worlds a stage', likes: 30},
+  {title: 'tomorrow never comes', likes: 10}
+ ],
+
+ login() {
+  console.log('user 5 logged in')
+ },
+
+ logout() {
+  console.log('user 5 logged out')
+ },
+
+ logBlogs() {
+  this.blogs.forEach(blog => {
+   console.log(blog.title, blog.likes);
+  });
+ }
+};//user5
+
+user5.logBlogs();
+//answer:
+//all the worlds a stage 30
+//tomorrow never comes 10</code></pre>
+ </div>
+</div>
+
+<!-- Math Object -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-41">
+  Math Object
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-41" class="dropdown-menu">
+  <p>
+   Unlike other objects, the Math object has no constructor. The Math object is
+   static. All methods and properties can be used without creating a Math object
+   first.
+  </p>
+  <pre><code class="lang-js">console.log(Math.PI);
+//answer: 3.141592653589793
+
+console.log(Math.E);
+//answer: 2.718281828459045
+//The E property returns the Euler's number and the base of natural logarithms.
+
+const area = 7.7;
+
+console.log(Math.round(area));
+//answer: 8
+//nearest whole number
+//if const area is 7.3 anwser: 7
+
+console.log(Math.floor(area));
+//answer: 7
+//bottom whole number
+
+console.log(Math.ceil(area));
+//answer: 8
+//top whole number
+
+console.log(Math.trunc(area));
+//answer: 7
+//remove decimal place
+
+
+//random numbers
+
+const random = Math.random();
+
+console.log(random);
+//this answer: 0.5640304369763256
+//different random answer with each refresh
+//random between 0 and 1
+
+console.log(Math.round(random * 100));
+//this answer: 56
+//different random answer with each refresh
+//random between 1 and 100</code></pre>
+ </div>
+</div>
+
+<!-- Primative and Reference Values -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-42">
+  Primative and Reference Values
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-42" class="dropdown-menu">
+  <p>
+   Primitive and Reference values are stored in memory. Primitive values are
+   stored on the <em>Stack</em> and Reference values are stored on the
+   <em>Heap</em>. <strong>Primitive</strong> types include
+   <em>numbers, strings, Booleans, null, undefined</em> and <em>symbols</em>.
+   <strong>Reference</strong> types include
+   <em>all types of objects, object literals, arrays, functions, dates</em> and
+   <em>all other objects</em>
+  </p>
+  <pre><code class="lang-js">//primitive values
+let scoreOne = 50;
+let scoreTwo = scoreOne;
+
+console.log(`scoreOne: ${scoreOne}`, `scoreTwo: ${scoreTwo}`);
+//answer: scoreOne: 50 scoreTwo: 50
+
+scoreOne = 100;
+console.log(`scoreOne: ${scoreOne}`, `scoreTwo: ${scoreTwo}`);
+//answer: scoreOne: 100 scoreTwo: 50
+
+
+//reference values
+userOne = { name: 'mike', age: 30 };
+userTwo = userOne;
+console.log(userOne, userTwo);
+//answer: {name: "mike", age: 30} {name: "mike", age: 30}
+
+userOne.name = 'peter';
+console.log(userOne, userTwo);
+//answer: {name: "peter", age: 30} {name: "peter", age: 30}</code></pre>
+ </div>
+</div>

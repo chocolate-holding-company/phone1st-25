@@ -27,13 +27,13 @@ input:not([type]),
 textarea {
  appearance: none;
  outline: none;
- border: 1px solid color-mix(in srgb, $medium-gray, white 30%);;
+ border: 1px solid color-mix(in srgb, $medium-gray, white 30%);
  transition: border-color $duration $timing;
  background-color: transparent;
 
  &:focus {
   border-width: 2px;
-  box-shadow: 0 $shadow color-mix(in srgb, $medium-gray, white 60%);;
+  box-shadow: 0 $shadow color-mix(in srgb, $medium-gray, white 60%);
  }
 
  &:disabled {
@@ -236,7 +236,7 @@ textarea {
 }
 //flexbox.kit items - two rows
 .flex-item {
-  width: 100%;
+ width: 100%;
  @include center();
  display: flex;
  align-items: flex-start;
@@ -272,14 +272,14 @@ textarea {
 }
 
 @media (min-width: 700px) {
-  .flex-item {
-    width: 85%;
-  }
+ .flex-item {
+  width: 85%;
+ }
  .single-item {
   width: 85%;
   flex-direction: row;
- margin-bottom: $spacer-small;
- justify-content: space-between;
+  margin-bottom: $spacer-small;
+  justify-content: space-between;
  }
 
  .checkbox-wrapper {

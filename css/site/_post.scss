@@ -126,7 +126,23 @@ figure {
 .backtick {
  background-color: #89b350;
 }
-//////////////
+
+//hide the table code for mobile
+.hide-me {
+ @include hidden;
+ @include media(600) {
+  display: block !important;
+  visibility: visible;
+ }
+}
+
+.show-me {
+ @include media(600) {
+  @include hidden;
+ }
+}
+
+//////////////End markdown page
 
 p:has(+ ol),
 p:has(+ ul) {

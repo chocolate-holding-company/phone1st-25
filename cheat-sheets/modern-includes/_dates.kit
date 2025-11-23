@@ -1,0 +1,152 @@
+<!-- Dates -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-70">
+  Dates
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-70" class="dropdown-menu">
+  <p>
+   In JavaScript, <strong><em>Date</em></strong> objects manage points in
+   <strong>time</strong>, storing them as the
+   <strong>number of milliseconds</strong> since the
+   <strong>Unix Epoch (January 1, 1970, UTC)</strong>,
+   <em>zero point for computer time</em>.
+  </p>
+  <pre><code class="lang-js">const now = new Date();
+
+console.log(now);
+//result - Thu Jan 07 2021 15:05:14 GMT+0000 (Greenwich Mean Time)
+
+console.log(typeof now);
+//result - object
+
+// years, months, days, times
+console.log('getFullYear:', now.getFullYear());
+//result - getFullYear: 2021
+
+console.log('getMonth (0-based):', now.getMonth());
+//result - getMonth (0-based): 0
+
+console.log('getDate:', now.getDate());
+//result - getDate: 7
+
+console.log('getDay (0-based):', now.getDay());
+//result - getDay (0-based): 4
+
+console.log('getHours:', now.getHours());
+//result - getHours: 15
+
+console.log('getMinutes:', now.getMinutes());
+//result - getMinutes: 5
+
+console.log('getSeconds:', now.getSeconds());
+//result - getSeconds: 14
+
+// timestamps
+console.log('timestamp:', now.getTime());
+//result - timestamp: 1610031914135
+
+// date strings
+console.log(now.toDateString());
+//result - Thu Jan 07 2021
+
+console.log(now.toTimeString());
+//result - 15:05:14 GMT+0000 (Greenwich Mean Time)
+
+console.log(now.toLocaleString());
+//result - 07/01/2021, 15:05:1</code></pre>
+ </div>
+</div>
+
+<!-- Timestamps -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-71">
+  Timestamps
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-71" class="dropdown-menu">
+  <p>
+   A <strong>timestamp</strong> is the numeric primitive value that the Date
+   object internally uses to track the time. It is a single, unambiguous value
+   used for calculations and storage. It is defined as the total number of
+   milliseconds elapsed since the
+   <strong>Unix Epoch (January 1, 1970, UTC)</strong>,
+   <em>zero point for computer time</em>.
+  </p>
+  <pre><code class="lang-js">//const before = new Date('02/01/2019 7:30:59');
+const before = new Date('February 1 2019 7:30:59');
+const now = new Date();
+
+const diff = now.getTime() - before.getTime();
+//const diff = now - before;
+
+console.log(diff);
+//result - 61028271900
+
+const mins = Math.round(diff / 1000 / 60);
+const hours = Math.round(mins / 60);
+const days = Math.round(hours / 24);
+
+console.log(`the before date was ${mins} mins ago`);
+//result - the before date was 1017138 mins ago
+
+console.log(`the before date was ${hours} hours ago`);
+//result - the before date was 16952 hours ago
+
+console.log(`the before date was ${days} days ago`);
+//result - the before date was 706 days ago
+
+// converting timestamps to dates
+const timestamp = 1675938474990;
+console.log(new Date(timestamp));
+//result - Thu Feb 09 2023 10:27:54 GMT+0000 (Greenwich Mean Time)</code></pre>
+ </div>
+</div>
+
+<!-- Date Fns -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-72">
+  Date Fns
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-72" class="dropdown-menu">
+  <p>
+   <strong>date-fns</strong> provides the most comprehensive, yet simple and
+   consistent toolset for manipulating <strong>JavaScript dates</strong> in a
+   <strong>browser</strong> & <strong>Node.js</strong>.
+  </p>
+  <p>
+   <strong>date-fns</strong> is like
+   <a href="https://lodash.com/">lodash</a> for dates. It has
+   <a href="https://date-fns.org/docs/">140+ functions</a> for all occasions.
+  </p>
+  <pre><code class="lang-js">const now = new Date();
+
+console.log(dateFns.isToday(now));
+//result - true
+
+//formatting options
+console.log(dateFns.format(now, 'YYYY'));
+//result - 2021
+console.log(dateFns.format(now, 'MMMM'));
+//result - January
+console.log(dateFns.format(now, 'dddd'));
+//result - Thursday
+console.log(dateFns.format(now, 'Do'));
+//result - 7th
+console.log(dateFns.format(now, 'dddd, Do MMMM, YYYY'));
+//result - Thursday, 7th January, 2021
+
+//comparing dates
+const before = new Date('February 1 2019 12:00:00');
+
+console.log(dateFns.distanceInWords(now, before, {addSuffix: true}));
+//result - almost 2 years ago</code></pre>
+ </div>
+</div>

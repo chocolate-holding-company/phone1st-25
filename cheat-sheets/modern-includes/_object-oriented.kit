@@ -1,0 +1,461 @@
+<!-- Object Literal Recap -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-100">
+  Object Literal Recap
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-100" class="dropdown-menu">
+  <p>
+   An <strong>object literal</strong> is a concise way to create a JavaScript
+   object using <strong>curly braces</strong> <strong>{}</strong> to define a
+   list of <strong>key-value pairs</strong> (properties and methods) immediately
+   at declaration.
+  </p>
+  <pre><code class="lang-js">const userOne = {
+ username: 'peter',
+ email: 'peter@me.com',
+ login(){
+  console.log('the user logged in');
+  },
+ logout(){
+  console.log('the user logged out');
+ }
+};
+
+console.log(userOne.email, userOne.username);
+userOne.login();
+userOne.logout();
+//answer: peter@me.com peter
+//the user logged in
+//the user logged out
+
+const userTwo = {
+ username: 'john',
+ email: 'john@me.com',
+ login(){
+  console.log('the user logged in');
+ },
+ logout(){
+  console.log('the user logged out');
+ }
+};
+
+console.log(userTwo.email, userTwo.username);
+userTwo.login();
+//answer: john@me.com john
+//the user logged in
+
+//see if we can make a new User?
+const userThree = new User('frank', 'frank@me.com');
+
+console.log(userThree.email, userThree.name);
+//answer: error: User is not defined
+//enter Classes</code></pre>
+ </div>
+</div>
+
+<!-- Classes -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-101">
+  Classes
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-101" class="dropdown-menu">
+  <p>
+   <strong>JavaScript classes</strong> are templates for creating
+   <strong>objects</strong>, providing a cleaner, more structured,
+   <strong>syntactic sugar</strong> way to implement object-oriented programming
+   with constructors, methods, and inheritance.
+  </p>
+  <pre><code class="lang-js">//Class Constructors
+class User {
+ constructor(username, email){
+  this.username = username;
+  this.email = email;
+ }
+}
+
+const userOne = new User('peter', 'peter@me.com');
+const userTwo = new User('john', 'john@me.com');
+
+console.log(userOne, userTwo);
+//answer: returns object User
+//User {username: "peter", email: "peter@me.com"}
+//User {username: "john", email: "john@me.com"}
+//proto__:
+//constructor: class User
+
+// the 'new' keyword
+// 1 - it creates a new empty object {}
+// 2 - it binds the value of 'this' to the new empty object
+// 3 - it calls the constructor function to 'build' the object</code></pre>
+ </div>
+</div>
+
+<!-- Class Methods and Method Chaining -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-102">
+  Class Methods and Method Chaining
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-102" class="dropdown-menu">
+  <p>
+   <strong>Class methods</strong> are functions inside a class that operate on
+   objects. <strong>Method chaining</strong> lets you call multiple methods on
+   the same object sequentially by having each method return
+   <strong>this</strong>.
+  </p>
+  <pre><code class="lang-js">class User {
+ constructor(username, email){
+  this.username = username;
+  this.email = email;
+  this.score = 0;
+  }
+ login(){
+  console.log(`${this.username} just logged in`);
+   return this;
+  }
+ logout(){
+  console.log(`${this.username} just logged out`);
+   return this;
+  }
+ incScore(){
+  this.score += 1;
+   console.log(`${this.username} has a score of ${this.score}`);
+    return this;
+  }
+}
+
+const userOne = new User('peter', 'peter@me.com');
+const userTwo = new User('john', 'john@me.com');
+
+userOne.login();//answer: peter just logged in
+userOne.logout();//answer: peter just logged out
+userTwo.login();//answer: john just logged in
+userTwo.logout();////answer: john just logged out
+
+userTwo.login()//answer: john just logged in
+ .incScore()//answer: john has a score of 1
+ .incScore()//answer: john has a score of 2
+ .logout();//answer: john just logged out
+
+userOne.incScore()//answer: peter has a score of 1
+ .incScore()//answer: peter has a score of 2
+ .incScore()//answer: peter has a score of 3</code></pre>
+ </div>
+</div>
+
+<!-- Class Inheritance (subclasses) -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-103">
+  Class Inheritance (subclasses)
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-103" class="dropdown-menu">
+  <p>
+   <strong>Class Inheritance</strong> allows a <strong>subclass</strong> (child)
+   to inherit properties and methods from a <strong>superclass</strong> (parent)
+   using the <strong>extends</strong> keyword, promoting code
+   <strong>reuse</strong> and hierarchical structure.
+  </p>
+  <pre><code class="lang-js">class User {
+ constructor(username, email){
+  this.username = username;
+  this.email = email;
+  this.score = 0;
+ }
+ login(){
+  console.log(`${this.username} just logged in`);
+   return this;
+ }
+ logout(){
+  console.log(`${this.username} just logged out`);
+   return this;
+ }
+ incScore(){
+  this.score += 1;
+   console.log(`${this.username} has a score of ${this.score}`);
+    return this;
+ }
+}
+
+//deleteUser only applies to Admin
+class Admin extends User {
+ deleteUser(user){
+  users = users.filter(u => u.username !== user.username);
+  return this; // allow method chaining
+ }
+}
+
+const userOne = new User('peter', 'peter@me.com');
+const userTwo = new User('john', 'john@me.com');
+const userThree = new Admin('frank', 'frank@me.com');
+
+console.log(userOne, userTwo, userThree);
+//answer: object
+//User {username: "peter", email: "peter@me.com", score: 0}
+//User {username: "john", email: "john@me.com", score: 0}
+//Admin {username: "frank", email: "frank@me.com", score: 0}
+
+let users = [userOne, userTwo, userThree];
+console.log(users);
+//answer: array, object
+//[User, User, Admin]
+//0: User {username: "peter", email: "peter@me.com", score: 0}
+//1: User {username: "john", email: "john@me.com", score: 0}
+//2: Admin {username: "frank", email: "frank@me.com", score: 0}
+
+userThree.deleteUser(userTwo);
+console.log(users);
+//answer: array, object
+//[User, Admin]
+//0: User {username: "peter", email: "peter@me.com", score: 0}
+//1: Admin {username: "frank", email: "frank@me.com", score: 0}</code></pre>
+ </div>
+</div>
+
+<!-- Super() -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-104">
+  Super()
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-104" class="dropdown-menu">
+  <p>
+   The <strong>super()</strong> keyword is used within a
+   <strong>subclass constructor</strong> to call the
+   <strong>constructor of the parent class (superclass)</strong>, ensuring
+   inherited properties are correctly initialized before the subclass adds its
+   own.
+  </p>
+  <pre><code class="lang-js">class User {
+ constructor(username, email){
+  this.username = username;
+  this.email = email;
+  this.score = 0;
+ }
+ login(){
+  console.log(`${this.username} just logged in`);
+   return this;
+ }
+ logout(){
+  console.log(`${this.username} just logged out`);
+   return this;
+ }
+ incScore(){
+  this.score += 1;
+   console.log(`${this.username} has a score of ${this.score}`);
+    return this;
+ }
+}
+
+class Admin extends User {
+ constructor(username, email, title){
+  super(username, email);
+  this.title = title;
+ }
+ deleteUser(user){
+  users = users.filter(u => u.username !== user.username);
+  return this; // allow method chaining
+ }
+}
+
+const userOne = new User('peter', 'peter@me.com');
+const userTwo = new User('john', 'john@me.com');
+const userThree = new Admin('frank', 'frank@me.com', 'Administrator');
+
+console.log(userOne, userThree);
+//answer:
+//User {username: "peter", email: "peter@me.com", score: 0}
+//__proto__: Object
+//constructor: class User
+//incScore: ƒ incScore()
+//login: ƒ login()
+//logout: ƒ logout()
+
+//Admin {username: "frank", email: "frank@me.com", score: 0, title: "Administrator"}
+//proto__: User
+//constructor: class Admin
+//deleteUser: deleteUser(user){ users = users.filter(u => {…}
+//__proto__: Object
+//constructor: class User
+//incScore: ƒ incScore()
+//login: ƒ login()
+//logout: ƒ logout()</code></pre>
+ </div>
+</div>
+
+<!-- Constructors (under the hood) -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-105">
+  Constructors (under the hood)
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-105" class="dropdown-menu">
+  <p>
+   The <strong>constructor</strong> is a <strong>special method</strong> within
+   a JavaScript class that is automatically called
+   <strong>exactly once</strong> when you create a new object instance of that
+   class using the <strong>new</strong> keyword.<br />
+   Its primary purpose is to
+   <strong>initialize</strong> the new object by setting up its initial
+   <strong>properties</strong> (instance variables) and performing any necessary
+   setup tasks.
+  </p>
+  <pre><code class="lang-js">//How constructors work
+class Pet {
+// The constructor runs when 'new Pet(...)' is called
+ constructor(name, species) {
+ // 1. Assign the received arguments to properties of the new object
+   this.name = name;
+   this.species = species;
+ // 2. You can also set default properties
+    this.isAsleep = false;
+}
+
+// Other methods...
+ sleep() {
+  this.isAsleep = true;
+ }
+}
+
+// When 'new Pet()' is called, the constructor runs with "Waffles" and "Dog"
+const myPet = new Pet("Waffles", "Dog");
+
+console.log(myPet.name);     // Output: Waffles
+console.log(myPet.isAsleep); // Output: false
+
+//A class can have only one constructor. If you try to define more than one, JavaScript will throw an error.
+//If you don't define a constructor, JavaScript automatically supplies a default, empty one for you.
+//The constructor cannot explicitly return a value. It implicitly returns the newly created object instance (this).
+//In a subclass (child class), if you define a constructor, you must call super() first before using this. This ensures the parent class's constructor runs to initialize inherited properties.
+
+//Think of the constructor as the factory floor for a specific model of car (the class). It takes the specific options you ordered (the arguments) and puts them onto the car's frame (the this object) before the car is ready to leave the lot.</code></pre>
+  <h3>Under the Hood</h3>
+  <pre><code class="lang-js">//Class
+class User {
+ constructor(username){
+  this.username = username;
+ }
+}
+
+//constructor functions
+function User(username, email){
+ this.username = username;
+ this.email = email;
+ this.login = function(){
+  console.log(`${this.username} has logged in`);
+ };
+}
+
+const userOne = new User('peter', 'peter@me.com');
+const userTwo = new User('john', 'john@me.com');
+
+console.log(userOne, userTwo);
+userOne.login();
+//answer:
+//User {username: "peter", email: "peter@me.com", login: ƒ}
+//User {username: "john", email: "john@me.com", login: ƒ}
+//peter has logged in
+
+//recap
+// the 'new' keyword
+// 1 - it creates a new empty object {}
+// 2 - it binds the value of 'this' to the new empty object
+// 3 - it calls the constructor function to 'build' the object</code></pre>
+
+  <h4>Prototype Model</h4>
+  <pre><code class="lang-js">function User(username, email){
+ this.username = username;
+ this.email = email;
+}
+
+User.prototype.login = function(){
+ console.log(`${this.username} has logged in`);
+ return this;
+};
+
+User.prototype.logout = function(){
+ console.log(`${this.username} has logged out`);
+ return this;
+};
+
+const userOne = new User('peter', 'peter@me.com');
+const userTwo = new User('john', 'john@me.com');
+
+console.log(userOne);
+//answer:
+//User {username: "peter", email: "peter@me.com"}
+//__proto__: Object
+// login: ƒ ()
+// logout: ƒ ()
+// constructor: ƒ User(username, email)
+// __proto__: Object
+
+userOne.login().logout();
+//answer:
+//peter has logged in
+//peter has logged out</code></pre>
+
+  <h4>Prototype Inheritance</h4>
+  <pre><code class="lang-js">function User(username, email){
+ this.username = username;
+ this.email = email;
+}
+
+User.prototype.login = function(){
+ console.log(`${this.username} has logged in`);
+ return this;
+};
+
+User.prototype.logout = function(){
+ console.log(`${this.username} has logged out`);
+ return this;
+};
+
+//admin
+function Admin(username, email){
+ User.call(this, username, email);
+}
+
+Admin.prototype = Object.create(User.prototype);
+
+Admin.prototype.deleteUser = function(user){
+//delete the user
+};
+
+const userOne = new User('peter', 'peter@me.com');
+const userTwo = new User('john', 'john@me.com');
+const userThree = new Admin('frank', 'frank@me.com');
+
+console.log(userOne, userThree);
+//answer:
+//User {username: "peter", email: "peter@me.com"}
+//__proto__: Object
+//login: ƒ ()
+//logout: ƒ ()
+//constructor: ƒ User(username, email)
+//__proto__: Object
+
+//Admin {username: "frank", email: "frank@me.com"}
+//_proto__: User
+//deleteUser: ƒ (user)
+//__proto__: Object
+//login: ƒ ()
+//logout: ƒ ()
+//constructor: ƒ User(username, email)
+//__proto__: Object</code></pre>
+ </div>
+</div>

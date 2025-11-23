@@ -37,23 +37,26 @@
   font-size: 0.8692502716rem;
   font-weight: 400;
   margin: 0 5px;
-  border: none;
-  border-radius: 4px;
+  border: 2px solid #e71f3f;
+  border-radius: 8px;
   cursor: pointer;
-  background-color: #999;
-  color: white;
+  background-color: transparent;
+  color: #e71f3f;
 }
 
 .filter-btn.active {
-  background-color: #E71F3F;
+  background-color: #e71f3f;
+  color: white;
 }
 
 .filter-btn[data-filter=utilities].active {
   background-color: #7c3aed;
+  border-color: #7c3aed;
 }
 
 .filter-btn[data-filter=code].active {
   background-color: #059669;
+  border-color: #059669;
 }
 
 .utilities {
@@ -71,13 +74,108 @@
   font-weight: 300;
 }
 .index-content a:hover {
-  color: #E71F3F;
+  color: #e71f3f;
 }
 
 .index-content a.utilities {
   color: #7c3aed;
 }
+.index-content a.utilities:hover {
+  color: #e71f3f;
+}
 
 .index-content a.code {
   color: #059669;
+}
+.index-content a.code:hover {
+  color: #e71f3f;
+}
+
+.dropdown-menu {
+  display: none;
+}
+
+/* Class to show the menu */
+.open-menu {
+  display: block;
+}
+
+.dropdown-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dropdown {
+  border: 1px dashed color-mix(in srgb, #999, white 60%);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: rgba(39, 44, 49, 0.06) 8px 8px 10px, rgba(39, 44, 49, 0.03) 1px 3px 8px;
+  transition: all 0.5s ease;
+}
+
+.dropdown-header {
+  color: #e71f3f;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dropdown-header:hover {
+  cursor: pointer;
+}
+
+.dropdown-header.open {
+  background-color: #e71f3f;
+  color: #fff;
+}
+
+.dropdown-menu {
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  padding: 15px 20px;
+}
+
+.dropdown-menu p {
+  margin-bottom: 1rem;
+  font-size: 0.9561752988rem;
+}
+.dropdown-menu pre {
+  margin-bottom: 1rem;
+}
+
+.arrow {
+  width: 25px;
+  height: 25px;
+  fill: #e71f3f;
+  transition: transform 0.3s ease-in-out, fill 0.3s ease-in-out, filter 0.2s ease-in-out;
+  transform-origin: center;
+}
+
+.dropdown-header.open .arrow {
+  fill: #fff;
+}
+
+.dropdown-header.open .arrow {
+  fill: #fff;
+  transform: rotate(180deg);
+}
+
+@media only screen and (min-width: 700px) {
+  .dropdown-header:hover {
+    transition: all 0.7s ease;
+    transform: translate3D(0, -1px, 0) scale(1.02);
+  }
+  .dropdown-menu pre {
+    margin-bottom: 1rem !important;
+  }
+}
+@media only screen and (min-width: 900px) {
+  .dropdown-menu.open-menu {
+    padding: 18px 2rem;
+  }
+  .dropdown-menu p {
+    font-size: 1.0666666667rem;
+  }
 }

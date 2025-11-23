@@ -487,12 +487,13 @@ border-radius: 50rem !important;
 
 <p>Tables are perfect to display structured data in rows and columns. MultiMarkdown supports the generation of tables by using a couple of simple rules alongside the use of the pipe character &#8211; <code>|</code>.</p>
 
-<pre><code class="language-markdown">| First Header  | Second Header | Third Header |
+<pre class="hide-me"><code class="language-markdown">| First Header  | Second Header | Third Header |
 |:------- | :-----------: | -------------------: |
 | First row     | Data          | Very long data entry |
 | Second row    | **Cell**      | *Cell*               |
 | Third row     | Cell that spans across two columns  ||
 </code></pre>
+<img class="show-me" src="../images/screenone.png" alt="table markdown code">
 
 <p class="nearer"><strong>Result</strong></p>
 
@@ -546,13 +547,13 @@ border-radius: 50rem !important;
 
 <p>To align the data cells on the table, you need to introduce a special row right after the headers, that will determine how the following rows &#8211; the data rows &#8211; will be aligned.</p>
 
-<pre><code class="language-markdown">    | Header One | Header Two | Header Three | Header Four |
-    | ---------- | :--------- | :----------: | ----------: |
-    | Default    | Left       | Center       | Right       |
-    | Data       | Data       | Data         | Data        |
-    | 1          | 2          | 3            | 4           |
+<pre class="hide-me"><code class="language-markdown">| Header One | Header Two | Header Three | Header Four |
+| ---------- | :--------- | :----------: | ----------: |
+| Default    | Left       | Center       | Right       |
+| Data       | Data       | Data         | Data        |
+| 1          | 2          | 3            | 4           |
 </code></pre>
-
+<img class="show-me" src="../images/screentwo.png" alt="table structure and alignment markdown code">
 <p class="nearer"><strong>Result</strong></p>
 
 <table>
@@ -602,13 +603,13 @@ border-radius: 50rem !important;
 
 <p>To make a cell span across multiple columns, instead of using a single pipe (<code>|</code>) character to delimit that cell, use the number of pipes corresponding to the columns you wish to span.</p>
 
-<pre><code class="language-markdown">| Column 1 | Column 2 | Column 3 | Column 4 |
+<pre class="hide-me"><code class="language-markdown">| Column 1 | Column 2 | Column 3 | Column 4 |
 | -------- | :------: | -------- | -------- |
 | No span  | Span across three columns    |||
 | Data     | Data                         |||
 | 1        | 2                            |||
 </code></pre>
-
+<img class="show-me" src="../images/screenone.png" alt="table column spanning markdown code">
 <p class="nearer"><strong>Result</strong></p>
 
 <table>

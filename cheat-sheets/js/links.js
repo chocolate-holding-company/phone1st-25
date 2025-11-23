@@ -4,4 +4,5 @@ const cheatLinks = [
  { title: "Markdown and Multi-Markdown Guide", cat: "utilities" },
  { title: "Flexbox", cat: "code" },
  { title: "Flexbox Items", cat: "code" },
+ { title: "Modern Javascript", cat: "code" },
 ];

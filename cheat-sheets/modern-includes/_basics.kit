@@ -1,0 +1,639 @@
+<!-- variables -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-1">
+  Variables
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-1" class="dropdown-menu">
+  <p>
+   A <em>variable</em> is a named storage for data. We can use variables to
+   store data that can be recalled when needed.
+  </p>
+  <pre><code class="lang-js">const points = 100;
+//using const will not allow the variable to be changed
+//only use const if you know you will not need to change the variable
+
+let age = 25;
+//using let allows us to change the variable
+
+age = 30;
+//no need to add the let keyword when changing the same variable
+
+var score = 25;
+//this is the old type of variable but is still valid
+//many developers still use var
+
+//spaces are not allowed in variables
+let myCount = 100; //this is ok
+let my Count = 100; //this isn't ok
+
+//variables can't start with a number
+5mySpace = "100"; //this isn't allowed
+
+//variables can't use keywords that are reserved for javascript
+let const = 100; //this isn't allowed
+
+//use camal-case to make variables clearer
+let mySpace = 'big room'; //this works and looks neater
+let myspace = 'big room'; //this also works
+let MYSPACE = 'big room'; //and so does this
+
+//comments
+//single line comment
+/*This is a
+multi-line
+block comment*/</code></pre>
+ </div>
+</div>
+
+<!-- strings -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-2">
+  Strings
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-2" class="dropdown-menu">
+  <p>
+   Strings are used for storing letters, numbers or other characters even
+   spaces.
+  </p>
+  <pre><code class="lang-js">//you can use single or double quotes
+//mix and match the quotes as long as the inside doesn't match the outside
+let okay = "it's alright";
+let him = "they call him 'Fred'";
+let me = 'they call me "Fred"';
+
+console.log(okay, him, me)
+//result: it's alright they call him 'Fred' they call me "Fred"
+
+//string concatenation (join together)
+let firstName = 'Michael';
+let lastName = 'Cain';
+let fullName = firstName + ' ' + lastName;
+//fullName = firstName space lastName
+
+console.log(fullName);
+//result: Michael Cain
+
+console.log('My name is ' + fullName);
+//result: My name is Michael Cain
+
+//getting individual characters
+//fullName = Michael Cain
+console.log(fullName[2]);
+//result: c
+//javascript starts counting from 0 ie. M=0, i=1, c=2
+
+//fullName = Michael Cain
+console.log(fullName[8]);
+//result: C
+//spaces are included in the count
+
+//string length
+//fullName = Michael Cain
+console.log(fullName.length);
+//result: 12
+//counting starts at 1 and includes spaces</code></pre>
+ </div>
+</div>
+
+<!-- common string methods -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-3">
+  Common String Methods
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-3" class="dropdown-menu">
+  <p>
+   String methods are just functions that belong to a specific object or object
+   type.
+  </p>
+  <pre><code class="lang-js">let fullName = 'Michael Cain';
+
+console.log(fullName.toUpperCase());
+//result: MICHAEL CAIN
+
+let result = fullName.toLocaleLowerCase();
+console.log(result);
+//result: michael cain
+
+
+let email = 'mike@home.co.uk';
+
+//indexOf() - starts count at 0
+let index = email.indexOf('@');
+console.log('index of the @ sign is', index);
+//result: index of the @ sign is 4
+
+//lastIndexOf()
+let result2 = email.lastIndexOf('m');
+console.log(result2);
+//result: 7
+
+//'mike@home.co.uk'
+//slice()
+//count the first parameter from the beginning
+//count the second parameter from the beginning
+let result3 = email.slice(0,5);
+console.log(result3);
+//result: mike@
+
+//slice includes 012/ 34567 /8
+let result4 = email.slice(3,8);
+console.log(result4);
+//result: e@hom
+
+//'mike@home.co.uk'
+//If you omit the second parameter, the method will slice out the rest of the string
+let result5 = email.slice(6);
+console.log(result5);
+//result: ome.co.uk
+
+//negative numbers count from the end
+let result6 = email.slice(-8);
+console.log(result6);
+//result: me.co.uk
+
+let result7 = email.slice(-9,-3);
+console.log(result7);
+//result: ome.co
+
+
+//'mike@home.co.uk'
+//substring() are similar to slice() but they cannot except negative indexes
+//slice includes 0123/ 45678 /9
+let result8 = email.substring(3,9);
+console.log(result8);
+//result: e@home
+
+
+//substr() - starts from 3 + 9
+//includes 012/ 312345678/ 9
+let result9 = email.substr(3,9);
+console.log(result9);
+//result: e@home.co
+
+
+//'mike@home.co.uk'
+//replace()
+let result10 = email.replace('m', 'w');
+console.log(result10);
+//result: wike@home.co.uk
+//replaces the first instance
+
+let result11 = email.replace('e', 'w');
+console.log(result11);
+//result: mikw@home.co.uk
+//only replaces first instance of multi instances
+
+
+//the trim() method removes whitespace from both sides of a string
+let text = "  This is untidy    "
+let result12 = text.trim()
+console.log(result12)
+//result: This is untidy</code></pre>
+ </div>
+</div>
+
+<!-- numbers -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-4">
+  Numbers
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-4" class="dropdown-menu">
+  <p>
+   JavaScript has one Number type that handles both whole numbers and decimals. It uses 64-bit floating-point representation, which means all numbers are treated like decimals internally, and it includes special values like <em>Infinity</em> and <em>NaN</em>.
+  </p>
+  <pre><code class="lang-js">//math operators: +, -, *, /, **, %
+
+// + : Addition
+// - : Subtraction
+// * : Multiplication
+// / : Division
+// ** : Exponentiation (power)
+// % : Modulus (remainder)
+// ++ : Increment
+// -- : Decrement
+
+let radius = 10;
+let pi = 3.14;
+
+let result = radius % 3;
+console.log(result);
+//result: 1
+//10 / 3 = 3 remainder 1
+
+let result2 = pi * radius**2;
+console.log(result2);
+//result: 314
+//3.14 x 10 x 10
+
+// order of operation - B I D M A S
+
+// Brackets
+// Indices
+// Divide
+// Multiply
+// Addition
+// Subtraction
+
+let result3 = 5 * (10 - 3)**2;
+console.log(result3);
+//answer: 245
+
+// How its worked out:
+// Brackets : 10 - 3 = 7
+// Indices : 7 x 7 = 49
+// Multiply : 5 x 49 = 245
+
+//shorthands
+let count = 10;
+
+count = count + 1; //answer 11
+//shorter
+count++; //answer 11
+
+count = count + 10; //answer 20
+//shorter
+count += 10; //answer 20
+count *= 2; //answer 20
+count /= 2; //answer 5
+
+//NaN - not a number
+console.log(5 / 'hello');
+//answer: NaN
+
+
+let result4 = 'the total count is ' + count;
+console.log(result4);
+//answer:the total count is 32
+//sum of all the above count: 10 + 1 + 1 + 10 + 10 x 2 / 2</code></pre>
+ </div>
+</div>
+
+<!-- template strings -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-5">
+  Template Strings
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-5" class="dropdown-menu">
+  <p>
+   Concatenation (join together) or Template string? Below shows examples of
+   both. Both are correct it's your choice which you prefer.
+  </p>
+  <pre><code class="lang-js">const title = 'Practical Fly Fishing';
+const author = 'J R Harpur';
+const likes = 30;
+
+//concatenation way
+
+let result = 'The blog called ' + title + ' by ' + author + ' has ' + likes + ' likes';
+
+console.log(result);
+//result: The blog called Practical Fly Fishing by J R Harpur has 30 likes
+
+
+//template string way(``)
+
+let result2 = `The blog called ${title} by ${author} has ${likes} likes`;
+console.log(result2);
+//result: The blog called Practical Fly Fishing by J R Harpur has 30 likes
+
+//creating html templates
+let html = `
+ &lt;h2&gt;${title}&lt;/h2&gt;
+ &lt;h3&gt;By ${author}&lt;/h3&gt;
+ &lt;p&gt;This blog has ${likes} likes&lt;/p&gt;
+`;
+
+console.log(html);
+//result:
+//&lt;h2&gt;Practical Fly Fishing&lt;/h2&gt;
+//&lt;h3&gt;By J R Harpur&lt;/h3&gt;
+//&lt;p&gt;This blog has 30 likes&lt;/p&gt;</code></pre>
+ </div>
+</div>
+
+<!-- arrays -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-6">
+  Arrays
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-6" class="dropdown-menu">
+  <p>
+   An array is a special variable, which can hold more than one value at a time.
+  </p>
+  <pre><code class="lang-js">let people = ['peter', 'john', 'mike'];
+
+console.log(people);
+//result:["peter", "john", "mike"]
+
+people[1] = 'ken';
+console.log(people);
+//result:["peter", "ken", "mike"]
+
+console.log(people[1]);
+//answer: ken
+
+let ages = [20, 25, 30, 35];
+console.log(ages[2]);
+//answer: 30
+//arrays count from 0
+
+//mixed values
+//not good practice but does work
+let random = ['frank', 'jane', 30, 20];
+console.log(random);
+//result: ["frank", "jane", 30, 20]
+
+//array length
+console.log(people.length);
+//result: 3
+
+
+//common array methods
+
+//join arrays with ','
+let result = people.join(',');
+console.log(result);
+//result: peter,ken,mike
+
+//join arrays with '-'
+let result1 = people.join('-');
+console.log(result1);
+//result: peter-ken-mike
+
+let result2 = people.indexOf('mike');
+console.log(result2);
+//result: 2
+
+let result3 = people.concat(['mel', 'jane']);
+console.log(result3);
+//result: ["peter", "ken", "mike", "mel", "jane"]
+
+//The push() method adds new items to the end of an array, and returns the new length.
+let result4 = people.push('robert');
+console.log(result4);
+// result: 4
+
+let result5 = people;
+console.log(result5);
+//result: ["peter", "ken", "mike", "robert"]
+
+//The pop() method removes the last element of an array, and returns that element.
+let result6 = people.pop();
+console.log(result6);
+//result: robert
+
+let result7 = people
+console.log(result7);
+//result: ["peter", "ken", "mike"]
+
+//accessing the last array element
+let result8 = people[people.length - 1];
+console.log(result8);
+//result: mike</code></pre>
+ </div>
+</div>
+
+<!-- null and undefind -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-7">
+  Null and Undefined
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-7" class="dropdown-menu">
+  <p>
+   Setting a value of null is intentionally leaving the value undefined whereas
+   a variable that has no value is set to undefined by the browser.
+  </p>
+  <pre><code class="lang-js">//null and undefined are primitive values in JavaScript
+//a null or undefined value evalutes to false in conditional expression
+
+//a null value means absence
+
+let count = null;
+//intentionally setting no value
+
+console.log(count, count + 3, `the sum is ${count}`);
+//result: null 3 "the sum is null"
+//count is null
+//no value + 3 = 3
+//${count} is null
+
+
+//an undefined value means lack of value
+
+let counter
+//awaiting a value
+//browser sets count to undefined
+
+console.log(counter, counter + 3, `the sum is ${counter}`);
+//result: undefined NaN "the sum is undefined"</code></pre>
+ </div>
+</div>
+
+<!-- Booleans and Comparisons -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-8">
+  Booleans and Comparisons
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-8" class="dropdown-menu">
+  <p>How booleans and comparisons work - true or false.</p>
+  <pre><code class="lang-js">//methods can return booleans
+let email = 'michael@michaelcain.co.uk';
+let names = ['michael', 'fred', 'john'];
+
+let result = email.includes('@');
+console.log(result);
+//answer: true
+
+let result2 = names.includes('fred');
+console.log(result2);
+//answer: true
+
+
+//comparison operators
+let age = 25;
+
+console.log('1', age == 25);
+//answer: true
+
+console.log('2', age == 30);
+//answer: false
+
+console.log('3', age != 30);
+//answer: true
+
+console.log('4', age > 20);
+//answer: true
+
+console.log('5', age &lt; 20);
+//answer: false
+
+console.log('6', age &lt;= 25);
+//answer: true
+
+console.log('7', age >= 25);
+//answer: true
+
+
+let name = 'peter';
+
+console.log('8', name == 'peter');
+//answer: true
+
+console.log('9', name == 'Peter');
+//answer: false
+
+//p comes after c
+console.log('10', name > 'claire');
+//answer: true
+
+//lowercase is greater than uppercase
+console.log('11', name > 'Peter');
+//answer: true
+
+console.log('12', name > 'Claire');
+//answer: true</code></pre>
+ </div>
+</div>
+
+<!-- Loose and Strict Comparisons -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-9">
+  Loose and Strict Comparisons
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-9" class="dropdown-menu">
+  <p>
+   <em>Loose Comparison</em> '==' allows us to compare two or more operands by
+   converting their value to a common type first and then checking for the
+   equality between them.
+  </p>
+
+  <p>
+   <em>Strict Comparison</em> '===' allows us to compare two or more operands by
+   checking the equality between the values as well as their types . It returns
+   true only if the values and the type both match with the other operand.
+  </p>
+  <pre><code class="lang-js">let age = 25;
+
+//loose comparison (different types can still be equal)
+
+console.log('1', age == 25);
+//result: true
+
+console.log('2', age == '25');
+//result: true
+
+console.log('3', age != 25);
+//result: false
+
+console.log('4', age != '25');
+//result: false
+
+
+//strict comparison (different types cannot be equal)
+
+console.log('5', age === 25);
+//result: true
+
+console.log('6', age === '25');
+//result: false
+
+console.log('7', age !== 25);
+//result: false
+
+console.log('8', age !== '25');
+//result: true</code></pre>
+ </div>
+</div>
+
+<!-- Type Conversion -->
+<div class="dropdown">
+ <div class="dropdown-header" data-target="#dropdown-menu-10">
+  Type Conversion
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+   <path d="M7 10l5 5 5-5z" />
+  </svg>
+ </div>
+ <div id="dropdown-menu-10" class="dropdown-menu">
+  <p>
+   There are also cases when we need to explicitly convert a value to the
+   expected type.
+  </p>
+  <pre><code class="lang-js">let score = '100';
+
+console.log(score + 1);
+//result: 1001
+//This is not what we want
+
+console.log(typeof score);
+//result: string
+
+//convert to a number
+score = Number(score);
+
+console.log(score + 1);
+//result: 101
+//Thats better
+
+console.log(typeof score);
+//result: number
+
+let result = Number('hello');
+
+console.log(result, typeof result);
+//result: NaN "number"
+
+let result2 = String(50);
+
+console.log(result2, typeof result2);
+//result: 50 string
+
+let result3 = Boolean(100);
+
+console.log(result3, typeof result3);
+//result: true "boolean"
+
+let result4 = Boolean(0);
+
+console.log(result4, typeof result4);
+//result: false "boolean"
+//A boolean set to 0 is false
+
+let result5 = Boolean('0');
+
+console.log(result5, typeof result5);
+//result: true "boolean"
+//boolean set to a string is true
+
+let result6 = Boolean('');
+console.log(result6, typeof result6);
+//result: false "boolean"
+//boolean set to a string with no value is false</code></pre>
+ </div>
+</div>

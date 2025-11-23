@@ -40,7 +40,7 @@
   text-shadow: 2px 2px 4px rgba(28, 3, 1, 0.5);
 }
 .header__container h1 span {
-  color: #E71F3F;
+  color: #e71f3f;
 }
 .header__container p {
   color: white;
@@ -143,7 +143,7 @@
 }
 
 .top-hero h1 {
-  color: #E71F3F;
+  color: #e71f3f;
   line-height: 1.2;
 }
 .top-hero p {
@@ -165,7 +165,7 @@
   margin-bottom: 3rem;
 }
 .second-hero h2 {
-  color: #E71F3F;
+  color: #e71f3f;
   line-height: 1.4;
   font-size: 2rem;
 }
@@ -193,7 +193,7 @@
   padding-top: 2rem;
 }
 .third-hero h2 {
-  color: #E71F3F;
+  color: #e71f3f;
   font-size: 2rem;
   text-align: center;
   line-height: 1.4;
@@ -225,7 +225,7 @@
 }
 .hero-card h3 {
   font-size: 1.9rem;
-  color: #E71F3F;
+  color: #e71f3f;
 }
 .hero-card p {
   font-size: 1.3rem;
@@ -271,7 +271,7 @@
   text-align: center;
 }
 .cta h2 {
-  color: #E71F3F;
+  color: #e71f3f;
   line-height: 1.4;
 }
 @media only screen and (min-width: 700px) {
@@ -337,7 +337,7 @@
   margin-top: 6rem;
 }
 .cheat-section h2 {
-  color: #E71F3F;
+  color: #e71f3f;
   line-height: 1.4;
 }
 @media only screen and (min-width: 700px) {
@@ -348,7 +348,7 @@
 
 .related-posts-gallery h2 {
   text-align: center;
-  color: #E71F3F;
+  color: #e71f3f;
   margin-bottom: 52px;
   font-size: 2.5rem;
   font-weight: 200;
@@ -387,7 +387,7 @@
 }
 .filter-btn:hover, .filter-btn.selected {
   color: #fff;
-  background-color: color-mix(in srgb, #E71F3F, white 20%);
+  background-color: color-mix(in srgb, #e71f3f, white 20%);
   transform: translateY(-2px);
   box-shadow: 0 8px 15px -3px rgba(37, 99, 235, 0.3);
 }
@@ -479,7 +479,7 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .gallery-card:hover .gallery-card__title {
-  color: #E71F3F;
+  color: #e71f3f;
 }
 .gallery-card__excerpt {
   font-size: 1.2rem;
@@ -489,19 +489,19 @@
   margin-bottom: 20px;
 }
 
-.gallery-card__title.utilities {
+.gallery-card__title.Utilities {
   color: #7c3aed;
 }
 
-.gallery-card__title.code {
+.gallery-card__title.Code {
   color: #059669;
 }
 
-.gallery-card__category.utilities {
+.gallery-card__category.Utilities {
   background: linear-gradient(135deg, #7c3aed, #a855f7);
 }
 
-.gallery-card__category.code {
+.gallery-card__category.Code {
   background: linear-gradient(135deg, #10b981, #059669);
 }
 
@@ -514,9 +514,9 @@
 
 .load-more-btn {
   border-radius: 50px;
-  padding: 16px 32px;
-  font-size: 1rem;
-  font-weight: 400;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -534,7 +534,7 @@
 }
 .load-more-btn:hover {
   color: #fff;
-  background-color: color-mix(in srgb, #E71F3F, white 20%);
+  background-color: color-mix(in srgb, #e71f3f, white 20%);
   transform: translateY(-2px);
   box-shadow: 0 8px 25px -5px rgba(37, 99, 235, 0.5);
 }
@@ -551,6 +551,11 @@
 }
 .load-more-btn:hover .load-more-icon {
   transform: translateY(2px);
+}
+
+.posts-error {
+  font-size: 1.0666666667rem;
+  color: #db4f4a;
 }
 
 /* Loading Animation */

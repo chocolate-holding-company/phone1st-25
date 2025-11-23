@@ -379,19 +379,19 @@
  }
 }
 
-.gallery-card__title.utilities {
+.gallery-card__title.Utilities {
  color: #7c3aed;
 }
 
-.gallery-card__title.code {
+.gallery-card__title.Code {
  color: #059669;
 }
 
-.gallery-card__category.utilities {
+.gallery-card__category.Utilities {
  background: linear-gradient(135deg, #7c3aed, #a855f7);
 }
 
-.gallery-card__category.code {
+.gallery-card__category.Code {
  background: linear-gradient(135deg, #10b981, #059669);
 }
 
@@ -404,9 +404,9 @@
 
 .load-more-btn {
  border-radius: 50px;
- padding: 16px 32px;
- font-size: 1rem;
- font-weight: 400;
+ padding: 12px 20px;
+ font-size: 0.9rem;
+ font-weight: 500;
  cursor: pointer;
  display: flex;
  align-items: center;
@@ -442,6 +442,11 @@
  &:hover .load-more-icon {
   transform: translateY(2px);
  }
+}
+
+.posts-error {
+  font-size: $secondary;
+  color: $error-color;
 }
 
 /* Loading Animation */

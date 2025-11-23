@@ -127,6 +127,17 @@
       "sC" : 3,
       "tS" : 0
     },
+    "\/cheat-sheets\/js\/dropdowns.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/cheat-sheets\/js\/dropdowns.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
     "\/cheat-sheets\/js\/flexbox-children.js" : {
       "bF" : 0,
       "ft" : 64,
@@ -179,12 +190,108 @@
       "oAP" : "\/build\/cheat-sheets\/markdown-and-multi-markdown-guide.html",
       "oF" : 0
     },
-    "\/contact.kit" : {
+    "\/cheat-sheets\/modern-includes\/_array-methods.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/cheat-sheets\/modern-includes\/_array-methods.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/modern-includes\/_async.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/cheat-sheets\/modern-includes\/_async.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/modern-includes\/_basics.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/cheat-sheets\/modern-includes\/_basics.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/modern-includes\/_control-flow.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/cheat-sheets\/modern-includes\/_control-flow.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/modern-includes\/_dates.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/cheat-sheets\/modern-includes\/_dates.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/modern-includes\/_dom.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/cheat-sheets\/modern-includes\/_dom.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/modern-includes\/_es6-extras.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/cheat-sheets\/modern-includes\/_es6-extras.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/modern-includes\/_functions.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/cheat-sheets\/modern-includes\/_functions.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/modern-includes\/_local.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/cheat-sheets\/modern-includes\/_local.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/modern-includes\/_object-oriented.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/cheat-sheets\/modern-includes\/_object-oriented.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/modern-includes\/_objects.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/cheat-sheets\/modern-includes\/_objects.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/modern-includes\/_template.kit" : {
       "cB" : 0,
       "ft" : 2048,
       "hM" : 1,
       "oA" : 0,
-      "oAP" : "\/build\/contact.html",
+      "oAP" : "\/build\/cheat-sheets\/modern-includes\/_template.html",
+      "oF" : 0
+    },
+    "\/cheat-sheets\/modern-javascript.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/cheat-sheets\/modern-javascript.html",
       "oF" : 0
     },
     "\/css\/_reset.scss" : {
@@ -421,6 +528,19 @@
       "oS" : 0,
       "pg" : 0
     },
+    "\/css\/site\/_modal.scss" : {
+      "aP" : 1,
+      "bl" : 0,
+      "co" : 0,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/build\/css\/site\/_modal.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
     "\/css\/site\/_parallax-header.scss" : {
       "aP" : 1,
       "bl" : 0,
@@ -498,6 +618,14 @@
       "oF" : 0,
       "oS" : 0,
       "pg" : 0
+    },
+    "\/data\/posts.json" : {
+      "ft" : 524288,
+      "oA" : 2,
+      "oAP" : "\/build\/data\/posts.json",
+      "oF" : 3,
+      "oO" : 1,
+      "oS" : 1
     },
     "\/favicon.ico" : {
       "cB" : 0,
@@ -637,11 +765,37 @@
       "q" : 90,
       "rq" : 75
     },
+    "\/images\/javascript-header-image.png" : {
+      "ft" : 32768,
+      "iS" : 56088,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/javascript-header-image.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
     "\/images\/markdown-header-image.png" : {
       "ft" : 32768,
       "iS" : 52128,
       "oA" : 0,
       "oAP" : "\/build\/images\/markdown-header-image.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/phone1st-header-image.png" : {
+      "ft" : 32768,
+      "iS" : 45755,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/phone1st-header-image.png",
       "oF" : 0,
       "oIPL" : 0,
       "opt" : 1,
@@ -720,6 +874,45 @@
       "iS" : 17271,
       "oA" : 0,
       "oAP" : "\/build\/images\/rapid-start.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/screenone.png" : {
+      "ft" : 32768,
+      "iS" : 52974,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/screenone.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/screenthree.png" : {
+      "ft" : 32768,
+      "iS" : 36257,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/screenthree.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
+    "\/images\/screentwo.png" : {
+      "ft" : 32768,
+      "iS" : 41045,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/screentwo.png",
       "oF" : 0,
       "oIPL" : 0,
       "opt" : 1,
@@ -839,6 +1032,14 @@
       "q" : 90,
       "rq" : 75
     },
+    "\/includes\/_contact.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/includes\/_contact.html",
+      "oF" : 0
+    },
     "\/includes\/_front.kit" : {
       "cB" : 0,
       "ft" : 2048,
@@ -861,6 +1062,14 @@
       "hM" : 1,
       "oA" : 1,
       "oAP" : "\/build\/includes\/_meta.html",
+      "oF" : 0
+    },
+    "\/includes\/_privacy.kit" : {
+      "cB" : 0,
+      "ft" : 2048,
+      "hM" : 1,
+      "oA" : 1,
+      "oAP" : "\/build\/includes\/_privacy.html",
       "oF" : 0
     },
     "\/includes\/_related-posts.kit" : {
@@ -934,6 +1143,17 @@
       "sC" : 3,
       "tS" : 0
     },
+    "\/js\/modal.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/build\/js\/modal.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
     "\/js\/related-posts.js" : {
       "bF" : 0,
       "ft" : 64,
@@ -975,14 +1195,6 @@
       "oO" : 1,
       "oS" : 1
     },
-    "\/privacy.kit" : {
-      "cB" : 0,
-      "ft" : 2048,
-      "hM" : 1,
-      "oA" : 0,
-      "oAP" : "\/build\/privacy.html",
-      "oF" : 0
-    },
     "\/README.md" : {
       "cB" : 0,
       "cS" : 0,
@@ -1012,10 +1224,10 @@
   "projectAttributes" : {
     "creationDate" : 761484585.27316797,
     "displayValue" : "phone1st-25",
-    "displayValueWasSetByUser" : 0,
+    "displayValueWasSetByUser" : 1,
     "iconImageName" : "\/apple-touch-icon.png",
     "iconImageWasSetByUser" : 0,
-    "lastBuiltDate" : 780757631.73348606
+    "lastBuiltDate" : 781200408.90105999
   },
   "projectSettings" : {
     "abortBuildOnError" : 1,
@@ -1309,12 +1521,12 @@
     "bowerUseExactVersion" : 0,
     "browserRefreshDelay" : 0,
     "browserslistString" : ">0.2%, last 2 versions, Firefox ESR, not dead",
-    "buildEnvironment" : 1,
+    "buildEnvironment" : 0,
     "buildFolderActive" : 1,
     "buildFolderName" : "build",
     "cleanBuild" : 1,
     "environmentVariableEntries" : [
-      "NODE_ENV:::development"
+      "NODE_ENV:::production"
     ],
     "esLintConfigFileHandlingType" : 0,
     "esLintECMAVersion" : 7,
