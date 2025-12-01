@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+		<!--	created with www.mysitemapgenerator.com	-->
+		<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+	<loc>https://phone1st.org/</loc>
+	<lastmod>2025-12-01T20:48:03+01:00</lastmod>
+	<priority>1.0</priority>
+</url>
+<url>
+	<loc>https://phone1st.org/cheat-sheets/cheat-sheets.html</loc>
+	<lastmod>2025-12-01T20:48:03+01:00</lastmod>
+	<priority>0.8</priority>
+</url>
+<url>
+	<loc>https://phone1st.org/cheat-sheets/command-line-basics.html</loc>
+	<lastmod>2025-12-01T20:48:03+01:00</lastmod>
+	<priority>0.8</priority>
+</url>
+<url>
+	<loc>https://phone1st.org/cheat-sheets/git-and-github-basics.html</loc>
+	<lastmod>2025-12-01T20:48:03+01:00</lastmod>
+	<priority>0.8</priority>
+</url>
+<url>
+	<loc>https://phone1st.org/cheat-sheets/markdown-and-multi-markdown-guide.html</loc>
+	<lastmod>2025-12-01T20:48:03+01:00</lastmod>
+	<priority>0.8</priority>
+</url>
+<url>
+	<loc>https://phone1st.org/cheat-sheets/flexbox.html</loc>
+	<lastmod>2025-12-01T20:48:03+01:00</lastmod>
+	<priority>0.8</priority>
+</url>
+<url>
+	<loc>https://phone1st.org/cheat-sheets/flexbox-items.html</loc>
+	<lastmod>2025-12-01T20:48:03+01:00</lastmod>
+	<priority>0.8</priority>
+</url>
+<url>
+	<loc>https://phone1st.org/cheat-sheets/modern-javascript.html</loc>
+	<lastmod>2025-12-01T20:48:03+01:00</lastmod>
+	<priority>0.8</priority>
+</url>
+</urlset>
