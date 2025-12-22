@@ -54,8 +54,8 @@ function validateEmail() {
 }
 
 function validateMessage() {
- if (messageInput.value.trim() === "" || messageInput.value.length < 15) {
-  showError(messageGroup, messageError, "A message of at least 15 characters.");
+ if (messageInput.value.trim() === "" || messageInput.value.length < 25) {
+  showError(messageGroup, messageError, "Please say a little more.");
   return false;
  }
  showSuccess(messageGroup, messageError);

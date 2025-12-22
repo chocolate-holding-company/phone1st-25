@@ -44,7 +44,7 @@
    "id": 6,
    "title": "Modern Javascript",
    "image": "images/javascript-header-image.png",
-   "description": "Flexbox children are the direct items within a flex container. They can be aligned, ordered, and sized according to the flex container's properties, creating flexible and responsive layouts.",
+   "description": "Modern JavaScript is the essential language for front-end web development, while also dominating the back-end (Node.js) and cross-platform mobile/desktop development..",
    "category": "Code",
    "link": "/cheat-sheets/modern-javascript.html"
   }
